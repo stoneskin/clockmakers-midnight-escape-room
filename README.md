@@ -25,9 +25,13 @@ the room, you can leave it.
   shape language across the whole first level, readable at thumbnail size.
 - **Two full levels, six locks** — color-wheel jar matching, a honeycomb
   counting code, a smoke-order hive calming, then dial, waxed key and gear.
-- **Christmas / Classic switch** — both rooms dress for Christmas (light
-  strands, wreath, stockings, snow, Santa) or strip back to classic; the
-  switch is shared across levels and never touches game state.
+- **Storybook keeper girl** — a hand-drawn beekeeper in a veiled hat stands
+  by the door holding her honey jar; her expression tracks your progress
+  (curious, focused, smiling). Botanical borders frame the room — sunflower,
+  poppy, marigold and lavender are the clue, worn as decoration.
+- **Christmas / Classic switch** — the same border swaps flowers for holly
+  and berries under a strand of lights (level 2 dresses up too); layout never
+  moves, the switch is shared across levels and never touches game state.
 - **Procedural sound, zero audio files** — Web Audio synth bee-buzz, honey
   drips, lock clicks, wrong-code buzz and door chime, with a mute button.
 - **Keyboard play** — `0-9` enters the honeycomb code, `H` hint, `M` mute,
@@ -69,7 +73,7 @@ objective line always point at the next lock; lock pips in the header track
 progress. Escape, and the door swings into the cold, clean night.
 
 ![Level 1, Christmas: smoke order in progress](screenshots/3-mid.jpg)
-![Level 2, Christmas: clockmaker mid-game](screenshots/4-escaped.jpg)
+![Level 1 victory, Christmas: door open on a glowing hexagon portal](screenshots/4-escaped.jpg)
 
 ## Build entry
 

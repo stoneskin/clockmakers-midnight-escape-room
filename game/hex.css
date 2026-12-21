@@ -762,3 +762,115 @@ body.christmas #hex-room::before {
 .hex-hives { top: 33.5%; height: 15%; }
 .hex-keypad { bottom: 12.5%; }
 .fly-2 { left: 17.2%; top: 69%; }
+
+/* ============ v7: Annabelle mature storybook + thinktank three fixes ============
+   Restrained hand-drawn feel: thin dark-brown line, watercolor washes,
+   botanical border (flowers = the clue), storybook keeper girl as hero
+   with the door. Christmas swaps the same border to holly + light strand.
+   Fixes: hero door, dimmed hive, smaller chart, slim HUD, desaturated
+   wheel, victory screenshot. */
+#stage { position: relative; }
+
+/* hand-written title + paper-note labels */
+.hex-title h1 {
+  font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  font-variant: normal; letter-spacing: .01em;
+}
+.hex-label {
+  background: #fff3c4; color: #38200a; border: 1.5px solid #8a5f22;
+  font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  letter-spacing: .04em; transform: translateX(-50%) rotate(-1.3deg);
+  box-shadow: 0 3px 7px rgba(0,0,0,.5);
+}
+.hive-big .hex-label { transform: rotate(-1.3deg); }
+.mini-hive b {
+  background: #fff3c4; color: #38200a; border-color: #8a5f22;
+  font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  transform: translateX(-50%) rotate(-1.3deg);
+}
+.jar-body b { transform: rotate(-1.6deg); box-shadow: 0 2px 5px rgba(0,0,0,.45); }
+
+/* hand-drawn wobbly panel borders */
+.hex-chart, .smoke-sketch, .hive-frame, .hex-keypad {
+  border-radius: 18px 5px 20px 6px / 6px 20px 5px 18px;
+}
+.hex-chart { transform: rotate(-.8deg); }
+.smoke-sketch { transform: rotate(.8deg); }
+
+/* watercolor wall: cold teal shadow corners + pigment blotches */
+.hex-wall {
+  background:
+    radial-gradient(46% 72% at 12% 54%, rgba(255,190,70,.34), transparent 62%),
+    radial-gradient(40% 62% at 88% 28%, rgba(255,150,60,.22), transparent 62%),
+    radial-gradient(34% 44% at 2% 4%, rgba(20,83,90,.5), transparent 70%),
+    radial-gradient(34% 44% at 98% 96%, rgba(20,83,90,.42), transparent 70%),
+    radial-gradient(22% 26% at 34% 18%, rgba(244,196,48,.10), transparent 70%),
+    radial-gradient(18% 22% at 64% 78%, rgba(20,83,90,.28), transparent 70%),
+    radial-gradient(60% 46% at 50% 0%, rgba(255,220,140,.13), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(10,5,2,.5) 0 3px, transparent 3px 160px),
+    linear-gradient(#453014, #2e1d0a 52%, #1a0f05);
+}
+
+/* fix 2: hero door + keeper girl; hive recedes; chart is a clue strip */
+.hex-door { right: .8%; top: 8.5%; width: 15.5%; height: 79%; z-index: 5;
+  filter: drop-shadow(-16px 20px 26px rgba(0,0,0,.62)); }
+.door-lock-icon { width: 86px; height: 96px; color: #fff8dc;
+  filter: drop-shadow(0 0 4px #f4c430) drop-shadow(0 0 12px rgba(244,196,48,.75)) drop-shadow(0 8px 12px rgba(0,0,0,.65)); }
+.door-lock-icon b { font-size: 38px; }
+.door-lock-icon.open { color: #38200a; }
+.hex-portal {
+  position: absolute; inset: 3% 7%; z-index: 1; opacity: 0; pointer-events: none;
+  clip-path: polygon(50% 0, 93% 18%, 100% 50%, 93% 86%, 50% 100%, 7% 86%, 0 50%, 7% 18%);
+  background:
+    radial-gradient(58% 46% at 50% 44%, #fff8dc, #ffd94d 42%, #f4c430 62%, rgba(232,168,28,.25) 82%, transparent),
+    conic-gradient(from 0deg, rgba(255,248,220,.9), rgba(244,196,48,.25), rgba(255,248,220,.9), rgba(244,196,48,.25), rgba(255,248,220,.9), rgba(244,196,48,.25), rgba(255,248,220,.9));
+  transition: opacity .8s;
+}
+.hex-door.open .hex-portal { opacity: 1; }
+.hex-door.open .hex-door-planks { transform: perspective(700px) rotateY(-52deg); }
+.keeper-girl {
+  position: absolute; right: 11.4%; bottom: 3.5%; width: 13.4%; height: 80%;
+  z-index: 7; pointer-events: none;
+  filter: drop-shadow(-8px 12px 16px rgba(0,0,0,.55));
+}
+.keeper-girl svg { width: 100%; height: 100%; overflow: visible; }
+.keeper-girl .face { display: none; }
+body[data-mood="curious"] .keeper-girl .face-curious,
+body[data-mood="focused"] .keeper-girl .face-focused,
+body[data-mood="smile"] .keeper-girl .face-smile { display: block; }
+.hive-frame { filter: brightness(.72) saturate(.85); }
+.hex-chart { left: 25.5%; width: 22%; padding: 10px 14px 11px; }
+.hex-chart h2 { font-size: 15.5px; }
+.hex-chart p { font-size: clamp(12.5px, 1.1vw, 15.5px); }
+.hex-chart .chart-code { font-size: clamp(11.5px, 1vw, 14px); }
+.smoke-sketch { right: 23.5%; width: 14%; }
+.hex-hives { right: 23%; width: 15%; }
+.hex-keypad { right: 23.5%; width: 14%; }
+.hex-bench { left: 22.5%; width: 32.5%; }
+
+/* floral border layer (classic flowers / christmas holly, same layout) */
+.flora-border { position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 8; pointer-events: none; }
+body.christmas .flora-classic { display: none; }
+body:not(.christmas) .flora-xmas { display: none; }
+
+/* fix 3: slim HUD — chips readable, tools in a quiet bottom-right cluster */
+.hex-lock-chip { font-size: 14px; font-weight: bold; padding: 10px 12px; }
+.hex-title { min-width: 272px; }
+.hex-title h1 { font-size: 21px; }
+.hex-timer, #hex-mode-btn, #hex-sound-btn {
+  position: absolute; bottom: 90px; z-index: 42; opacity: .88;
+}
+.hex-timer {
+  right: 252px; background: rgba(26,15,8,.82); border: 1.5px solid #6b4d16;
+  border-radius: 999px; padding: 5px 12px;
+}
+#hex-mode-btn { right: 128px; }
+#hex-sound-btn { right: 16px; }
+.hex-keys { position: absolute; right: 262px; bottom: 134px; z-index: 41;
+  opacity: .78; font-size: 11.5px; }
+.wheel-disc { filter: saturate(.55); }
+
+/* v7.1 shot fixes: girl is the hero, labels clear of border flowers */
+.hex-door .hex-label { left: 40%; }
+.hive-big .hex-label { left: 64px; }

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Beekeeper's Hex — 6 sides, 3 hives, 1 honeycomb code</title>
-<link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="hex.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="hex.css?v=8">
 </head>
 <body class="christmas level-1">
 <main id="stage" aria-label="The Clockmaker's Midnight escape room">
@@ -116,7 +116,7 @@
     </div>
 
     <button class="hex-hot hex-door" id="hex-door" type="button" aria-label="The honey-house door, three locks">
-      <span class="hex-door-light" aria-hidden="true"></span>
+      <span class="hex-door-light" aria-hidden="true"></span><span class="hex-portal" aria-hidden="true"></span>
       <span class="hex-door-planks" aria-hidden="true"></span>
       <span class="door-lock-icon" id="door-lock-1"><b>1</b></span>
       <span class="door-lock-icon" id="door-lock-2"><b>2</b></span>
@@ -124,6 +124,156 @@
       <span class="hex-door-ring" aria-hidden="true"></span>
       <span class="hex-label">THE DOOR &middot; 3 LOCKS</span>
     </button>
+
+
+    <!-- Annabelle-style hero: storybook beekeeper girl by the door -->
+    <div class="keeper-girl" aria-hidden="true">
+      <svg viewBox="0 0 200 430">
+        <ellipse cx="102" cy="416" rx="66" ry="10" fill="rgba(0,0,0,.45)"/>
+        <!-- dress + apron -->
+        <path d="M80,148 C62,214 50,306 40,394 L152,394 C144,304 134,216 118,150 C104,140 90,140 80,148 Z" fill="#14535a" stroke="#2a1a08" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M118,150 C134,216 144,304 152,394 L118,394 C116,306 114,220 108,156 Z" fill="#0d3a40" opacity=".65"/>
+        <path d="M84,192 L122,192 L136,362 L68,362 Z" fill="#fff3c4" stroke="#2a1a08" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M84,192 L122,192 L126,240 L80,240 Z" fill="#f0dfae" opacity=".8"/>
+        <rect x="88" y="292" width="34" height="38" rx="5" fill="#f7e3a1" stroke="#2a1a08" stroke-width="2.2"/>
+        <g stroke="#2a1a08" stroke-width="1.6">
+          <circle cx="97" cy="290" r="7" fill="#e8a81c"/><circle cx="97" cy="290" r="3" fill="#5e3a12"/>
+          <circle cx="112" cy="286" r="6" fill="#a51f2d"/><circle cx="112" cy="286" r="2.4" fill="#2a1a08"/>
+          <path d="M97,297 L99,312 M112,292 L110,312" stroke="#1f7a4d" stroke-width="2.4" fill="none"/>
+        </g>
+        <!-- boots -->
+        <path d="M64,394 h30 v14 h-38 q-2,-14 8,-14Z" fill="#38200a" stroke="#2a1a08" stroke-width="2.2"/>
+        <path d="M112,394 h30 v14 h-38 q-2,-14 8,-14Z" fill="#38200a" stroke="#2a1a08" stroke-width="2.2"/>
+        <!-- arm holding honey jar -->
+        <path d="M112,166 C138,190 150,214 152,238 L132,246 C126,220 116,198 102,182 Z" fill="#14535a" stroke="#2a1a08" stroke-width="2.4" stroke-linejoin="round"/>
+        <g>
+          <rect x="136" y="222" width="48" height="14" rx="4" fill="#8a5a24" stroke="#2a1a08" stroke-width="2.2"/>
+          <path d="M138,236 h44 v40 q0,14 -14,14 h-16 q-14,0 -14,-14 Z" fill="#f4c430" stroke="#2a1a08" stroke-width="2.4"/>
+          <path d="M138,252 q11,-8 22,0 q11,8 22,0 v24 q0,14 -14,14 h-16 q-14,0 -14,-14 Z" fill="#e8a81c"/>
+          <path d="M146,244 v34" stroke="rgba(255,248,220,.8)" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <circle cx="140" cy="244" r="9" fill="#f2c9a4" stroke="#2a1a08" stroke-width="2.2"/>
+        <!-- neck + head profile -->
+        <path d="M92,128 h20 v26 q-10,7 -20,0Z" fill="#eec39a" stroke="#2a1a08" stroke-width="2.2"/>
+        <path d="M84,56 C110,50 129,68 128,90 L139,103 L129,109 C133,121 127,134 112,139 C92,143 77,129 75,104 C73,79 76,62 84,56 Z" fill="#f2c9a4" stroke="#2a1a08" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M76,104 C74,79 77,62 85,56 C94,52 104,53 112,58 C96,62 86,78 86,104 C86,122 92,134 102,140 C88,140 78,126 76,104Z" fill="#e8b088" opacity=".55"/>
+        <circle cx="56" cy="60" r="21" fill="#4a2c14" stroke="#2a1a08" stroke-width="2.4"/>
+        <path d="M62,44 C84,34 116,38 130,58 C112,48 84,48 68,62 C58,72 56,88 60,104 L74,104 C70,76 74,56 62,44Z" fill="#4a2c14"/>
+        <ellipse cx="106" cy="113" rx="9" ry="6" fill="#e8907c" opacity=".65"/>
+        <!-- faces by mood -->
+        <g class="face face-curious" stroke="#2a1a08" stroke-linecap="round" fill="none">
+          <path d="M102,80 q10,-6 19,-2" stroke-width="3"/>
+          <circle cx="113" cy="94" r="4.6" fill="#2a1a08" stroke="none"/><circle cx="114.6" cy="92.4" r="1.5" fill="#fff" stroke="none"/>
+          <ellipse cx="123" cy="123" rx="4.6" ry="6" fill="#8f4a3a" stroke-width="2"/>
+        </g>
+        <g class="face face-focused" stroke="#2a1a08" stroke-linecap="round" fill="none">
+          <path d="M101,83 l20,4" stroke-width="3.2"/>
+          <path d="M106,95 q7,4 14,0" stroke-width="3"/>
+          <path d="M116,124 h13" stroke-width="3"/>
+        </g>
+        <g class="face face-smile" stroke="#2a1a08" stroke-linecap="round" fill="none">
+          <path d="M102,79 q10,-5 18,-1" stroke-width="3"/>
+          <path d="M105,94 q8,-7 16,0" stroke-width="3.2"/>
+          <path d="M113,119 q9,9 18,2 q-3,10 -12,10 q-7,0 -6,-12Z" fill="#8f4a3a" stroke-width="2.2"/>
+        </g>
+        <!-- wide-brim bee hat + veil -->
+        <path d="M60,78 C64,32 136,28 142,76 C118,64 84,64 60,78Z" fill="#e8c15a" stroke="#2a1a08" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M64,66 C90,54 116,54 138,66" fill="none" stroke="#a51f2d" stroke-width="7"/>
+        <ellipse cx="100" cy="80" rx="76" ry="15" transform="rotate(-3 100 80)" fill="#f4c430" stroke="#2a1a08" stroke-width="2.6"/>
+        <path d="M36,86 L166,78 L154,176 C120,190 76,190 50,174 Z" fill="rgba(255,248,220,.10)" stroke="rgba(255,248,220,.55)" stroke-width="2" stroke-dasharray="3 5"/>
+        <g transform="translate(52 58)">
+          <g fill="#f4c430" stroke="#2a1a08" stroke-width="1.4">
+            <ellipse cx="0" cy="-13" rx="5" ry="11"/><ellipse cx="0" cy="13" rx="5" ry="11"/>
+            <ellipse cx="-13" cy="0" rx="11" ry="5"/><ellipse cx="13" cy="0" rx="11" ry="5"/>
+            <ellipse cx="-9" cy="-9" rx="5" ry="10" transform="rotate(-45 -9 -9)"/><ellipse cx="9" cy="9" rx="5" ry="10" transform="rotate(-45 9 9)"/>
+            <ellipse cx="9" cy="-9" rx="5" ry="10" transform="rotate(45 9 -9)"/><ellipse cx="-9" cy="9" rx="5" ry="10" transform="rotate(45 -9 9)"/>
+          </g><circle r="8" fill="#5e3a12" stroke="#2a1a08" stroke-width="1.6"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- floral border: flowers are the clue (poppy/marigold/lavender/sunflower);
+         Christmas swaps the same border to holly + berries -->
+    <svg class="flora-border" viewBox="0 0 1280 600" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <g id="fl-sunflower">
+          <g fill="#f4c430" stroke="#7a4e0a" stroke-width="1.6">
+            <ellipse cx="0" cy="-20" rx="7" ry="17"/><ellipse cx="0" cy="20" rx="7" ry="17"/>
+            <ellipse cx="-20" cy="0" rx="17" ry="7"/><ellipse cx="20" cy="0" rx="17" ry="7"/>
+            <ellipse cx="-14" cy="-14" rx="7" ry="15" transform="rotate(-45 -14 -14)"/><ellipse cx="14" cy="14" rx="7" ry="15" transform="rotate(-45 14 14)"/>
+            <ellipse cx="14" cy="-14" rx="7" ry="15" transform="rotate(45 14 -14)"/><ellipse cx="-14" cy="14" rx="7" ry="15" transform="rotate(45 -14 14)"/>
+          </g><circle r="12" fill="#5e3a12" stroke="#2a1a08" stroke-width="2"/>
+          <g fill="#8a5a24"><circle cx="-5" cy="-4" r="2"/><circle cx="4" cy="-6" r="2"/><circle cx="0" cy="3" r="2"/><circle cx="7" cy="5" r="2"/><circle cx="-8" cy="5" r="2"/></g>
+        </g>
+        <g id="fl-poppy">
+          <g fill="#c22f36" stroke="#6e1420" stroke-width="1.8">
+            <ellipse cx="-11" cy="-6" rx="13" ry="16" transform="rotate(-28 -11 -6)"/>
+            <ellipse cx="11" cy="-6" rx="13" ry="16" transform="rotate(28 11 -6)"/>
+            <ellipse cx="0" cy="10" rx="15" ry="12"/>
+          </g><circle r="6" fill="#2a1a08"/><g fill="#f4c430"><circle cx="-7" cy="-3" r="1.8"/><circle cx="7" cy="-3" r="1.8"/><circle cx="0" cy="7" r="1.8"/></g>
+        </g>
+        <g id="fl-marigold">
+          <g fill="#f07d18" stroke="#8a4a08" stroke-width="1.6">
+            <circle cx="-11" cy="0" r="10"/><circle cx="11" cy="0" r="10"/><circle cx="0" cy="-11" r="10"/><circle cx="0" cy="11" r="10"/>
+            <circle cx="-8" cy="-8" r="9"/><circle cx="8" cy="-8" r="9"/><circle cx="-8" cy="8" r="9"/><circle cx="8" cy="8" r="9"/>
+          </g><circle r="8" fill="#f5a03c" stroke="#8a4a08" stroke-width="1.6"/><circle r="3.6" fill="#c25e10"/>
+        </g>
+        <g id="fl-lavender">
+          <path d="M0,26 C2,8 0,-8 0,-26" fill="none" stroke="#1f7a4d" stroke-width="3.4" stroke-linecap="round"/>
+          <g fill="#7d3fc4" stroke="#4a2070" stroke-width="1.4">
+            <ellipse cx="0" cy="-30" rx="6" ry="9"/><ellipse cx="-7" cy="-18" rx="5.4" ry="8" transform="rotate(-24 -7 -18)"/>
+            <ellipse cx="7" cy="-18" rx="5.4" ry="8" transform="rotate(24 7 -18)"/><ellipse cx="-7" cy="-5" rx="5" ry="7.4" transform="rotate(-24 -7 -5)"/>
+            <ellipse cx="7" cy="-5" rx="5" ry="7.4" transform="rotate(24 7 -5)"/>
+          </g>
+        </g>
+        <g id="fl-leaf"><path d="M0,0 C16,-12 34,-10 44,0 C34,11 16,12 0,0Z" fill="#1f7a4d" stroke="#0f4d2a" stroke-width="1.8"/><path d="M2,0 L42,0" stroke="#0f4d2a" stroke-width="1.6"/></g>
+        <g id="fl-holly">
+          <g fill="#1f7a4d" stroke="#0f4d2a" stroke-width="1.8">
+            <path d="M0,0 L-26,-14 L-18,-2 L-30,4 L-14,8 L-20,20 L0,10Z"/>
+            <path d="M0,0 L26,-14 L18,-2 L30,4 L14,8 L20,20 L0,10Z"/>
+          </g>
+          <g fill="#d92b2b" stroke="#6e1420" stroke-width="1.6"><circle cx="-6" cy="8" r="7"/><circle cx="7" cy="10" r="7"/><circle cx="0" cy="0" r="7"/></g>
+          <g fill="rgba(255,248,220,.85)"><circle cx="-8" cy="5" r="2"/><circle cx="5" cy="7" r="2"/><circle cx="-2" cy="-3" r="2"/></g>
+        </g>
+      </defs>
+      <g fill="none" stroke="#1f7a4d" stroke-width="4.4" stroke-linecap="round" opacity=".92">
+        <path d="M8,596 C4,470 18,360 10,240 C4,150 16,70 44,14"/>
+        <path d="M1272,596 C1278,470 1264,360 1272,240 C1278,150 1266,70 1238,14"/>
+        <path d="M1068,548 C1054,420 1062,250 1096,128 C1118,52 1218,44 1248,122 C1270,250 1266,420 1258,548"/>
+      </g>
+      <g class="flora-classic">
+        <use href="#fl-sunflower" transform="translate(26 34) scale(.82)"/>
+        <use href="#fl-poppy" transform="translate(22 168)"/>
+        <use href="#fl-lavender" transform="translate(26 292) rotate(-8)"/>
+        <use href="#fl-marigold" transform="translate(24 424)"/>
+        <use href="#fl-sunflower" transform="translate(40 556) scale(.8)"/>
+        <use href="#fl-leaf" transform="translate(14 96) rotate(38)"/>
+        <use href="#fl-leaf" transform="translate(14 356) rotate(-32) scale(-1 1)"/>
+        <use href="#fl-lavender" transform="translate(1252 120) rotate(9)"/>
+        <use href="#fl-poppy" transform="translate(1258 252) scale(.92)"/>
+        <use href="#fl-marigold" transform="translate(1256 392)"/>
+        <use href="#fl-sunflower" transform="translate(1258 566) scale(.66)"/>
+        <use href="#fl-poppy" transform="translate(1086 150) scale(.85)"/>
+        <use href="#fl-lavender" transform="translate(1062 452) rotate(-7) scale(.82)"/>
+        <use href="#fl-sunflower" transform="translate(1162 58) scale(.72)"/>
+        <use href="#fl-leaf" transform="translate(1090 220) rotate(52)"/>
+        <use href="#fl-leaf" transform="translate(1240 176) rotate(140)"/>
+      </g>
+      <g class="flora-xmas">
+        <use href="#fl-holly" transform="translate(34 48)"/>
+        <use href="#fl-holly" transform="translate(24 176) scale(.9)"/>
+        <use href="#fl-holly" transform="translate(26 300)"/>
+        <use href="#fl-holly" transform="translate(24 430) scale(.92)"/>
+        <use href="#fl-holly" transform="translate(42 552)"/>
+        <use href="#fl-holly" transform="translate(1252 126)"/>
+        <use href="#fl-holly" transform="translate(1258 258) scale(.92)"/>
+        <use href="#fl-holly" transform="translate(1256 398)"/>
+        <use href="#fl-holly" transform="translate(1258 564) scale(.85)"/>
+        <use href="#fl-holly" transform="translate(1086 154) scale(.88)"/>
+        <use href="#fl-holly" transform="translate(1062 456) scale(.84)"/>
+        <use href="#fl-holly" transform="translate(1162 60) scale(.8)"/>
+      </g>
+    </svg>
 
     <!-- Christmas layer (border dressing only, labels stay clear) -->
     <div class="hex-xmas xmas-only" aria-hidden="true">
@@ -430,7 +580,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
-<script src="game.js?v=7"></script>
-<script src="hex.js?v=7"></script>
+<script src="game.js?v=8"></script>
+<script src="hex.js?v=8"></script>
 </body>
 </html>

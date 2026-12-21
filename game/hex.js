@@ -77,7 +77,7 @@ const hEls = {
 
 function hexSay(text) { hEls.toastline.textContent = text; }
 function hexObjective() {
-  if (hex.done) return "Level 1 clear — into the clockmaker's workshop.";
+  if (hex.done) return "LEVEL COMPLETE — ESCAPED! The honey house lets you go.";
   if (!hex.lock1) {
     if (hex.selectedJar) return `Lock 1 — turn the wheel until ${JAR_NEEDS[hex.selectedJar].toUpperCase()} reaches the marker for the ${hex.selectedJar} jar.`;
     const left = Object.keys(JAR_NEEDS).filter((j) => !hex.filled[j]).length;
@@ -120,6 +120,8 @@ function hexRender() {
   hEls.slots.smoker.classList.toggle("selected", hex.selectedItem === "smoker");
   hEls.door.classList.toggle("open", hex.doorOpen);
   document.body.dataset.currentLock = !hex.lock1 ? "1" : !hex.lock2 ? "2" : !hex.lock3 ? "3" : "0";
+  const openCount = locks.filter(Boolean).length;
+  document.body.dataset.mood = openCount === 0 ? "curious" : openCount < 3 ? "focused" : "smile";
 }
 function hexMove() { hex.moves += 1; hexRender(); }
 
@@ -302,10 +304,12 @@ hEls.door.addEventListener("click", () => {
   if (open < 3) { hexSay(`The door holds fast — ${3 - open} lock${open === 2 ? "" : "s"} still shut.`); return; }
   hex.doorOpen = true; sfx("door");
   hex.done = true;
-  hexSay("The honey-house door swings wide — and beyond it, a clockmaker's workshop at midnight.");
+  hexSay("LEVEL COMPLETE — the honey-house door swings wide. Beyond it, a clockmaker's workshop at midnight.");
   hexRender();
-  setTimeout(() => { hEls.banner.hidden = false; }, 700);
-  setTimeout(enterLevel2, 2400);
+  if (!window.__poseWin) {
+    setTimeout(() => { hEls.banner.hidden = false; }, 900);
+    setTimeout(enterLevel2, 2600);
+  }
 });
 function enterLevel2() {
   hEls.banner.hidden = true;
@@ -420,8 +424,9 @@ document.addEventListener("keydown", (e) => {
         const roll = rnd();
         cell.setAttribute("points", pts.join(" "));
         cell.setAttribute("fill", roll < 0.16 ? "#f7e3a1" : roll < 0.24 ? "#9a6a14" : honey[Math.floor(rnd() * honey.length)]);
-        cell.setAttribute("stroke", "#7a4e0a");
-        cell.setAttribute("stroke-width", "2");
+        cell.setAttribute("fill-opacity", (0.78 + rnd() * 0.22).toFixed(2));
+        cell.setAttribute("stroke", "#6e4514");
+        cell.setAttribute("stroke-width", "1.6");
         svg.appendChild(cell);
         if (roll >= 0.24 && rnd() < 0.5) { // glossy honey highlight
           const hi = document.createElementNS(NS, "polygon");
@@ -468,7 +473,7 @@ hexRender();
 (function hexPose() {
   const pose = new URLSearchParams(window.location.search).get("state");
   if (!pose || !pose.startsWith("hex") && pose !== "level2") return;
-  const poseSecs = { hex1: 167, hex2: 252, hex3: 338, level2: 401 }[pose] || 0;
+  const poseSecs = { hex1: 167, hex2: 252, hex3: 338, hexwin: 401, level2: 401 }[pose] || 0;
   hex.startedAt = Date.now() - poseSecs * 1000;
   hEls.clock.textContent = `${String(Math.floor(poseSecs / 60)).padStart(2, "0")}:${String(poseSecs % 60).padStart(2, "0")}`;
   const turnTo = (color) => {
@@ -485,8 +490,9 @@ hexRender();
   for (const d of HEX_CODE) pressKey(d);
   hEls.keypad.click(); // take smoker (capture listener)
   hEls.hives[2].click();
-  if (pose === "hex3") return;
+  if (pose === "hex3") { document.body.classList.remove("christmas"); syncModeButtons(); return; }
   hEls.hives[1].click(); hEls.hives[3].click();
+  if (pose === "hexwin") { window.__poseWin = true; hEls.door.click(); return; }
   hEls.door.click();
   // level2 pose: skip banner wait, pose clockmaker mid-game by real clicks
   hex.done = true;
