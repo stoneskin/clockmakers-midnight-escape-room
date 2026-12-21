@@ -6,13 +6,13 @@
 <title>The Clockmaker's Midnight — Escape Room</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="christmas">
 <main id="stage" aria-label="The Clockmaker's Midnight escape room">
   <!-- top chrome -->
   <header id="topbar">
     <div class="title-block">
       <h1>The Clockmaker&rsquo;s Midnight</h1>
-      <p>One room &middot; three locks &middot; every clue in plain sight</p>
+      <p>One room &middot; three locks &middot; every clue in plain sight<span class="xmas-only merry-tag"> &middot; Merry Midnight</span></p>
     </div>
     <div class="lock-progress" aria-label="Lock progress">
       <span class="pip" id="pip-dial" title="Combination dial"></span>
@@ -23,6 +23,7 @@
     <div class="stats">
       <span>Time <strong id="clock-elapsed">00:00</strong></span>
       <span>Moves <strong id="moves">0</strong></span>
+      <button id="mode-btn" type="button" aria-pressed="true" title="Toggle Christmas / Classic look">&#127876; Christmas</button>
       <button id="hint-btn" type="button">Hint</button>
       <button id="reset-btn" type="button">Restart</button>
     </div>
@@ -36,9 +37,10 @@
     <div class="candle-glow glow-left" aria-hidden="true"></div>
     <div class="candle-glow glow-right" aria-hidden="true"></div>
     <div class="dust" aria-hidden="true"></div>
+    <div class="snow xmas-only" aria-hidden="true"></div>
     <div class="wall-stars" aria-hidden="true"></div>
-    <div class="lantern lantern-left" aria-hidden="true"><span class="lantern-cord"></span><span class="lantern-body"><span class="lantern-flame"></span></span></div>
-    <div class="lantern lantern-right" aria-hidden="true"><span class="lantern-cord"></span><span class="lantern-body"><span class="lantern-flame"></span></span></div>
+    <div class="lantern lantern-left" aria-hidden="true"><span class="lantern-cord"></span><span class="lantern-body"><span class="lantern-flame"></span><span class="lantern-bow xmas-only"></span></span></div>
+    <div class="lantern lantern-right" aria-hidden="true"><span class="lantern-cord"></span><span class="lantern-body"><span class="lantern-flame"></span><span class="lantern-bow xmas-only"></span></span></div>
     <div class="floor-light" aria-hidden="true"></div>
 
     <!-- left: bookshelf + desk + notebook + drawer -->
@@ -90,6 +92,7 @@
         </g>
         <g fill="#e3a82b"><circle cx="30" cy="430" r="5"/><circle cx="370" cy="420" r="5"/><circle cx="46" cy="158" r="4.5"/><circle cx="354" cy="150" r="4.5"/><circle cx="200" cy="16" r="5"/></g>
       </svg>
+      <svg class="arch-lights xmas-only" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><path d="M30,540 C10,430 40,350 24,250 C12,180 34,88 82,36 C140,6 260,6 320,36 C368,90 390,182 378,256 C362,356 394,442 372,540" fill="none" stroke="#123524" stroke-width="3" stroke-dasharray="7 6"/><circle class="bulb b-red" cx="30" cy="520" r="7"/><circle class="bulb b-gold" cx="24" cy="462" r="7"/><circle class="bulb b-green" cx="36" cy="404" r="7"/><circle class="bulb b-blue" cx="22" cy="346" r="7"/><circle class="bulb b-red" cx="28" cy="288" r="7"/><circle class="bulb b-gold" cx="24" cy="230" r="7"/><circle class="bulb b-green" cx="34" cy="174" r="7"/><circle class="bulb b-blue" cx="48" cy="122" r="7"/><circle class="bulb b-red" cx="72" cy="78" r="7"/><circle class="bulb b-gold" cx="104" cy="48" r="7"/><circle class="bulb b-green" cx="142" cy="30" r="7"/><circle class="bulb b-blue" cx="182" cy="20" r="7"/><circle class="bulb b-red" cx="222" cy="20" r="7"/><circle class="bulb b-gold" cx="260" cy="28" r="7"/><circle class="bulb b-green" cx="298" cy="46" r="7"/><circle class="bulb b-blue" cx="330" cy="76" r="7"/><circle class="bulb b-red" cx="354" cy="120" r="7"/><circle class="bulb b-gold" cx="368" cy="172" r="7"/><circle class="bulb b-green" cx="378" cy="228" r="7"/><circle class="bulb b-blue" cx="374" cy="286" r="7"/><circle class="bulb b-red" cx="380" cy="344" r="7"/><circle class="bulb b-gold" cx="366" cy="402" r="7"/><circle class="bulb b-green" cx="378" cy="460" r="7"/><circle class="bulb b-blue" cx="372" cy="518" r="7"/><g class="holly"><ellipse cx="45" cy="96" rx="14" ry="6" transform="rotate(-32 45 96)"/><ellipse cx="71" cy="96" rx="14" ry="6" transform="rotate(32 71 96)"/><ellipse cx="58" cy="85" rx="6" ry="13"/><circle cx="53" cy="101" r="5"/><circle cx="64" cy="102" r="5"/><circle cx="58" cy="93" r="5"/></g><g class="holly"><ellipse cx="331" cy="96" rx="14" ry="6" transform="rotate(-32 331 96)"/><ellipse cx="357" cy="96" rx="14" ry="6" transform="rotate(32 357 96)"/><ellipse cx="344" cy="85" rx="6" ry="13"/><circle cx="339" cy="101" r="5"/><circle cx="350" cy="102" r="5"/><circle cx="344" cy="93" r="5"/></g><g class="holly"><ellipse cx="187" cy="14" rx="14" ry="6" transform="rotate(-32 187 14)"/><ellipse cx="213" cy="14" rx="14" ry="6" transform="rotate(32 213 14)"/><ellipse cx="200" cy="3" rx="6" ry="13"/><circle cx="195" cy="19" r="5"/><circle cx="206" cy="20" r="5"/><circle cx="200" cy="11" r="5"/></g></svg>
       <span class="arch-gear gear-a" aria-hidden="true"></span>
       <span class="arch-gear gear-b" aria-hidden="true"></span>
       <span class="arch-moon" aria-hidden="true"></span>
@@ -146,7 +149,7 @@
       </div>
       <button class="hotspot portrait" id="portrait" type="button" aria-label="Portrait of the clockmaker">
         <span class="portrait-canvas">
-          <svg class="portrait-art" viewBox="0 0 200 190" aria-hidden="true">
+          <svg class="portrait-art classic-art" viewBox="0 0 200 190" aria-hidden="true">
             <circle cx="168" cy="30" r="13" fill="#f4e3ae"/><circle cx="162" cy="26" r="11" fill="#232a5e"/>
             <g fill="#ffe9b0"><circle cx="26" cy="26" r="2.4"/><circle cx="52" cy="14" r="1.8"/><circle cx="140" cy="16" r="2"/><circle cx="182" cy="66" r="1.8"/><circle cx="16" cy="70" r="1.8"/></g>
             <path d="M100,196 C96,150 60,138 34,150 C14,159 8,178 8,196 Z" fill="#14535a"/>
@@ -172,7 +175,37 @@
             <path d="M74,132 C80,158 90,170 100,172 C110,170 120,158 126,132 C116,140 84,140 74,132 Z" fill="#d8d3e8"/>
             <g transform="translate(100 182)"><circle r="10" fill="none" stroke="#e3a82b" stroke-width="5" stroke-dasharray="4.4 3.4"/><circle r="3.4" fill="#e3a82b"/></g>
           </svg>
-        </span>
+          <svg class="portrait-art santa-art" viewBox="0 0 200 190" aria-hidden="true">
+            <circle cx="168" cy="30" r="13" fill="#f4e3ae"/><circle cx="162" cy="26" r="11" fill="#232a5e"/>
+            <g fill="#ffe9b0"><circle cx="26" cy="26" r="2.4"/><circle cx="52" cy="14" r="1.8"/><circle cx="140" cy="16" r="2"/><circle cx="182" cy="66" r="1.8"/><circle cx="16" cy="70" r="1.8"/></g>
+            <g fill="#ffffff" opacity=".9"><circle cx="36" cy="48" r="2.2"/><circle cx="160" cy="52" r="2.2"/><circle cx="120" cy="10" r="2"/><circle cx="76" cy="8" r="1.8"/></g>
+            <path d="M100,196 C96,150 60,138 34,150 C14,159 8,178 8,196 Z" fill="#b3272d"/>
+            <path d="M100,196 C104,150 140,138 166,150 C186,159 192,178 192,196 Z" fill="#8f1d24"/>
+            <path d="M92,140 L100,196 L108,140 L100,150 Z" fill="#fff6ea"/>
+            <ellipse cx="100" cy="86" rx="46" ry="52" fill="#f2c9a4"/>
+            <path d="M48,86 C40,120 52,146 68,158 C56,128 56,104 60,86 Z" fill="#f4f0fa"/>
+            <path d="M152,86 C160,120 148,146 132,158 C144,128 144,104 140,86 Z" fill="#f4f0fa"/>
+            <path d="M54,66 C46,18 86,2 112,6 C140,10 154,30 150,58 C128,34 74,34 54,66 Z" fill="#c22f36"/>
+            <path d="M112,6 C138,0 162,14 166,38 C154,26 138,20 124,22 C134,14 124,8 112,6 Z" fill="#c22f36"/>
+            <circle cx="168" cy="44" r="12" fill="#fff6ea"/>
+            <rect x="48" y="52" width="104" height="19" rx="9.5" fill="#fff6ea" transform="rotate(-2 100 61)"/>
+            <g transform="translate(100 61)"><circle r="8" fill="none" stroke="#e3a82b" stroke-width="4.4" stroke-dasharray="3.8 3"/><circle r="2.8" fill="#e3a82b"/></g>
+            <g fill="none" stroke="#e3a82b" stroke-width="3.4">
+              <circle cx="79" cy="86" r="17"/><circle cx="121" cy="86" r="17"/>
+              <path d="M96,84 C99,81 101,81 104,84"/><path d="M62,82 L50,74"/><path d="M138,82 L150,74"/>
+            </g>
+            <circle cx="79" cy="88" r="4.6" fill="#241407"/><circle cx="121" cy="88" r="4.6" fill="#241407"/>
+            <circle cx="80.6" cy="86.4" r="1.5" fill="#fff"/><circle cx="122.6" cy="86.4" r="1.5" fill="#fff"/>
+            <path d="M64,68 C72,63 84,63 92,67" fill="none" stroke="#f4f0fa" stroke-width="6" stroke-linecap="round"/>
+            <path d="M136,68 C128,63 116,63 108,67" fill="none" stroke="#f4f0fa" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="100" cy="104" rx="9" ry="7.5" fill="#e8907c"/>
+            <ellipse cx="63" cy="104" rx="11" ry="7.5" fill="#e86a5c" opacity=".75"/><ellipse cx="137" cy="104" rx="11" ry="7.5" fill="#e86a5c" opacity=".75"/>
+            <path d="M100,116 C82,104 52,108 40,128 C58,128 72,138 86,132 C94,129 98,123 100,119 C102,123 106,129 114,132 C128,138 142,128 160,128 C148,108 118,104 100,116 Z" fill="#fbf7ff"/>
+            <path d="M66,128 C70,162 84,180 100,184 C116,180 130,162 134,128 C120,140 80,140 66,128 Z" fill="#f4f0fa"/>
+            <path d="M84,140 C88,158 94,168 100,172 C106,168 112,158 116,140" fill="none" stroke="#d8d3e8" stroke-width="3.4" stroke-linecap="round"/>
+            <g transform="translate(100 188)"><circle r="9" fill="none" stroke="#e3a82b" stroke-width="4.6" stroke-dasharray="4.2 3.2"/><circle r="3" fill="#e3a82b"/></g>
+          </svg>
+          </span>
         <span class="hotspot-label">Portrait</span>
       </button>
     </div>
@@ -184,6 +217,7 @@
 
     <div class="escaped-banner" id="escaped-banner" hidden>
       <h2>ESCAPED</h2>
+      <p class="xmas-only merry-line">&#127876; Merry Midnight! &#127876;</p>
       <p id="escaped-line">The door swings into the cold, clean night.</p>
       <button id="again-btn" type="button">Play again</button>
     </div>

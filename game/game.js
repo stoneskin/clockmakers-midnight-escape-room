@@ -259,6 +259,15 @@ $("door").addEventListener("click", () => {
   render();
 });
 
+/* ---- Christmas / Classic look toggle (visual only, no game state) ---- */
+$("mode-btn").addEventListener("click", () => {
+  const on = document.body.classList.toggle("christmas");
+  const btn = $("mode-btn");
+  btn.innerHTML = on ? "\u{1F384} Christmas" : "\u{1F319} Classic";
+  btn.setAttribute("aria-pressed", String(on));
+  toast(on ? "Merry Midnight — the workshop dresses for Christmas." : "Back to the classic midnight workshop.");
+});
+
 /* ---- chrome ---- */
 $("hint-btn").addEventListener("click", () => {
   move();
