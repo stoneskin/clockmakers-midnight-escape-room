@@ -122,7 +122,7 @@ function turnDigit(i, delta) {
     }, 1100);
   }
   if (state.digits.every((d, j) => d === CODE[j])) {
-    state.dialSolved = true;
+    state.dialSolved = true; if (window.__sfx) window.__sfx("lock");
     els.dialPlate.classList.add("solved");
     els.drawer.classList.add("open");
     toast("Click — 11:47. Somewhere left, a drawer springs open.");
@@ -182,7 +182,7 @@ els.padlock.addEventListener("click", () => {
   if (!state.keyHeld) { toast("A brass padlock, chained across the door. It wants its key."); return; }
   if (state.selected !== "key") { toast("Select the brass key in your inventory first."); return; }
   if (!state.keyOiled) { toast("The dry key grinds and will not turn. Wake it with warm candle wax."); return; }
-  state.padlockOpen = true;
+  state.padlockOpen = true; if (window.__sfx) window.__sfx("lock");
   state.selected = null;
   els.padlock.classList.add("open");
   els.chain.classList.add("fallen");
@@ -234,7 +234,7 @@ els.keyholePlate.addEventListener("click", () => {
   state.gearTurns += 1;
   $("socket-gear").style.transform = `rotate(${90 + state.gearTurns * 90}deg)`;
   if (state.gearTurns % 4 === GEAR_TARGET_TURNS) {
-    state.gearIn = true;
+    state.gearIn = true; if (window.__sfx) window.__sfx("lock");
     els.keyholePlate.classList.add("gear-in", "released");
     toast("Click — marker tooth to XII. The plate lets go. Three locks, all open.");
   } else {
@@ -250,7 +250,7 @@ $("door").addEventListener("click", () => {
     toast(`The door holds fast — ${3 - locksOpen()} lock${locksOpen() === 2 ? "" : "s"} still shut.`);
     return;
   }
-  state.escaped = true;
+  state.escaped = true; if (window.__sfx) window.__sfx("door");
   state.finishedMs = Date.now() - state.startedAt;
   els.doorArch.classList.add("escaped");
   els.escapedLine.textContent =
@@ -262,9 +262,12 @@ $("door").addEventListener("click", () => {
 /* ---- Christmas / Classic look toggle (visual only, no game state) ---- */
 $("mode-btn").addEventListener("click", () => {
   const on = document.body.classList.toggle("christmas");
-  const btn = $("mode-btn");
-  btn.innerHTML = on ? "\u{1F384} Christmas" : "\u{1F319} Classic";
-  btn.setAttribute("aria-pressed", String(on));
+  for (const id of ["mode-btn", "hex-mode-btn"]) {
+    const btn = $(id);
+    if (!btn) continue;
+    btn.innerHTML = on ? "\u{1F384} Christmas" : "\u{1F319} Classic";
+    btn.setAttribute("aria-pressed", String(on));
+  }
   toast(on ? "Merry Midnight — the workshop dresses for Christmas." : "Back to the classic midnight workshop.");
 });
 
@@ -297,12 +300,13 @@ setInterval(() => {
 
 buildDial();
 render();
+window.__level2Start = () => { state.startedAt = Date.now(); render(); };
 
 /* Screenshot / playtest hook: ?state=dial|mid|escaped poses the room
    exactly as a player would reach it, for honest screenshots. */
 (function poseFromQuery() {
   const pose = new URLSearchParams(window.location.search).get("state");
-  if (!pose) return;
+  if (!["dial", "mid", "escaped"].includes(pose)) return;
   const clickDigit = (i, times) => {
     const btn = els.dialDigits.children[i].querySelector("button");
     for (let n = 0; n < times; n += 1) btn.click();

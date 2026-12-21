@@ -3,14 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Clockmaker's Midnight — Escape Room</title>
-<link rel="stylesheet" href="style.css?v=5">
+<title>The Beekeeper's Hex — 6 sides, 3 hives, 1 honeycomb code</title>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="hex.css?v=6">
 </head>
-<body class="christmas">
+<body class="christmas level-1">
 <main id="stage" aria-label="The Clockmaker's Midnight escape room">
-  <!-- top chrome -->
+  <!-- ===== LEVEL 1: The Beekeeper's Hex ===== -->
+  <header id="hex-top">
+    <div class="hex-title">
+      <span class="level-badge">LEVEL 1 / 2</span>
+      <h1>The Beekeeper&rsquo;s Hex</h1>
+      <p>6 sides &middot; 3 hives &middot; 1 honeycomb code<span class="xmas-only merry-tag"> &middot; Merry Hexmas</span></p>
+    </div>
+    <div class="hex-locks" aria-label="Lock progress">
+      <span class="hex-lock-chip" id="hex-chip-1"><b>LOCK 1</b> COLOR WHEEL</span>
+      <span class="hex-lock-chip" id="hex-chip-2"><b>LOCK 2</b> HONEYCOMB CODE</span>
+      <span class="hex-lock-chip" id="hex-chip-3"><b>LOCK 3</b> SMOKE ORDER</span>
+    </div>
+    <div class="hex-stats">
+      <div class="hex-timer" aria-label="Honey timer, six cells">
+        <span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span>
+        <strong id="hex-clock">00:00</strong>
+      </div>
+      <button id="hex-mode-btn" type="button" aria-pressed="true" title="Toggle Christmas / Classic look">&#127876; Christmas</button>
+      <button id="hex-sound-btn" type="button" aria-pressed="true" title="Toggle sound (M)">&#128266; Sound</button>
+      <button id="hex-hint" type="button">HINT</button>
+      <button id="hex-restart" type="button">Restart</button>
+    </div>
+  </header>
+
+  <section id="hex-room" aria-label="The Beekeeper's Hex, level 1">
+    <div class="hex-wall" aria-hidden="true"></div>
+    <div class="hex-floor" aria-hidden="true"></div>
+    <p id="hex-objective" role="status">Lock 1 — match each jar to its flower. Pick a jar, then turn the color wheel.</p>
+
+    <!-- left: observation hive + beeswax candle -->
+    <button class="hex-hot hive-big" id="hive-big" type="button" aria-label="Glass observation hive">
+      <span class="hive-frame"><span class="hive-comb"></span>
+        <i class="bee bee-1"></i><i class="bee bee-2"></i><i class="bee bee-3"></i><i class="bee bee-4"></i><i class="bee bee-5"></i>
+      </span>
+      <span class="hex-label">OBSERVATION HIVE</span>
+    </button>
+    <button class="hex-hot hex-candle" id="hex-candle" type="button" aria-label="Beeswax candle stamped with the letter B">
+      <span class="candle-glowdot" aria-hidden="true"></span>
+      <span class="candle-flame"></span>
+      <span class="candle-body"><b>B</b></span>
+      <span class="hex-label">BEESWAX CANDLE</span>
+    </button>
+
+    <!-- centre: chart + bench with color wheel and jars -->
+    <div class="hex-chart" aria-label="Bee chart: queen to red poppy, worker to orange marigold, drone to purple lavender">
+      <h2>BEE CHART</h2>
+      <p><i class="swatch sw-red"></i> QUEEN &rarr; RED poppy</p>
+      <p><i class="swatch sw-orange"></i> WORKER &rarr; ORANGE marigold</p>
+      <p><i class="swatch sw-purple"></i> DRONE &rarr; PURPLE lavender</p>
+      <p class="chart-code">THE COMB COUNTS, LEFT TO RIGHT:<br><b>B=2 &middot; HIVES 3 &middot; SIDES 6<br>JARS 3 &middot; LOCKS 3 &middot; QUEEN 1</b></p>
+    </div>
+
+    <div class="hex-bench">
+      <button class="hex-hot color-wheel" id="color-wheel" type="button" aria-label="Six-segment color wheel, click to rotate">
+        <span class="wheel-marker" aria-hidden="true">&#9660;</span>
+        <span class="wheel-disc" id="wheel-disc"></span>
+        <span class="wheel-hub">TURN</span>
+        <span class="hex-label">LOCK 1 &middot; COLOR WHEEL</span>
+      </button>
+      <div class="hex-jars">
+        <button class="hex-hot honey-jar" id="jar-queen" type="button" data-jar="queen" aria-label="Queen honey jar">
+          <span class="jar-lid"></span><span class="jar-body"><span class="jar-fill fill-red"></span><b>QUEEN</b></span>
+        </button>
+        <button class="hex-hot honey-jar" id="jar-worker" type="button" data-jar="worker" aria-label="Worker honey jar">
+          <span class="jar-lid"></span><span class="jar-body"><span class="jar-fill fill-orange"></span><b>WORKER</b></span>
+        </button>
+        <button class="hex-hot honey-jar" id="jar-drone" type="button" data-jar="drone" aria-label="Drone honey jar">
+          <span class="jar-lid"></span><span class="jar-body"><span class="jar-fill fill-purple"></span><b>DRONE</b></span>
+        </button>
+      </div>
+      <button class="hex-hot hex-drawer" id="hex-drawer" type="button" aria-label="Bench drawer">
+        <span class="hex-drawer-face"><span class="hex-drawer-knob"></span><b id="hex-drawer-text">DRAWER &middot; LOCKED</b></span>
+      </button>
+    </div>
+
+    <!-- right: smoke sketch, three hives, honeycomb keypad, door -->
+    <div class="smoke-sketch" aria-label="Smoke order sketch: hive two, then one, then three">
+      <h2>SMOKE ORDER</h2>
+      <p class="smoke-seq"><span>II</span> &rarr; <span>I</span> &rarr; <span>III</span></p>
+      <p class="smoke-note">calm them in this order</p>
+    </div>
+    <div class="hex-hives">
+      <button class="hex-hot mini-hive" id="mini-hive-1" type="button" data-hive="1" aria-label="Observation hive one">
+        <span class="mini-hive-body"><i class="bee"></i></span><b>HIVE I</b>
+      </button>
+      <button class="hex-hot mini-hive" id="mini-hive-2" type="button" data-hive="2" aria-label="Observation hive two">
+        <span class="mini-hive-body"><i class="bee"></i></span><b>HIVE II</b>
+      </button>
+      <button class="hex-hot mini-hive" id="mini-hive-3" type="button" data-hive="3" aria-label="Observation hive three">
+        <span class="mini-hive-body"><i class="bee"></i></span><b>HIVE III</b>
+      </button>
+    </div>
+
+    <div class="hex-keypad" id="hex-keypad" aria-label="Honeycomb keypad, lock 2">
+      <div class="keypad-display" id="keypad-display"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="keypad-grid" id="keypad-grid"></div>
+      <span class="hex-label">LOCK 2 &middot; HONEYCOMB CODE</span>
+    </div>
+
+    <button class="hex-hot hex-door" id="hex-door" type="button" aria-label="The honey-house door, three locks">
+      <span class="hex-door-light" aria-hidden="true"></span>
+      <span class="hex-door-planks" aria-hidden="true"></span>
+      <span class="door-lock-icon" id="door-lock-1"><b>1</b></span>
+      <span class="door-lock-icon" id="door-lock-2"><b>2</b></span>
+      <span class="door-lock-icon" id="door-lock-3"><b>3</b></span>
+      <span class="hex-door-ring" aria-hidden="true"></span>
+      <span class="hex-label">THE DOOR &middot; 3 LOCKS</span>
+    </button>
+
+    <!-- Christmas layer (border dressing only, labels stay clear) -->
+    <div class="hex-xmas xmas-only" aria-hidden="true">
+      <svg class="hex-lights hex-lights-top" viewBox="0 0 1280 54" preserveAspectRatio="none"><path d="M0,4 Q160,52 320,10 Q480,54 640,12 Q800,54 960,10 Q1120,52 1280,6" fill="none" stroke="#123524" stroke-width="3" stroke-dasharray="7 6"/></svg>
+      <div class="hex-snow"></div>
+      <div class="hex-wreath"><span class="hex-wreath-berries"></span><span class="hex-wreath-bow"></span></div>
+      <div class="hex-stockings"><span class="hex-stocking hs-red"></span><span class="hex-stocking hs-green"></span><span class="hex-stocking hs-gold"></span></div>
+      <div class="hex-holly hex-holly-l"></div><div class="hex-holly hex-holly-r"></div>
+    </div>
+
+    <div class="level-banner" id="level-banner" hidden>
+      <p class="level-banner-kicker">LEVEL 1 CLEAR</p>
+      <h2>LEVEL 2</h2>
+      <p>The Clockmaker&rsquo;s Midnight</p>
+    </div>
+  </section>
+
+  <footer id="hex-bottom">
+    <p id="hex-toastline" role="status">The honey house hums. Three locks stand between you and the clockmaker&rsquo;s workshop.</p>
+    <div class="hex-inventory" aria-label="Inventory">
+      <span class="hex-inventory-title">INVENTORY</span>
+      <button class="hex-slot" id="hex-slot-key" type="button" disabled><span class="hex-slot-shape">&#128273;</span><span>Hex key</span></button>
+      <button class="hex-slot" id="hex-slot-smoker" type="button" disabled><span class="hex-slot-shape">&#128168;</span><span>Smoker</span></button>
+      <button class="hex-slot" id="hex-slot-chart" type="button"><span class="hex-slot-shape">&#128220;</span><span>Bee chart</span></button>
+    </div>
+    <span class="hex-keys">Keys: 0-9 code &middot; H hint &middot; M mute &middot; &#8592;&#8594; select</span>
+  </footer>
+
+  <!-- top chrome (level 2) -->
   <header id="topbar">
-    <div class="title-block">
+    <div class="title-block"><span class="level-badge level-badge-2">LEVEL 2 / 2</span>
       <h1>The Clockmaker&rsquo;s Midnight</h1>
       <p>One room &middot; three locks &middot; every clue in plain sight<span class="xmas-only merry-tag"> &middot; Merry Midnight</span></p>
     </div>
@@ -24,6 +161,7 @@
       <span>Time <strong id="clock-elapsed">00:00</strong></span>
       <span>Moves <strong id="moves">0</strong></span>
       <button id="mode-btn" type="button" aria-pressed="true" title="Toggle Christmas / Classic look">&#127876; Christmas</button>
+      <button id="sound-btn" type="button" aria-pressed="true" title="Toggle sound (M)">&#128266; Sound</button>
       <button id="hint-btn" type="button">Hint</button>
       <button id="reset-btn" type="button">Restart</button>
     </div>
@@ -289,6 +427,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
-<script src="game.js?v=5"></script>
+<script src="game.js?v=6"></script>
+<script src="hex.js?v=6"></script>
 </body>
 </html>
