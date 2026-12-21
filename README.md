@@ -20,9 +20,11 @@ no dependencies — the whole room is hand-drawn CSS over three static files
 
 1. **Combination dial (I)** — the clockmaker's notebook on the desk explains
    how the dial remembers the hour the tower clock stopped. Read the clock.
-2. **Brass padlock (II)** — its key sleeps where the clockmaker writes.
+2. **Brass padlock (II)** — its key sleeps where the clockmaker writes, dry and stiff;
+   wake it with warm candle wax before it will turn.
 3. **Iron gear plate (III)** — behind the portrait sleeps the spare heart
-   of the door. Give it back.
+   of the door. Seat it, then turn it click by click until its marker
+   tooth points to XII.
 
 Select an inventory item, then click where it belongs. A hint button and an
 objective line always point at the next lock; lock pips in the header track

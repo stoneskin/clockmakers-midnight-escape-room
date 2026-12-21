@@ -339,7 +339,13 @@ button:focus-visible { outline: 2px solid #ffb65c; outline-offset: 2px; }
           mask: radial-gradient(circle, transparent 0 16%, #000 17%);
   opacity: 0; transition: opacity .4s;
 }
+.keyhole-plate.gear-seated .socket-gear { opacity: 1; transition: opacity .4s, transform .35s ease; }
 .keyhole-plate.gear-in .socket-gear { opacity: 1; animation: gear-turn 2.4s linear infinite; }
+.socket-gear::after { content: ""; position: absolute; left: 50%; top: 1%; width: 9%; height: 20%;
+  transform: translateX(-50%); background: #fff3c4; border-radius: 40%; box-shadow: 0 0 6px #ffb65c; }
+.dial-plate.wrong { animation: dial-shake .3s ease; }
+@keyframes dial-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+button.candle { border: 0; padding: 0; cursor: pointer; }
 @keyframes gear-turn { to { transform: rotate(360deg); } }
 .keyhole {
   position: absolute; right: 34px; top: 34%; width: 26px; height: 26px;

@@ -1,7 +1,8 @@
 "use strict";
 /* The Clockmaker's Midnight — puzzle state machine.
    Chain: clock + notebook -> dial code 1147 -> drawer -> brass key
-          -> padlock -> portrait -> door gear -> gear mechanism -> door. */
+          -> candle wax on the dry key -> padlock -> portrait -> door gear
+          -> seat gear, turn marker tooth to XII -> door. */
 
 const CODE = [1, 1, 4, 7]; // tower clock stopped at 11:47, hour first
 
@@ -9,9 +10,12 @@ const state = {
   digits: [0, 0, 0, 0],
   dialSolved: false,
   keyHeld: false,
+  keyOiled: false,
   padlockOpen: false,
   portraitSlid: false,
   gearHeld: false,
+  gearSeated: false,
+  gearTurns: 0,
   gearIn: false,
   escaped: false,
   selected: null, // "key" | "gear" | "note" | null
@@ -46,9 +50,11 @@ function objective() {
   if (state.escaped) return "You are out. The clock can stop for someone else now.";
   if (!state.dialSolved) return "Lock 1 — the dial remembers when the tower clock stopped.";
   if (!state.keyHeld) return "The drawer clicked open. Take what sleeps where the clockmaker writes.";
-  if (!state.padlockOpen) return "Lock 2 — select the brass key, then try it on the padlock.";
+  if (!state.keyOiled) return "The brass key is dry and stiff. The notebook says how to wake it.";
+  if (!state.padlockOpen) return "Lock 2 — select the waxed brass key, then try it on the padlock.";
   if (!state.gearHeld) return "Behind the portrait sleeps the spare heart of the door.";
-  if (!state.gearIn) return "Lock 3 — give the gear back to the iron plate.";
+  if (!state.gearSeated) return "Lock 3 — give the gear back to the iron plate.";
+  if (!state.gearIn) return "Lock 3 — turn the seated gear until its marker tooth points to XII.";
   return "All three locks are open. Push the door.";
 }
 
@@ -98,10 +104,23 @@ function buildDial() {
   });
 }
 
+let dialFeedbackTimer = null;
 function turnDigit(i, delta) {
   if (state.dialSolved || state.escaped) return;
   state.digits[i] = (state.digits[i] + delta + 10) % 10;
   move();
+  clearTimeout(dialFeedbackTimer);
+  if (!state.digits.every((d, j) => d === CODE[j])) {
+    // Wrong-code feedback: a shake now, a hint once the player pauses.
+    els.dialPlate.classList.remove("wrong");
+    void els.dialPlate.offsetWidth;
+    els.dialPlate.classList.add("wrong");
+    dialFeedbackTimer = setTimeout(() => {
+      if (!state.dialSolved && state.digits.some((d) => d !== 0)) {
+        toast("The dial turns, but nothing clicks. When did the tower clock stop?");
+      }
+    }, 1100);
+  }
   if (state.digits.every((d, j) => d === CODE[j])) {
     state.dialSolved = true;
     els.dialPlate.classList.add("solved");
@@ -143,7 +162,17 @@ els.drawer.addEventListener("click", () => {
   state.keyHeld = true;
   state.selected = "key";
   els.drawer.classList.add("key-taken");
-  toast("Taken: a heavy brass key, still warm from the candlelight.");
+  toast("Taken: a heavy brass key, dry and stiff from sleeping so long.");
+  render();
+});
+
+$("candle").addEventListener("click", () => {
+  move();
+  if (!state.keyHeld) { toast("Warm wax pools under the flame. Useful, for something dry."); return; }
+  if (state.keyOiled) { toast("The key already gleams with wax."); return; }
+  if (state.selected !== "key") { toast("Select the brass key first, then dip it in the warm wax."); return; }
+  state.keyOiled = true;
+  toast("You dip the key's teeth in warm wax. Now it will turn.");
   render();
 });
 
@@ -152,6 +181,7 @@ els.padlock.addEventListener("click", () => {
   move();
   if (!state.keyHeld) { toast("A brass padlock, chained across the door. It wants its key."); return; }
   if (state.selected !== "key") { toast("Select the brass key in your inventory first."); return; }
+  if (!state.keyOiled) { toast("The dry key grinds and will not turn. Wake it with warm candle wax."); return; }
   state.padlockOpen = true;
   state.selected = null;
   els.padlock.classList.add("open");
@@ -162,6 +192,10 @@ els.padlock.addEventListener("click", () => {
 
 els.portrait.addEventListener("click", () => {
   move();
+  if (!state.padlockOpen) {
+    toast("The portrait will not budge while the chain still holds the room shut.");
+    return;
+  }
   if (!state.portraitSlid) {
     state.portraitSlid = true;
     els.portrait.classList.add("slid");
@@ -182,15 +216,30 @@ function takeGear() {
   render();
 }
 
+const GEAR_TARGET_TURNS = 3; // marker tooth starts pointing right; 3 clicks bring it to XII
 els.keyholePlate.addEventListener("click", () => {
   move();
   if (state.gearIn) { toast("The gear turns, patient as a heartbeat. The plate has let go."); return; }
   if (!state.gearHeld) { toast("An iron plate with an empty gear socket. Something round is missing."); return; }
-  if (state.selected !== "gear") { toast("Select the door gear in your inventory first."); return; }
-  state.gearIn = true;
-  state.selected = null;
-  els.keyholePlate.classList.add("gear-in", "released");
-  toast("The gear seats with a deep clunk. Three locks, all open.");
+  if (!state.gearSeated) {
+    if (state.selected !== "gear") { toast("Select the door gear in your inventory first."); return; }
+    state.gearSeated = true;
+    state.selected = null;
+    els.keyholePlate.classList.add("gear-seated");
+    $("socket-gear").style.transform = "rotate(90deg)";
+    toast("The gear seats with a deep clunk, marker tooth pointing right. Turn it to XII.");
+    render();
+    return;
+  }
+  state.gearTurns += 1;
+  $("socket-gear").style.transform = `rotate(${90 + state.gearTurns * 90}deg)`;
+  if (state.gearTurns % 4 === GEAR_TARGET_TURNS) {
+    state.gearIn = true;
+    els.keyholePlate.classList.add("gear-in", "released");
+    toast("Click — marker tooth to XII. The plate lets go. Three locks, all open.");
+  } else {
+    toast(`Click. The marker tooth points ${["right", "down", "left", "up"][state.gearTurns % 4]} — not XII yet.`);
+  }
   render();
 });
 
@@ -215,9 +264,11 @@ $("hint-btn").addEventListener("click", () => {
   move();
   if (!state.dialSolved) toast("Hint: read the notebook, then look at the tower clock. Hour first, then minute.");
   else if (!state.keyHeld) toast("Hint: the desk drawer is open now.");
-  else if (!state.padlockOpen) toast("Hint: select the brass key, then click the padlock.");
+  else if (!state.keyOiled) toast("Hint: select the dry key, then click the lit candle to wax its teeth.");
+  else if (!state.padlockOpen) toast("Hint: select the waxed brass key, then click the padlock.");
   else if (!state.gearHeld) toast("Hint: the portrait is not fixed to the wall.");
-  else if (!state.gearIn) toast("Hint: select the gear, then click the iron plate under the dial.");
+  else if (!state.gearSeated) toast("Hint: select the gear, then click the iron plate under the dial.");
+  else if (!state.gearIn) toast("Hint: click the seated gear to turn it; its bright marker tooth must point up, to XII.");
   else toast("Hint: push the door.");
 });
 
@@ -250,11 +301,15 @@ render();
   if (pose === "dial") { clickDigit(0, 1); clickDigit(1, 1); clickDigit(2, 4); return; }
   clickDigit(0, 1); clickDigit(1, 1); clickDigit(2, 4); clickDigit(3, 7);
   els.drawer.click();
+  $("candle").click();        // wax the dry key
   els.padlock.click();
   if (pose === "mid") return;
   els.portrait.click();       // slide
   els.niche.click();          // take gear
   els.keyholePlate.click();   // seat gear
+  els.keyholePlate.click();   // turn x3: marker tooth to XII
+  els.keyholePlate.click();
+  els.keyholePlate.click();
   $("door").click();          // escape
   if (pose === "escaped") {
     els.banner.hidden = false; // do not wait for the swing in a still
