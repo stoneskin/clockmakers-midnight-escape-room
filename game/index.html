@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Beekeeper's Hex — 6 sides, 3 hives, 1 honeycomb code</title>
-<link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="hex.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="hex.css?v=7">
 </head>
 <body class="christmas level-1">
 <main id="stage" aria-label="The Clockmaker's Midnight escape room">
@@ -52,6 +52,13 @@
       <span class="hex-label">BEESWAX CANDLE</span>
     </button>
 
+    <svg class="bee-trails" viewBox="0 0 1280 600" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M280,120 C420,60 600,140 745,85" fill="none" stroke="rgba(255,233,168,.55)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <path d="M150,470 C190,430 210,450 222,418" fill="none" stroke="rgba(255,233,168,.45)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+    </svg>
+    <i class="bee bee-fly fly-1" aria-hidden="true"></i>
+    <i class="bee bee-fly fly-2" aria-hidden="true"></i>
+
     <!-- centre: chart + bench with color wheel and jars -->
     <div class="hex-chart" aria-label="Bee chart: queen to red poppy, worker to orange marigold, drone to purple lavender">
       <h2>BEE CHART</h2>
@@ -64,7 +71,7 @@
     <div class="hex-bench">
       <button class="hex-hot color-wheel" id="color-wheel" type="button" aria-label="Six-segment color wheel, click to rotate">
         <span class="wheel-marker" aria-hidden="true">&#9660;</span>
-        <span class="wheel-disc" id="wheel-disc"></span>
+        <span class="wheel-disc" id="wheel-disc"></span><span class="wheel-shine" aria-hidden="true"></span>
         <span class="wheel-hub">TURN</span>
         <span class="hex-label">LOCK 1 &middot; COLOR WHEEL</span>
       </button>
@@ -121,10 +128,6 @@
     <!-- Christmas layer (border dressing only, labels stay clear) -->
     <div class="hex-xmas xmas-only" aria-hidden="true">
       <svg class="hex-lights hex-lights-top" viewBox="0 0 1280 54" preserveAspectRatio="none"><path d="M0,4 Q160,52 320,10 Q480,54 640,12 Q800,54 960,10 Q1120,52 1280,6" fill="none" stroke="#123524" stroke-width="3" stroke-dasharray="7 6"/></svg>
-      <div class="hex-snow"></div>
-      <div class="hex-wreath"><span class="hex-wreath-berries"></span><span class="hex-wreath-bow"></span></div>
-      <div class="hex-stockings"><span class="hex-stocking hs-red"></span><span class="hex-stocking hs-green"></span><span class="hex-stocking hs-gold"></span></div>
-      <div class="hex-holly hex-holly-l"></div><div class="hex-holly hex-holly-r"></div>
     </div>
 
     <div class="level-banner" id="level-banner" hidden>
@@ -427,7 +430,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
-<script src="game.js?v=6"></script>
-<script src="hex.js?v=6"></script>
+<script src="game.js?v=7"></script>
+<script src="hex.js?v=7"></script>
 </body>
 </html>

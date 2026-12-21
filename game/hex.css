@@ -455,3 +455,310 @@ body.christmas #hex-room .hex-wall {
 }
 .hex-keys { color: #cbb27a; font-size: 12.5px; letter-spacing: .05em; white-space: nowrap; }
 #hex-toastline { max-width: 38%; }
+
+/* ================= v6.1 visual polish (Stone review) ================= */
+/* top bar breathing room */
+.hex-title { min-width: 226px; }
+.hex-locks { gap: 9px; }
+.hex-lock-chip { font-size: 12px; padding: 10px 13px; letter-spacing: .07em; }
+.hex-stats { gap: 7px; }
+
+/* room depth: vignette + richer wall */
+#hex-room::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(88% 82% at 50% 42%, transparent 52%, rgba(5,2,0,.52) 100%);
+}
+.hex-wall {
+  background:
+    radial-gradient(46% 72% at 12% 54%, rgba(255,190,70,.34), transparent 62%),
+    radial-gradient(40% 62% at 88% 28%, rgba(255,150,60,.22), transparent 62%),
+    radial-gradient(60% 46% at 50% 0%, rgba(255,220,140,.13), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(10,5,2,.5) 0 3px, transparent 3px 160px),
+    repeating-linear-gradient(90deg, rgba(255,220,150,.045) 3px 5px, transparent 5px 160px),
+    linear-gradient(#453014, #2e1d0a 52%, #1a0f05);
+  box-shadow: inset 0 -54px 66px rgba(0,0,0,.66), inset 0 30px 50px rgba(0,0,0,.55);
+}
+body.christmas #hex-room .hex-wall {
+  background:
+    radial-gradient(46% 72% at 12% 54%, rgba(255,190,70,.34), transparent 62%),
+    radial-gradient(40% 62% at 88% 28%, rgba(255,90,80,.18), transparent 62%),
+    radial-gradient(60% 46% at 50% 0%, rgba(255,220,140,.13), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(10,5,2,.5) 0 3px, transparent 3px 160px),
+    linear-gradient(#473216, #301f0b 52%, #1c1106);
+}
+/* floor: real hex tiles in perspective, fading into the wall shadow */
+.hex-floor { overflow: hidden; background: linear-gradient(#241505, #120a03); }
+.hex-floor::before {
+  content: ""; position: absolute; left: -12%; right: -12%; top: -70%; bottom: -30%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23f4c430' stroke-opacity='.34' stroke-width='2'%3E%3Cpath d='M28 2 54 17v30L28 62 2 47V17Z'/%3E%3Cpath d='M28 50 54 65v30L28 110 2 95V65Z'/%3E%3Cpath d='M0 26h2M54 26h2M0 74h2M54 74h2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 62px 107px;
+  transform: perspective(420px) rotateX(56deg);
+  transform-origin: 50% 100%;
+}
+.hex-floor::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(8,4,1,.78), rgba(8,4,1,.18) 46%, rgba(244,196,48,.07));
+}
+
+/* real hexagon comb (SVG injected by hex.js) */
+.hive-comb {
+  background: radial-gradient(74% 64% at 50% 42%, #e8a81c, #c98a10 70%, #9a6a14);
+  box-shadow: inset 0 0 0 3px rgba(122,78,10,.8), inset 0 0 40px rgba(90,55,5,.75);
+}
+.comb-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hive-frame::after { /* glass sheen */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(112deg, rgba(255,248,220,.20) 0%, rgba(255,248,220,.05) 26%, transparent 42%);
+}
+.mini-hive-body {
+  background: radial-gradient(74% 64% at 50% 40%, #e8a81c, #c98a10 72%, #9a6a14);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 3px rgba(122,78,10,.75), inset 0 0 22px rgba(90,55,5,.7), 0 12px 24px rgba(0,0,0,.55);
+}
+.mini-hive-body::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(112deg, rgba(255,248,220,.18), transparent 40%);
+}
+
+/* drawn bees + flight trails */
+.bee { width: 34px; height: 25px; background: none; box-shadow: none; z-index: 3; }
+.bee::before, .bee::after { display: none; }
+.bee svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0,0,0,.55)); }
+.mini-hive .bee { width: 30px; height: 22px; top: 34%; }
+.bee-trails { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.bee-fly { z-index: 6; animation: bee-bob 2.6s ease-in-out infinite; }
+.fly-1 { left: 34.5%; top: 15.5%; }
+.fly-2 { left: 39%; top: 56%; transform: scaleX(-1); animation-delay: -1.2s; }
+.fly-3 { left: 76.5%; top: 11%; animation-delay: -.6s; }
+@keyframes bee-bob { 0%,100% { margin-top: 0; } 50% { margin-top: -9px; } }
+
+/* label clear of the candle flame: hive label rides the top edge */
+.hive-big .hex-label { bottom: auto; top: -27px; left: 12px; transform: none; z-index: 8; }
+.hex-candle .hex-label { bottom: -25px; }
+.candle-glowdot { width: 250%; top: -52%; background: radial-gradient(closest-side, rgba(255,196,80,.66), rgba(255,150,50,.22) 55%, transparent); }
+
+/* gem-tone wheel with gold separators + shine */
+.wheel-disc {
+  background:
+    radial-gradient(closest-side, rgba(255,248,220,.20), transparent 68%),
+    conic-gradient(from -30deg,
+      #8f1d2c 0deg 57deg, #e8c15a 57deg 60deg,
+      #c25e10 60deg 117deg, #e8c15a 117deg 120deg,
+      #d99a10 120deg 177deg, #e8c15a 177deg 180deg,
+      #14663c 180deg 237deg, #e8c15a 237deg 240deg,
+      #1d4e89 240deg 297deg, #e8c15a 297deg 300deg,
+      #5b2a86 300deg 357deg, #e8c15a 357deg 360deg);
+  border: 6px solid #2a1a08;
+  box-shadow: 0 0 0 3px #c98f10, 0 18px 36px rgba(0,0,0,.65), inset 0 0 30px rgba(0,0,0,.45);
+}
+.wheel-shine {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 2;
+  background: radial-gradient(58% 42% at 34% 24%, rgba(255,248,220,.34), transparent 70%);
+}
+.wheel-hub { z-index: 3; box-shadow: 0 0 0 2.5px #c98f10, 0 6px 14px rgba(0,0,0,.6); }
+
+/* honey jars: round shoulders, wooden lid, glass, wavy honey surface */
+.jar-lid {
+  left: 12%; right: 12%; height: 12%;
+  background:
+    repeating-linear-gradient(90deg, rgba(56,32,10,.55) 0 2px, transparent 2px 9px),
+    linear-gradient(#a06a2c, #6e4514 70%, #54350e);
+  border-radius: 7px 7px 3px 3px;
+  box-shadow: 0 4px 8px rgba(0,0,0,.5);
+}
+.jar-body {
+  left: 1%; right: 1%; top: 11%;
+  border-radius: 46% 46% 18px 18px / 15% 15% 18px 18px;
+  background: linear-gradient(100deg, rgba(255,248,220,.34), rgba(255,248,220,.08) 52%, rgba(255,248,220,.26));
+}
+.jar-body::after { /* glass highlight stripe */
+  content: ""; position: absolute; left: 13%; top: 9%; bottom: 12%; width: 15%;
+  border-radius: 999px; z-index: 3; pointer-events: none;
+  background: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,.12));
+}
+.jar-fill { border-radius: 0 0 14px 14px; }
+.jar-fill::before { /* wavy honey surface */
+  content: ""; position: absolute; left: -6%; right: -6%; top: -9px; height: 16px;
+  background: radial-gradient(13px 9px at 13px 9px, inherit 98%, transparent);
+  background-color: inherit;
+  border-radius: 50%;
+  filter: brightness(1.22);
+}
+.fill-red { background: linear-gradient(#e86a4a, #a51f2d); }
+.fill-orange { background: linear-gradient(#f5a03c, #c25e10); }
+.fill-purple { background: linear-gradient(#9a63d6, #5b2a86); }
+.honey-jar.filled .jar-body {
+  box-shadow: 0 0 34px rgba(244,196,48,.9), inset 0 -16px 24px rgba(0,0,0,.3);
+}
+
+/* bench: perspective top surface + front edge */
+.hex-bench::before {
+  left: -4%; right: -4%; bottom: 19.5%; height: 30px;
+  background: linear-gradient(#a8742f, #7a4d18 62%, #54350e);
+  clip-path: polygon(3.5% 0, 96.5% 0, 100% 100%, 0 100%);
+  border-radius: 0;
+  box-shadow: none;
+}
+.hex-bench::after {
+  content: ""; position: absolute; left: -4%; right: -4%; bottom: calc(19.5% - 13px); height: 13px;
+  background: linear-gradient(#54350e, #38200a);
+  box-shadow: 0 16px 26px rgba(0,0,0,.6);
+}
+.hex-chart, .smoke-sketch { box-shadow: 0 18px 36px rgba(0,0,0,.62), inset 0 0 0 2px rgba(185,127,22,.35); }
+
+/* door: wood grain, arch trim, big glowing hex locks */
+.hex-door-planks {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.45) 0 3px, transparent 3px 40px),
+    repeating-linear-gradient(93deg, rgba(255,214,140,.07) 0 2px, transparent 2px 13px),
+    linear-gradient(rgba(0,0,0,.34) 0 26px, transparent 26px calc(100% - 26px), rgba(0,0,0,.34) calc(100% - 26px)),
+    linear-gradient(#7a4d18, #54350e 58%, #40260a);
+}
+.hex-door::before {
+  content: ""; position: absolute; inset: 10px; z-index: 2; pointer-events: none;
+  border: 3px solid rgba(232,193,90,.75);
+  border-radius: 82px 82px 6px 6px;
+  box-shadow: inset 0 0 22px rgba(0,0,0,.55);
+}
+.door-lock-icon {
+  width: 76px; height: 86px;
+  background: linear-gradient(#3a2a10, #1a0f08);
+  color: #e8c15a;
+  filter: drop-shadow(0 0 3px rgba(232,193,90,.95)) drop-shadow(0 8px 12px rgba(0,0,0,.65));
+}
+.door-lock-icon b { font-size: 32px; margin-top: 13px; }
+.door-lock-icon::before { top: 7px; font-size: 17px; }
+.door-lock-icon.open {
+  background: linear-gradient(#ffe27a, #f4c430 62%, #d99a10);
+  filter: drop-shadow(0 0 13px rgba(244,196,48,.95)) drop-shadow(0 8px 12px rgba(0,0,0,.55));
+}
+#door-lock-1 { top: 14%; } #door-lock-2 { top: 39%; } #door-lock-3 { top: 64%; }
+
+/* inventory: unheld still readable, held pops gold */
+.hex-slot:disabled { opacity: .88; }
+.hex-slot { color: #cbb27a; }
+.hex-slot-shape { background: #4a3410; filter: grayscale(.35) brightness(1.25); }
+.hex-slot.held .hex-slot-shape { filter: none; }
+
+/* Christmas layer, refined: glowing bulbs on a wire, leafy wreath,
+   shaped stockings on hooks, holly leaves */
+.hex-lights-top .bulb { filter: drop-shadow(0 0 7px currentColor); }
+.hex-lights-top .b-red { color: #ff4d4d; } .hex-lights-top .b-gold { color: #ffd94d; }
+.hex-lights-top .b-green { color: #3ddc74; } .hex-lights-top .b-blue { color: #4da3ff; }
+.hex-lights-top .bulb-halo { opacity: .16; fill: currentColor; }
+.hex-wreath { border: none; background: none; box-shadow: 0 10px 20px rgba(0,0,0,.55); }
+.hex-wreath::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(#1f7a4d 0 9deg, #14532f 9deg 18deg, #2e9e57 18deg 27deg, #0f4d2a 27deg 36deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 58%, #000 59%);
+  mask: radial-gradient(closest-side, transparent 58%, #000 59%);
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.5));
+}
+.hex-stockings::before {
+  content: ""; position: absolute; left: -14px; right: -14px; top: -7px; height: 4px;
+  background: linear-gradient(90deg, transparent, #8a5f22 18%, #8a5f22 82%, transparent);
+  border-radius: 999px;
+}
+.hex-stocking { border-radius: 5px 5px 16px 16px; box-shadow: inset 0 11px 0 #fff8dc, inset 0 -7px 0 rgba(255,248,220,.85), 0 7px 13px rgba(0,0,0,.5); }
+.hex-stocking::before { /* hanging hook */
+  content: ""; position: absolute; left: 50%; top: -11px; width: 11px; height: 11px;
+  transform: translateX(-50%); border: 2.5px solid #e8c15a; border-bottom: none;
+  border-radius: 999px 999px 0 0;
+}
+.hex-stocking::after { box-shadow: inset 0 -7px 0 rgba(255,248,220,.85); }
+.hex-holly::before, .hex-holly::after {
+  content: ""; position: absolute; top: 9px; width: 30px; height: 15px;
+  background: linear-gradient(#2e9e57, #14532f);
+  clip-path: polygon(0 50%, 22% 8%, 42% 34%, 62% 4%, 82% 32%, 100% 50%, 82% 70%, 62% 98%, 42% 68%, 22% 94%);
+}
+.hex-holly::before { left: -4px; transform: rotate(-24deg); }
+.hex-holly::after { right: -4px; transform: rotate(204deg); }
+
+/* ============ v6.1 design system (Stone: graphic design discipline) ============
+   Palette (5): walnut #1a0f08 / walnut-mid #54350e / honey #f4c430 /
+   cream #fff8dc / accent red #a51f2d. One border+shadow language for every
+   panel, three type tiers, 8px spacing grid. Christmas changes atmosphere
+   only: top light strand, warm red-gold wash, subtitle. Layout identical. */
+:root {
+  --walnut: #1a0f08; --walnut-mid: #54350e; --honey: #f4c430;
+  --cream: #fff8dc; --accent: #a51f2d;
+  --panel-border: 4px solid #6b4218;
+  --panel-shadow: 0 16px 32px rgba(0,0,0,.58);
+  --panel-radius: 12px;
+}
+.hex-chart, .smoke-sketch, .hive-frame, .hex-keypad {
+  border: var(--panel-border); border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+}
+.hex-keypad { border-color: #8a5f22; }
+.hex-chart h2, .smoke-sketch h2 { font-size: 17px; letter-spacing: .14em; }
+.hex-label { font-size: 11px; letter-spacing: .1em; padding: 3px 10px; border-width: 1.5px; }
+
+/* top bar: title never collides with lock chips */
+.hex-title { min-width: 212px; }
+.hex-title h1 { font-size: 21px; letter-spacing: .02em; }
+.hex-lock-chip { font-size: 11.5px; padding: 9px 11px; }
+
+/* visual hierarchy: door+locks first, current lock second, clues third.
+   Non-current lock areas recede; current area gets a honey ring. */
+.hex-bench, .hex-keypad, .hex-hives, .smoke-sketch, .hex-chart {
+  transition: filter .45s ease;
+}
+body[data-current-lock="1"] .hex-keypad,
+body[data-current-lock="1"] .hex-hives,
+body[data-current-lock="1"] .smoke-sketch { filter: brightness(.72) saturate(.72); }
+body[data-current-lock="2"] .hex-bench,
+body[data-current-lock="2"] .hex-hives,
+body[data-current-lock="2"] .smoke-sketch { filter: brightness(.72) saturate(.72); }
+body[data-current-lock="3"] .hex-bench,
+body[data-current-lock="3"] .hex-keypad { filter: brightness(.72) saturate(.72); }
+body[data-current-lock="1"] .color-wheel { filter: drop-shadow(0 0 14px rgba(244,196,48,.55)); }
+body[data-current-lock="2"] .hex-keypad { box-shadow: var(--panel-shadow), 0 0 26px rgba(244,196,48,.5); }
+body[data-current-lock="3"] .hex-hives { filter: drop-shadow(0 0 14px rgba(244,196,48,.5)); }
+.hex-chart { filter: brightness(.96); } /* clue panel: readable, never loudest */
+
+/* flying bees live in empty wall space only, never over UI */
+.fly-1 { left: 58.5%; top: 13%; }
+.fly-2 { left: 20.8%; top: 63%; }
+.bee-trails path { stroke-opacity: .5; }
+
+/* jar honey surface: clean ellipse, no scallop artifacts */
+.jar-fill::before {
+  left: 1%; right: 1%; top: -8px; height: 15px;
+  background: var(--fill-top, #ffd94d); background-color: var(--fill-top, #ffd94d);
+  border-radius: 50%; filter: none; opacity: .95;
+}
+.fill-red { --fill-top: #e86a4a; } .fill-orange { --fill-top: #f5a03c; } .fill-purple { --fill-top: #9a63d6; }
+
+/* floor tiles: larger, quieter */
+.hex-floor::before { background-size: 84px 145px; opacity: .55; }
+
+/* Christmas = atmosphere only. Warm wash under everything, one light
+   strand along the top border, subtitle. No floating dressing. */
+body.christmas #hex-room::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(70% 52% at 50% -6%, rgba(255,120,80,.20), transparent 66%),
+    radial-gradient(46% 60% at 88% 24%, rgba(165,31,45,.16), transparent 64%),
+    radial-gradient(40% 54% at 8% 30%, rgba(31,122,77,.13), transparent 64%);
+}
+.hex-xmas { z-index: 14; }
+.hex-lights-top { height: 46px; }
+.hex-wreath, .hex-stockings, .hex-holly, .hex-snow { display: none; }
+
+/* top bar fits 1280 with HINT visible; subtitle one line in both modes */
+#hex-top { gap: 8px; padding: 8px 12px; }
+.hex-title { min-width: 288px; }
+.hex-title h1 { font-size: 20px; }
+.hex-title p { font-size: 12.5px; white-space: nowrap; }
+.hex-locks { gap: 6px; }
+.hex-lock-chip { font-size: 11px; padding: 8px 9px; }
+.hex-cell { width: 18px; height: 21px; }
+#hex-clock { font-size: 15px; margin-left: 5px; }
+#hex-mode-btn, #hex-sound-btn { font-size: 12px; padding: 6px 10px; }
+#hex-hint { font-size: 12.5px; padding: 7px 12px; }
+.hex-stats { gap: 6px; }
+/* mini-hive labels clear of the keypad */
+.hex-hives { top: 33.5%; height: 15%; }
+.hex-keypad { bottom: 12.5%; }
+.fly-2 { left: 17.2%; top: 69%; }

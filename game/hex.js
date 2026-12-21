@@ -119,6 +119,7 @@ function hexRender() {
   hEls.slots.key.classList.toggle("selected", hex.selectedItem === "key");
   hEls.slots.smoker.classList.toggle("selected", hex.selectedItem === "smoker");
   hEls.door.classList.toggle("open", hex.doorOpen);
+  document.body.dataset.currentLock = !hex.lock1 ? "1" : !hex.lock2 ? "2" : !hex.lock3 ? "3" : "0";
 }
 function hexMove() { hex.moves += 1; hexRender(); }
 
@@ -330,8 +331,17 @@ setInterval(() => {
   for (let i = 0; i < 25; i += 1) {
     const x = 26 + i * 51;
     const y = 16 + Math.abs(Math.sin(i * 1.05)) * 26;
+    const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    halo.setAttribute("cx", x); halo.setAttribute("cy", y + 7); halo.setAttribute("r", 17);
+    halo.setAttribute("class", `bulb-halo ${colors[i % 4]}`);
+    svg.appendChild(halo);
+    const sock = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    sock.setAttribute("x", x - 3.5); sock.setAttribute("y", y - 6);
+    sock.setAttribute("width", 7); sock.setAttribute("height", 8); sock.setAttribute("rx", 2);
+    sock.setAttribute("fill", "#123524");
+    svg.appendChild(sock);
     const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 8.5);
+    c.setAttribute("cx", x); c.setAttribute("cy", y + 7); c.setAttribute("r", 8);
     c.setAttribute("class", `bulb ${colors[i % 4]}`);
     c.style.animationDelay = `${(i % 5) * 0.34}s`;
     svg.appendChild(c);
@@ -384,12 +394,83 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+
+/* ---- v6.1 visual dressing: real hexagon comb + drawn bees (no game logic) ---- */
+(function buildCombAndBees() {
+  const NS = "http://www.w3.org/2000/svg";
+  const honey = ["#f7c948", "#f4c430", "#eaa81c", "#ffd94d", "#d99a10", "#f2b705"];
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  function combSVG(cols, rows, r) {
+    const w = Math.sqrt(3) * r, svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${cols * w + w / 2} ${(rows - 1) * 1.5 * r + 2 * r}`);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    svg.setAttribute("class", "comb-svg");
+    svg.setAttribute("aria-hidden", "true");
+    for (let row = 0; row < rows; row += 1) {
+      for (let col = 0; col < cols; col += 1) {
+        const cx = w / 2 + col * w + (row % 2 ? w / 2 : 0);
+        const cy = r + row * 1.5 * r;
+        const pts = [];
+        for (let k = 0; k < 6; k += 1) {
+          const a = Math.PI / 180 * (60 * k - 90);
+          pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+        }
+        const cell = document.createElementNS(NS, "polygon");
+        const roll = rnd();
+        cell.setAttribute("points", pts.join(" "));
+        cell.setAttribute("fill", roll < 0.16 ? "#f7e3a1" : roll < 0.24 ? "#9a6a14" : honey[Math.floor(rnd() * honey.length)]);
+        cell.setAttribute("stroke", "#7a4e0a");
+        cell.setAttribute("stroke-width", "2");
+        svg.appendChild(cell);
+        if (roll >= 0.24 && rnd() < 0.5) { // glossy honey highlight
+          const hi = document.createElementNS(NS, "polygon");
+          hi.setAttribute("points", pts.map((pt) => {
+            const [x, y] = pt.split(",").map(Number);
+            return `${(cx + (x - cx) * 0.55).toFixed(1)},${(cy + (y - cy) * 0.55 - r * 0.12).toFixed(1)}`;
+          }).join(" "));
+          hi.setAttribute("fill", "rgba(255,248,220,.38)");
+          svg.appendChild(hi);
+        }
+      }
+    }
+    return svg;
+  }
+  const big = document.querySelector(".hive-comb");
+  if (big) big.appendChild(combSVG(7, 11, 26));
+  document.querySelectorAll(".mini-hive-body").forEach((el) => el.appendChild(combSVG(4, 5, 20)));
+
+  let beeN = 0;
+  document.querySelectorAll(".bee").forEach((el) => {
+    beeN += 1;
+    el.innerHTML =
+      `<svg viewBox="0 0 44 32" aria-hidden="true">` +
+      `<defs><clipPath id="beeclip${beeN}"><ellipse cx="20" cy="19" rx="14" ry="9.5"/></clipPath></defs>` +
+      `<ellipse cx="17" cy="8" rx="10" ry="5" fill="rgba(255,248,220,.8)" stroke="rgba(185,127,22,.5)" transform="rotate(-28 17 8)"/>` +
+      `<ellipse cx="27" cy="7" rx="9" ry="4.6" fill="rgba(255,248,220,.65)" stroke="rgba(185,127,22,.45)" transform="rotate(24 27 7)"/>` +
+      `<path d="M5,19 L0,16 L5,23 Z" fill="#1a0f08"/>` +
+      `<ellipse cx="20" cy="19" rx="14" ry="9.5" fill="#f4c430"/>` +
+      `<g clip-path="url(#beeclip${beeN})" fill="#1a0f08">` +
+      `<rect x="11" y="8" width="5" height="22" transform="rotate(6 13 19)"/>` +
+      `<rect x="20" y="8" width="5.5" height="22" transform="rotate(6 22 19)"/>` +
+      `<rect x="29" y="8" width="4.5" height="22" transform="rotate(6 31 19)"/></g>` +
+      `<ellipse cx="20" cy="19" rx="14" ry="9.5" fill="none" stroke="#7a4e0a" stroke-width="1.4"/>` +
+      `<circle cx="36" cy="17" r="5.6" fill="#2a1a08"/>` +
+      `<circle cx="38" cy="15.4" r="1.5" fill="#fff8dc"/>` +
+      `<path d="M38,12 C40,7 43,5 44,5 M35,11.5 C35,6.5 37,3.5 38.5,2" fill="none" stroke="#2a1a08" stroke-width="1.6" stroke-linecap="round"/>` +
+      `</svg>`;
+  });
+})();
+
 hexRender();
 
 /* Screenshot poses: ?state=hex1|hex2|hex3|level2 — reached by real clicks. */
 (function hexPose() {
   const pose = new URLSearchParams(window.location.search).get("state");
   if (!pose || !pose.startsWith("hex") && pose !== "level2") return;
+  const poseSecs = { hex1: 167, hex2: 252, hex3: 338, level2: 401 }[pose] || 0;
+  hex.startedAt = Date.now() - poseSecs * 1000;
+  hEls.clock.textContent = `${String(Math.floor(poseSecs / 60)).padStart(2, "0")}:${String(poseSecs % 60).padStart(2, "0")}`;
   const turnTo = (color) => {
     let guard = 0;
     while (WHEEL_COLORS[hex.wheel % 6] !== color && guard++ < 8) hEls.wheel.click();
@@ -419,4 +500,5 @@ hexRender();
   h$("drawer").click();
   h$("candle").click();
   h$("padlock").click();
+  try { state.startedAt = Date.now() - poseSecs * 1000; } catch (e) { /* timer pose only */ }
 })();
