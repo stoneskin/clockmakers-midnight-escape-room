@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Midnight — Escape Room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="The Clockmaker's Midnight escape room">
+  <!-- top chrome -->
+  <header id="topbar">
+    <div class="title-block">
+      <h1>The Clockmaker&rsquo;s Midnight</h1>
+      <p>One room &middot; three locks &middot; every clue in plain sight</p>
+    </div>
+    <div class="lock-progress" aria-label="Lock progress">
+      <span class="pip" id="pip-dial" title="Combination dial"></span>
+      <span class="pip" id="pip-padlock" title="Brass padlock"></span>
+      <span class="pip" id="pip-keyhole" title="Iron keyhole plate"></span>
+      <strong id="lock-count">0 / 3 locks</strong>
+    </div>
+    <div class="stats">
+      <span>Time <strong id="clock-elapsed">00:00</strong></span>
+      <span>Moves <strong id="moves">0</strong></span>
+      <button id="hint-btn" type="button">Hint</button>
+      <button id="reset-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <!-- the room -->
+  <section id="room">
+    <div class="wall-panels" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="rug" aria-hidden="true"></div>
+    <div class="candle-glow glow-left" aria-hidden="true"></div>
+    <div class="candle-glow glow-right" aria-hidden="true"></div>
+    <div class="dust" aria-hidden="true"></div>
+
+    <!-- left: bookshelf + desk + notebook + drawer -->
+    <div class="bookshelf" aria-hidden="true">
+      <div class="shelf"><i class="book b1"></i><i class="book b2"></i><i class="book b3"></i><i class="book b4"></i><i class="book b5"></i></div>
+      <div class="shelf"><i class="book b6"></i><i class="book b7"></i><i class="jar"></i><i class="book b8"></i><i class="book b9"></i></div>
+      <div class="shelf"><i class="book b10"></i><i class="book b11"></i><i class="book b12"></i><i class="hourglass"></i></div>
+    </div>
+
+    <div class="desk">
+      <div class="desk-top">
+        <button class="hotspot notebook" id="notebook" type="button" aria-label="Read the open notebook">
+          <span class="notebook-pages">
+            <span class="note-line strong">For whoever is locked in —</span>
+            <span class="note-line">The dial remembers when</span>
+            <span class="note-line">the tower clock stopped:</span>
+            <span class="note-line"><strong>hour first, then minute.</strong></span>
+            <span class="note-line faint">— E. Vane, clockmaker</span>
+          </span>
+          <span class="hotspot-label">Notebook</span>
+        </button>
+        <div class="candle" aria-hidden="true"><span class="flame"></span></div>
+        <div class="inkwell" aria-hidden="true"></div>
+        <div class="pocket-watch" aria-hidden="true"></div>
+      </div>
+      <button class="hotspot drawer" id="drawer" type="button" aria-label="Desk drawer">
+        <span class="drawer-face"><span class="drawer-knob"></span></span>
+        <span class="drawer-inside">
+          <span class="brass-key" id="brass-key" aria-hidden="true"></span>
+        </span>
+        <span class="hotspot-label">Desk drawer</span>
+      </button>
+    </div>
+
+    <!-- centre: arched door with three locks -->
+    <div class="door-arch">
+      <div class="arch-stones" aria-hidden="true"></div>
+      <div class="door-light" aria-hidden="true"></div>
+      <button class="door" id="door" type="button" aria-label="The locked door">
+        <span class="door-planks" aria-hidden="true"></span>
+        <span class="door-brace brace-top" aria-hidden="true"></span>
+        <span class="door-brace brace-bottom" aria-hidden="true"></span>
+        <span class="door-ring" aria-hidden="true"></span>
+      </button>
+
+      <!-- lock 2: brass padlock + chain -->
+      <div class="chain" id="chain" aria-hidden="true"></div>
+      <button class="hotspot padlock" id="padlock" type="button" aria-label="Brass padlock">
+        <span class="padlock-shackle"></span>
+        <span class="padlock-body"><span class="lock-numeral">II</span><span class="padlock-hole"></span></span>
+        <span class="hotspot-label">Lock 2 &middot; padlock</span>
+      </button>
+
+      <!-- lock 1: combination dial -->
+      <div class="dial-plate" id="dial-plate" aria-label="Combination dial, lock 1">
+        <div class="dial-ring" aria-hidden="true"></div>
+        <span class="lock-numeral dial-numeral">I</span><div class="dial-digits" id="dial-digits"></div>
+        <span class="hotspot-label dial-label">Lock 1 &middot; combination dial</span>
+      </div>
+
+      <!-- lock 3: iron keyhole plate + gear mechanism -->
+      <button class="hotspot keyhole-plate" id="keyhole-plate" type="button" aria-label="Iron keyhole plate and gear mechanism">
+        <span class="gear-socket" id="gear-socket"><span class="socket-gear" id="socket-gear"></span></span>
+        <span class="lock-numeral plate-numeral">III</span><span class="keyhole"></span>
+        <span class="hotspot-label">Lock 3 &middot; gear mechanism</span>
+      </button>
+    </div>
+
+    <!-- right: wall clock (the code, in plain sight) + portrait -->
+    <button class="hotspot wall-clock" id="wall-clock" type="button" aria-label="Tower clock, stopped at eleven forty-seven">
+      <span class="clock-face">
+        <span class="clock-numeral n12">XII</span>
+        <span class="clock-numeral n3">III</span>
+        <span class="clock-numeral n6">VI</span>
+        <span class="clock-numeral n9">IX</span>
+        <span class="hand hour-hand"></span>
+        <span class="hand minute-hand"></span>
+        <span class="clock-pin"></span>
+      </span>
+      <span class="pendulum" aria-hidden="true"><span class="pendulum-bob"></span></span>
+      <span class="hotspot-label">Tower clock &middot; stopped</span>
+    </button>
+
+    <div class="portrait-zone">
+      <div class="wall-niche" id="wall-niche">
+        <span class="niche-gear" id="niche-gear" aria-hidden="true"></span>
+        <span class="niche-caption">the spare heart</span>
+      </div>
+      <button class="hotspot portrait" id="portrait" type="button" aria-label="Portrait of the clockmaker">
+        <span class="portrait-canvas">
+          <span class="portrait-head"></span>
+          <span class="portrait-shoulders"></span>
+          <span class="portrait-gear-badge"></span>
+        </span>
+        <span class="hotspot-label">Portrait</span>
+      </button>
+    </div>
+
+    <div class="window" aria-hidden="true">
+      <span class="moon"></span>
+      <span class="window-bars"></span>
+    </div>
+
+    <div class="escaped-banner" id="escaped-banner" hidden>
+      <h2>ESCAPED</h2>
+      <p id="escaped-line">The door swings into the cold, clean night.</p>
+      <button id="again-btn" type="button">Play again</button>
+    </div>
+  </section>
+
+  <!-- bottom: objective + inventory -->
+  <footer id="bottombar">
+    <p id="objective" role="status">Find a way through the door. Start with what is in plain sight.</p>
+    <div class="inventory" aria-label="Inventory">
+      <span class="inventory-title">Inventory</span>
+      <button class="slot" id="slot-key" type="button" disabled>
+        <span class="slot-icon key-icon" aria-hidden="true"></span><span>Brass key</span>
+      </button>
+      <button class="slot" id="slot-gear" type="button" disabled>
+        <span class="slot-icon gear-icon" aria-hidden="true"></span><span>Door gear</span>
+      </button>
+      <button class="slot" id="slot-note" type="button" disabled>
+        <span class="slot-icon note-icon" aria-hidden="true"></span><span>Notebook</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- notebook close-up -->
+  <div class="modal-backdrop" id="notebook-modal" hidden>
+    <div class="modal notebook-closeup" role="dialog" aria-modal="true" aria-labelledby="notebook-title">
+      <h2 id="notebook-title">The clockmaker&rsquo;s notebook</h2>
+      <p>For whoever is locked in —</p>
+      <p>The dial remembers the hour the tower clock stopped.<br>
+         <strong>Hour first, then minute.</strong></p>
+      <p>Behind my portrait sleeps the spare heart of the door.<br>
+         Give it back, and the iron plate will let go.</p>
+      <p class="modal-foot">The brass key sleeps where I write. — E. Vane, clockmaker</p>
+      <button class="modal-close" id="notebook-close" type="button">Close notebook</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
