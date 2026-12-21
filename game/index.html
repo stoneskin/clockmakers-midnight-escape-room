@@ -36,6 +36,10 @@
     <div class="candle-glow glow-left" aria-hidden="true"></div>
     <div class="candle-glow glow-right" aria-hidden="true"></div>
     <div class="dust" aria-hidden="true"></div>
+    <div class="wall-stars" aria-hidden="true"></div>
+    <div class="lantern lantern-left" aria-hidden="true"><span class="lantern-cord"></span><span class="lantern-body"><span class="lantern-flame"></span></span></div>
+    <div class="lantern lantern-right" aria-hidden="true"><span class="lantern-cord"></span><span class="lantern-body"><span class="lantern-flame"></span></span></div>
+    <div class="floor-light" aria-hidden="true"></div>
 
     <!-- left: bookshelf + desk + notebook + drawer -->
     <div class="bookshelf" aria-hidden="true">
@@ -72,6 +76,23 @@
     <!-- centre: arched door with three locks -->
     <div class="door-arch">
       <div class="arch-stones" aria-hidden="true"></div>
+      <svg class="arch-vines" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M28,560 C6,430 44,360 22,250 C8,180 30,90 78,34" fill="none" stroke="#2e7d6b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M372,560 C396,440 356,370 380,258 C392,190 368,96 322,34" fill="none" stroke="#2e7d6b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M78,34 C140,4 260,4 322,34" fill="none" stroke="#2e7d6b" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#3fae8a">
+          <ellipse cx="24" cy="470" rx="17" ry="8" transform="rotate(-38 24 470)"/><ellipse cx="40" cy="392" rx="15" ry="7" transform="rotate(30 40 392)"/>
+          <ellipse cx="20" cy="300" rx="16" ry="8" transform="rotate(-30 20 300)"/><ellipse cx="34" cy="205" rx="14" ry="7" transform="rotate(36 34 205)"/>
+          <ellipse cx="58" cy="112" rx="15" ry="7" transform="rotate(-42 58 112)"/><ellipse cx="112" cy="40" rx="14" ry="7" transform="rotate(18 112 40)"/>
+          <ellipse cx="376" cy="462" rx="17" ry="8" transform="rotate(38 376 462)"/><ellipse cx="360" cy="384" rx="15" ry="7" transform="rotate(-30 360 384)"/>
+          <ellipse cx="380" cy="292" rx="16" ry="8" transform="rotate(30 380 292)"/><ellipse cx="366" cy="198" rx="14" ry="7" transform="rotate(-36 366 198)"/>
+          <ellipse cx="342" cy="106" rx="15" ry="7" transform="rotate(42 342 106)"/><ellipse cx="288" cy="40" rx="14" ry="7" transform="rotate(-18 288 40)"/>
+        </g>
+        <g fill="#e3a82b"><circle cx="30" cy="430" r="5"/><circle cx="370" cy="420" r="5"/><circle cx="46" cy="158" r="4.5"/><circle cx="354" cy="150" r="4.5"/><circle cx="200" cy="16" r="5"/></g>
+      </svg>
+      <span class="arch-gear gear-a" aria-hidden="true"></span>
+      <span class="arch-gear gear-b" aria-hidden="true"></span>
+      <span class="arch-moon" aria-hidden="true"></span>
       <div class="door-light" aria-hidden="true"></div>
       <button class="door" id="door" type="button" aria-label="The locked door">
         <span class="door-planks" aria-hidden="true"></span>
@@ -125,9 +146,32 @@
       </div>
       <button class="hotspot portrait" id="portrait" type="button" aria-label="Portrait of the clockmaker">
         <span class="portrait-canvas">
-          <span class="portrait-head"></span>
-          <span class="portrait-shoulders"></span>
-          <span class="portrait-gear-badge"></span>
+          <svg class="portrait-art" viewBox="0 0 200 190" aria-hidden="true">
+            <circle cx="168" cy="30" r="13" fill="#f4e3ae"/><circle cx="162" cy="26" r="11" fill="#232a5e"/>
+            <g fill="#ffe9b0"><circle cx="26" cy="26" r="2.4"/><circle cx="52" cy="14" r="1.8"/><circle cx="140" cy="16" r="2"/><circle cx="182" cy="66" r="1.8"/><circle cx="16" cy="70" r="1.8"/></g>
+            <path d="M100,196 C96,150 60,138 34,150 C14,159 8,178 8,196 Z" fill="#14535a"/>
+            <path d="M100,196 C104,150 140,138 166,150 C186,159 192,178 192,196 Z" fill="#0f4149"/>
+            <path d="M84,146 L100,176 L116,146 L108,138 L92,138 Z" fill="#f0e6d2"/>
+            <ellipse cx="100" cy="86" rx="46" ry="52" fill="#eec39a"/>
+            <path d="M52,78 C40,30 74,8 100,10 C128,8 162,32 148,80 C146,52 128,38 100,38 C72,38 55,54 52,78 Z" fill="#d8d3e8"/>
+            <path d="M50,74 C42,104 48,126 60,140 C52,112 54,92 58,76 Z" fill="#c9c2de"/>
+            <path d="M150,74 C158,104 152,126 140,140 C148,112 146,92 142,76 Z" fill="#c9c2de"/>
+            <path d="M56,58 C70,44 84,40 96,42" fill="none" stroke="#efeafd" stroke-width="5" stroke-linecap="round"/>
+            <path d="M144,58 C130,44 116,40 104,42" fill="none" stroke="#efeafd" stroke-width="5" stroke-linecap="round"/>
+            <g fill="none" stroke="#e3a82b" stroke-width="3.4">
+              <circle cx="79" cy="84" r="17"/><circle cx="121" cy="84" r="17"/>
+              <path d="M96,82 C99,79 101,79 104,82"/><path d="M62,80 L50,72"/><path d="M138,80 L150,72"/>
+            </g>
+            <circle cx="79" cy="86" r="4.6" fill="#241407"/><circle cx="121" cy="86" r="4.6" fill="#241407"/>
+            <circle cx="80.6" cy="84.4" r="1.5" fill="#fff"/><circle cx="122.6" cy="84.4" r="1.5" fill="#fff"/>
+            <path d="M64,64 C72,59 84,59 92,63" fill="none" stroke="#d8d3e8" stroke-width="6" stroke-linecap="round"/>
+            <path d="M136,64 C128,59 116,59 108,63" fill="none" stroke="#d8d3e8" stroke-width="6" stroke-linecap="round"/>
+            <path d="M100,92 C96,102 95,107 100,110 C104,112 108,110 109,107" fill="none" stroke="#c98d5c" stroke-width="3.4" stroke-linecap="round"/>
+            <ellipse cx="66" cy="106" rx="9" ry="6" fill="#e8907c" opacity=".55"/><ellipse cx="134" cy="106" rx="9" ry="6" fill="#e8907c" opacity=".55"/>
+            <path d="M100,118 C84,108 58,110 46,126 C62,128 74,136 86,132 C94,130 98,124 100,120 C102,124 106,130 114,132 C126,136 138,128 154,126 C142,110 116,108 100,118 Z" fill="#e6e1f2"/>
+            <path d="M74,132 C80,158 90,170 100,172 C110,170 120,158 126,132 C116,140 84,140 74,132 Z" fill="#d8d3e8"/>
+            <g transform="translate(100 182)"><circle r="10" fill="none" stroke="#e3a82b" stroke-width="5" stroke-dasharray="4.4 3.4"/><circle r="3.4" fill="#e3a82b"/></g>
+          </svg>
         </span>
         <span class="hotspot-label">Portrait</span>
       </button>
