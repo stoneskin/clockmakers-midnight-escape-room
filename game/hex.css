@@ -21,7 +21,7 @@ body.level-1 #stage { background: radial-gradient(120% 90% at 50% 0%, #3a2410 0%
 .hex-title { min-width: 238px; }
 .hex-title h1 {
   display: inline-block; margin-left: 8px; vertical-align: middle; white-space: nowrap;
-  font-size: clamp(18px, 1.85vw, 24px); letter-spacing: .04em; font-variant: small-caps;
+  font-size: 23.7px; letter-spacing: .04em; font-variant: small-caps;
   background: linear-gradient(#fff8dc, #f4c430 72%, #c98f10);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 2px 2px rgba(0,0,0,.8));
@@ -76,7 +76,7 @@ body.level-1 #stage { background: radial-gradient(120% 90% at 50% 0%, #3a2410 0%
 #hex-objective {
   position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 20;
   background: rgba(26,15,8,.88); color: #fff8dc; border: 2px solid #f4c430;
-  font-size: clamp(15px, 1.5vw, 20px); font-weight: bold; letter-spacing: .02em;
+  font-size: 19.2px; font-weight: bold; letter-spacing: .02em;
   padding: 9px 30px; white-space: nowrap;
   clip-path: polygon(2.5% 0, 97.5% 0, 100% 50%, 97.5% 100%, 2.5% 100%, 0 50%);
   box-shadow: 0 6px 20px rgba(0,0,0,.55);
@@ -154,7 +154,7 @@ body.level-1 #stage { background: radial-gradient(120% 90% at 50% 0%, #3a2410 0%
   box-shadow: 0 14px 30px rgba(0,0,0,.55); transform: rotate(-.6deg);
 }
 .hex-chart h2 { font-size: 19px; letter-spacing: .16em; text-align: center; margin-bottom: 7px; }
-.hex-chart p { font-size: clamp(14px, 1.25vw, 17.5px); font-weight: bold; line-height: 1.5; }
+.hex-chart p { font-size: 16px; font-weight: bold; line-height: 1.5; }
 .hex-chart .swatch {
   display: inline-block; width: 17px; height: 19px; vertical-align: -3px; margin-right: 7px;
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
@@ -162,7 +162,7 @@ body.level-1 #stage { background: radial-gradient(120% 90% at 50% 0%, #3a2410 0%
 .sw-red { background: #d92b2b; } .sw-orange { background: #f07d18; } .sw-purple { background: #7d3fc4; }
 .hex-chart .chart-code {
   margin-top: 9px; padding-top: 8px; border-top: 2.5px dashed #b97f16;
-  font-size: clamp(13px, 1.15vw, 16px); text-align: center; line-height: 1.45;
+  font-size: 14.7px; text-align: center; line-height: 1.45;
 }
 .hex-bench { position: absolute; left: 23%; bottom: 13.5%; width: 34%; height: 42%; z-index: 4; }
 .hex-bench::before {
@@ -350,7 +350,7 @@ body.level-1 #stage { background: radial-gradient(120% 90% at 50% 0%, #3a2410 0%
   background: linear-gradient(#241505, #150c04);
   border-top: 3px solid #f4c430; box-shadow: 0 -4px 18px rgba(0,0,0,.6);
 }
-#hex-toastline { font-size: clamp(15px, 1.35vw, 19px); font-style: italic; color: #ffe9a8; max-width: 50%; }
+#hex-toastline { font-size: 17.3px; font-style: italic; color: #ffe9a8; max-width: 50%; }
 .hex-inventory { display: flex; align-items: center; gap: 12px; }
 .hex-inventory-title { letter-spacing: .14em; color: #cbb27a; font-weight: bold; font-size: 13px; }
 .hex-slot {
@@ -841,8 +841,8 @@ body[data-mood="smile"] .keeper-girl .face-smile { display: block; }
 .hive-frame { filter: brightness(.72) saturate(.85); }
 .hex-chart { left: 25.5%; width: 22%; padding: 10px 14px 11px; }
 .hex-chart h2 { font-size: 15.5px; }
-.hex-chart p { font-size: clamp(12.5px, 1.1vw, 15.5px); }
-.hex-chart .chart-code { font-size: clamp(11.5px, 1vw, 14px); }
+.hex-chart p { font-size: 14.1px; }
+.hex-chart .chart-code { font-size: 12.8px; }
 .smoke-sketch { right: 23.5%; width: 14%; }
 .hex-hives { right: 23%; width: 15%; }
 .hex-keypad { right: 23.5%; width: 14%; }
@@ -874,3 +874,32 @@ body:not(.christmas) .flora-xmas { display: none; }
 /* v7.1 shot fixes: girl is the hero, labels clear of border flowers */
 .hex-door .hex-label { left: 40%; }
 .hive-big .hex-label { left: 64px; }
+
+/* ============ v7.1: fixed 1280x800 design canvas, letterboxed scale ============
+   The room is composed in absolute percentages + fixed px type, so it only
+   holds together at the design aspect. Pin the stage to 1280x800 and scale
+   the whole canvas to fit any viewport (foldable outer/inner, phones,
+   ultrawide): composition is pixel-identical everywhere, never overlaps. */
+html, body { height: 100%; }
+body { background: radial-gradient(120% 90% at 50% 0%, #232a5e 0%, #141b3d 48%, #070a20 100%); }
+body.level-1 { background: radial-gradient(120% 90% at 50% 0%, #3a2410 0%, #241505 48%, #0d0602 100%); }
+#stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1280px; height: 800px; flex: none;
+  transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+  transform-origin: center center;
+  box-shadow: 0 0 90px rgba(0,0,0,.75);
+}
+
+/* portrait phones: canvas is small, hint in the letterbox (never over it) */
+#rotate-hint {
+  display: none; position: fixed; left: 50%; bottom: 26px; z-index: 5;
+  transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  font-size: 15px; letter-spacing: .04em; color: rgba(255,243,196,.85);
+  text-shadow: 0 1px 6px rgba(0,0,0,.8);
+}
+body.show-rotate-hint #rotate-hint { display: block; }
+
+/* v7.1 fix: smoke-order hexagons fit inside the sketch panel */
+.smoke-seq { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 15px; }
+.smoke-seq span { width: 32px; height: 37px; flex: none; font-size: 17px; }

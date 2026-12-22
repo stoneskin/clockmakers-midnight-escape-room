@@ -1,4 +1,20 @@
 "use strict";
+/* v7.1 fixed-canvas fit: scale the 1280x800 stage to the viewport. */
+(function fitStage() {
+  const apply = () => {
+    const vv = window.visualViewport;
+    const w = vv ? vv.width : window.innerWidth;
+    const h = vv ? vv.height : window.innerHeight;
+    const scale = Math.min(w / 1280, h / 800);
+    document.documentElement.style.setProperty("--stage-scale", String(scale));
+    document.body.classList.toggle("show-rotate-hint", h > w && scale < 0.45);
+  };
+  apply();
+  window.addEventListener("resize", apply);
+  window.addEventListener("orientationchange", apply);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", apply);
+})();
+
 /* The Beekeeper's Hex — level 1. Chain: color wheel jars -> hex key ->
    honeycomb code 236331 (B=2, hives 3, sides 6, jars 3, locks 3, queen 1)
    -> smoker -> smoke order II,I,III -> door -> level 2 clockmaker. */
