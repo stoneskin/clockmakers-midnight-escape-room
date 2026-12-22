@@ -27,9 +27,10 @@ levels, three locks on the moon gate.*
 *Level 2 — The Beekeeper's Hex (Christmas). Lock close-up: six
 hexagon cells, clue line in plain sight.*
 
-![Level 1, Christmas: pond code close-up at HIGH water](screenshots/3-mid.jpg)
-*Level 1 again, Christmas skin: pond-code close-up. Codes reshuffle
-every replay; the tablet always tells the truth.*
+![Level 2, Classic: beekeeper room, two locks open, smoke order under way](screenshots/3-mid.jpg)
+*Level 2 wide, Classic skin: color wheel and honeycomb code open,
+smoke order 1 of 3. Codes reshuffle every replay; the chart always
+tells the truth.*
 
 ![Escaped, Christmas: 3/3 levels, 9/9 locks, level strip all checked](screenshots/4-escaped.jpg)
 *Escaped. The victory card's level strip doubles as level select —
