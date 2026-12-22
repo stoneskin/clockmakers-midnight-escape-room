@@ -31,7 +31,7 @@ const hex = {
   lock1: false, keyHeld: false, keyInserted: false,
   code: "", lock2: false, smokerHeld: false,
   smokeStep: 0, lock3: false, doorOpen: false, done: false,
-  selectedItem: null, moves: 0, startedAt: Date.now(),
+  selectedItem: null, moves: 0, hints: 0, startedAt: Date.now(), finishedSecs: null,
 };
 
 const h$ = (id) => document.getElementById(id);
@@ -82,7 +82,10 @@ const hEls = {
   clock: h$("hex-clock"), wheel: h$("color-wheel"), disc: h$("wheel-disc"),
   drawer: h$("hex-drawer"), drawerText: h$("hex-drawer-text"),
   keypad: h$("hex-keypad"), display: h$("keypad-display"),
-  door: h$("hex-door"), banner: h$("level-banner"),
+  door: h$("hex-door"), victory: h$("hex-victory"),
+  movesEl: h$("hex-moves"), hintsEl: h$("hex-hints-count"),
+  closeup: h$("hex-closeup"), cuDisplay: h$("cu-display"), cuDisc: h$("cu-disc"),
+  cuMarker: h$("cu-marker"), cuNote: h$("cu-keypad-note"),
   chips: [h$("hex-chip-1"), h$("hex-chip-2"), h$("hex-chip-3")],
   doorLocks: [h$("door-lock-1"), h$("door-lock-2"), h$("door-lock-3")],
   cells: [...document.querySelectorAll(".hex-cell")],
@@ -140,6 +143,28 @@ function hexRender() {
   document.body.dataset.currentLock = !hex.lock1 ? "1" : !hex.lock2 ? "2" : !hex.lock3 ? "3" : "0";
   const openCount = locks.filter(Boolean).length;
   document.body.dataset.mood = openCount === 0 ? "curious" : openCount < 3 ? "focused" : "smile";
+  hEls.movesEl.textContent = String(hex.moves);
+  hEls.hintsEl.textContent = String(hex.hints);
+  /* v8 close-ups mirror the room state */
+  [...hEls.cuDisplay.children].forEach((cell, i) => {
+    cell.textContent = hex.lock2 ? HEX_CODE[i] : (hex.code[i] || "");
+    cell.classList.toggle("on", hex.lock2 || i < hex.code.length);
+  });
+  hEls.cuDisc.style.transform = `rotate(${hex.wheel * 60}deg)`;
+  hEls.cuMarker.textContent = hex.lock1
+    ? "All three jars glow — Lock 1 is open."
+    : `Marker: ${WHEEL_COLORS[hex.wheel % 6].toUpperCase()}${hex.selectedJar ? ` · ${hex.selectedJar} jar waits for ${JAR_NEEDS[hex.selectedJar].toUpperCase()}` : " · pick a jar below, then turn"}`;
+  for (const name of Object.keys(JAR_NEEDS)) {
+    const chip = h$(`cu-jar-${name}`);
+    chip.classList.toggle("filled", hex.filled[name]);
+    chip.classList.toggle("selected", hex.selectedJar === name && !hex.filled[name]);
+    chip.textContent = `${name.toUpperCase()} → ${JAR_NEEDS[name].toUpperCase()}${hex.filled[name] ? " ✓" : ""}`;
+  }
+  hEls.cuNote.textContent = hex.lock2
+    ? (hex.smokerHeld ? "Lock 2 is open — the smoker is yours." : "Lock 2 is open — close this and take the smoker from the cabinet.")
+    : hex.keyInserted ? "Six cells, six counts — read the comb left to right."
+    : hex.keyHeld ? "Select the hex key, then press any key to wake the pad."
+    : "The pad is dark. It wants a six-sided key from the bench drawer.";
 }
 function hexMove() { hex.moves += 1; hexRender(); }
 
@@ -171,13 +196,14 @@ function checkJar() {
   }
   hexRender();
 }
-hEls.wheel.addEventListener("click", () => {
+function turnWheel() {
   if (hex.done || hex.lock1) return;
   hex.wheel = (hex.wheel + 1) % 6; sfx("click");
   hexMove();
   hexSay(`The wheel turns. ${WHEEL_COLORS[hex.wheel % 6].toUpperCase()} at the marker.`);
   checkJar();
-});
+}
+hEls.wheel.addEventListener("click", turnWheel);
 hEls.drawer.addEventListener("click", () => {
   if (hex.done) return;
   hexMove();
@@ -284,6 +310,7 @@ hEls.slots.smoker.addEventListener("click", () => {
 });
 hEls.slots.chart.addEventListener("click", () => {
   hexSay("Bee chart: queen→red, worker→orange, drone→purple. The comb counts B=2, hives 3, sides 6, jars 3, locks 3, queen 1.");
+  openCloseup("chart");
 });
 h$("hive-big").addEventListener("click", () => {
   hexMove();
@@ -294,6 +321,7 @@ h$("hex-candle").addEventListener("click", () => {
   hexSay("A beeswax candle, stamped with a deep letter B. B is the second letter — B=2.");
 });
 h$("hex-hint").addEventListener("click", () => {
+  hex.hints += 1;
   hexMove();
   if (!hex.lock1) hexSay("Hint: pick a jar, then click the wheel until its flower color reaches the top marker.");
   else if (!hex.keyHeld) hexSay("Hint: the bench drawer is open now.");
@@ -322,15 +350,25 @@ hEls.door.addEventListener("click", () => {
   if (open < 3) { hexSay(`The door holds fast — ${3 - open} lock${open === 2 ? "" : "s"} still shut.`); return; }
   hex.doorOpen = true; sfx("door");
   hex.done = true;
+  hex.finishedSecs = Math.floor((Date.now() - hex.startedAt) / 1000);
   hexSay("LEVEL COMPLETE — the honey-house door swings wide. Beyond it, a clockmaker's workshop at midnight.");
   hexRender();
-  if (!window.__poseWin) {
-    setTimeout(() => { hEls.banner.hidden = false; }, 900);
-    setTimeout(enterLevel2, 2600);
-  }
+  /* v8: statistics card replaces the auto-jump; the player chooses when to enter level 2 */
+  setTimeout(showVictory, 650);
 });
+function showVictory() {
+  const secs = hex.finishedSecs || 0;
+  h$("victory-time").textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
+  h$("victory-moves").textContent = String(hex.moves);
+  h$("victory-hints").textContent = String(hex.hints);
+  hEls.objective.style.visibility = "hidden"; // card carries the message now
+  hEls.victory.hidden = false;
+  h$("hex-continue").focus();
+}
+h$("hex-continue").addEventListener("click", enterLevel2);
 function enterLevel2() {
-  hEls.banner.hidden = true;
+  hEls.victory.hidden = true;
+  closeCloseup();
   document.body.classList.remove("level-1");
   if (window.__level2Start) window.__level2Start();
   const toast = h$("toast");
@@ -393,10 +431,44 @@ const l2SoundBtn = h$("sound-btn");
 if (l2SoundBtn) l2SoundBtn.addEventListener("click", toggleMute);
 syncSoundButtons();
 
+/* ---- v8: lock close-ups (magnifier badges; hotspot bodies keep play behaviour) ---- */
+function openCloseup(name) {
+  for (const panel of ["keypad", "wheel", "chart"]) h$(`cu-${panel}`).hidden = panel !== name;
+  hEls.closeup.hidden = false;
+  hexRender();
+  h$("cu-close").focus();
+}
+function closeCloseup() { hEls.closeup.hidden = true; }
+h$("zoom-keypad").addEventListener("click", () => openCloseup("keypad"));
+h$("zoom-wheel").addEventListener("click", () => openCloseup("wheel"));
+h$("zoom-chart").addEventListener("click", () => openCloseup("chart"));
+h$("hex-chart").addEventListener("click", () => openCloseup("chart"));
+h$("hex-chart").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCloseup("chart"); }
+});
+h$("cu-close").addEventListener("click", closeCloseup);
+h$("cu-backdrop").addEventListener("click", closeCloseup);
+h$("cu-wheel-btn").addEventListener("click", turnWheel);
+for (const name of Object.keys(JAR_NEEDS)) {
+  h$(`cu-jar-${name}`).addEventListener("click", () => hEls.jars[name].click());
+}
+const cuGrid = h$("cu-keypad-grid");
+for (const label of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "⌫"]) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.textContent = label;
+  btn.dataset.key = label;
+  if (label === "C" || label === "⌫") btn.className = "key-clear";
+  btn.setAttribute("aria-label", `Close-up keypad ${label}`);
+  btn.addEventListener("click", () => pressKey(label));
+  cuGrid.appendChild(btn);
+}
+
 /* ---- keyboard: digits enter code, H hint, M mute, arrows pick hotspot ---- */
 document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const inL1 = document.body.classList.contains("level-1");
+  if (e.key === "Escape" && inL1 && !hEls.closeup.hidden) { closeCloseup(); return; }
   if (e.key === "m" || e.key === "M") { toggleMute(); return; }
   if (e.key === "h" || e.key === "H") {
     (inL1 ? h$("hex-hint") : h$("hint-btn")).click();
@@ -504,17 +576,17 @@ hexRender();
   fillJar("worker"); fillJar("drone");
   hEls.drawer.click();
   pressKey("1"); // wake pad with selected key
-  if (pose === "hex2") { pressKey("2"); pressKey("3"); pressKey("6"); return; }
+  if (pose === "hex2") { pressKey("2"); pressKey("3"); pressKey("6"); openCloseup("keypad"); return; }
   for (const d of HEX_CODE) pressKey(d);
   hEls.keypad.click(); // take smoker (capture listener)
   hEls.hives[2].click();
   if (pose === "hex3") { document.body.classList.remove("christmas"); syncModeButtons(); return; }
   hEls.hives[1].click(); hEls.hives[3].click();
-  if (pose === "hexwin") { window.__poseWin = true; hEls.door.click(); return; }
+  if (pose === "hexwin") { hEls.door.click(); return; } // victory statistics card over the open door
   hEls.door.click();
-  // level2 pose: skip banner wait, pose clockmaker mid-game by real clicks
+  // level2 pose: skip the victory card, pose clockmaker mid-game by real clicks
   hex.done = true;
-  hEls.banner.hidden = true;
+  hEls.victory.hidden = true;
   document.body.classList.remove("level-1");
   if (window.__level2Start) window.__level2Start();
   const wheels = document.querySelectorAll(".digit-wheel");

@@ -6,6 +6,10 @@
 
 **Two rooms. Six locks. One hexagon runs everything.**
 
+**2 levels · 6 locks · 23 hotspots · 6 items · 3 lock close-ups ·
+moves/hints statistics card** — counted from the rooms themselves
+(level 1: 13 hotspots, level 2: 10; three inventory items per level).
+
 Level 1 locks you in a Victorian honey house where the hexagon is law: the
 timer is six honey cells filling gold, the keypad is a honeycomb, the
 inventory slots, door locks and lock chips are all six-sided. Clear it and
@@ -17,7 +21,7 @@ a stamped candle, a smoke sketch, a stopped tower clock. If you can read
 the room, you can leave it.
 
 ![Level 1, Classic: the color wheel mid-turn](screenshots/1-start.jpg)
-![Level 1, Christmas: honeycomb code entry](screenshots/2-dial.jpg)
+![Level 1, Christmas: honeycomb keypad close-up, code half-entered](screenshots/2-dial.jpg)
 
 ## Highlights
 
@@ -38,6 +42,11 @@ the room, you can leave it.
   arrow keys walk the hotspots, `Enter` activates.
 - **Always legible** — objective banner, big LOCK 1/2/3 chips, labeled
   hotspots, mid-game feedback toasts; you always know the next lock.
+- **Lock close-ups + statistics card** — magnifier badges open big
+  close-ups of the bee chart, color wheel and honeycomb keypad (the
+  wheel and keys work in close-up); the top bar counts MOVES and HINTS,
+  and clearing level 1 deals a LEVEL COMPLETE card with time, moves,
+  hints and all three locks ticked before you enter level 2.
 
 ## Play
 
@@ -73,7 +82,7 @@ objective line always point at the next lock; lock pips in the header track
 progress. Escape, and the door swings into the cold, clean night.
 
 ![Level 1, Christmas: smoke order in progress](screenshots/3-mid.jpg)
-![Level 1 victory, Christmas: door open on a glowing hexagon portal](screenshots/4-escaped.jpg)
+![Level 1 victory, Christmas: LEVEL COMPLETE statistics card over the open door](screenshots/4-escaped.jpg)
 
 ## Build entry
 

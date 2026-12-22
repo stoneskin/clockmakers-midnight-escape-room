@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Beekeeper's Hex — 6 sides, 3 hives, 1 honeycomb code</title>
-<link rel="stylesheet" href="style.css?v=10">
-<link rel="stylesheet" href="hex.css?v=10">
+<title>The Beekeeper's Hex — 2 levels, 6 locks, 23 hotspots, 1 honeycomb code</title>
+<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="hex.css?v=11">
 </head>
 <body class="christmas level-1">
 <main id="stage" aria-label="The Clockmaker's Midnight escape room">
@@ -14,7 +14,7 @@
     <div class="hex-title">
       <span class="level-badge">LEVEL 1 / 2</span>
       <h1>The Beekeeper&rsquo;s Hex</h1>
-      <p>6 sides &middot; 3 hives &middot; 1 honeycomb code<span class="xmas-only merry-tag"> &middot; Merry Hexmas</span></p>
+      <p>2 levels &middot; 6 locks &middot; 23 hotspots<span class="xmas-only merry-tag"> &middot; Merry Hexmas</span></p>
     </div>
     <div class="hex-locks" aria-label="Lock progress">
       <span class="hex-lock-chip" id="hex-chip-1"><b>LOCK 1</b> COLOR WHEEL</span>
@@ -22,6 +22,7 @@
       <span class="hex-lock-chip" id="hex-chip-3"><b>LOCK 3</b> SMOKE ORDER</span>
     </div>
     <div class="hex-stats">
+      <span class="hex-counters" aria-label="Moves and hints used">MOVES <b id="hex-moves">0</b> &middot; HINTS <b id="hex-hints-count">0</b></span>
       <div class="hex-timer" aria-label="Honey timer, six cells">
         <span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span>
         <strong id="hex-clock">00:00</strong>
@@ -60,7 +61,7 @@
     <i class="bee bee-fly fly-2" aria-hidden="true"></i>
 
     <!-- centre: chart + bench with color wheel and jars -->
-    <div class="hex-chart" aria-label="Bee chart: queen to red poppy, worker to orange marigold, drone to purple lavender">
+    <div class="hex-chart" id="hex-chart" role="button" tabindex="0" title="Click to enlarge the bee chart" aria-label="Bee chart, click to enlarge: queen to red poppy, worker to orange marigold, drone to purple lavender">
       <h2>BEE CHART</h2>
       <p><i class="swatch sw-red"></i> QUEEN &rarr; RED poppy</p>
       <p><i class="swatch sw-orange"></i> WORKER &rarr; ORANGE marigold</p>
@@ -125,6 +126,11 @@
       <span class="hex-label">THE DOOR &middot; 3 LOCKS</span>
     </button>
 
+
+    <!-- v8: magnifier badges open lock close-ups; hotspot bodies keep their play behaviour -->
+    <button class="zoom-badge zoom-chart" id="zoom-chart" type="button" aria-label="Enlarge the bee chart" title="Enlarge chart">&#128269;</button>
+    <button class="zoom-badge zoom-wheel" id="zoom-wheel" type="button" aria-label="Enlarge the color wheel" title="Enlarge color wheel">&#128269;</button>
+    <button class="zoom-badge zoom-keypad" id="zoom-keypad" type="button" aria-label="Enlarge the honeycomb keypad" title="Enlarge keypad">&#128269;</button>
 
     <!-- Annabelle-style hero: storybook beekeeper girl by the door -->
     <div class="keeper-girl" aria-hidden="true">
@@ -280,10 +286,62 @@
       <svg class="hex-lights hex-lights-top" viewBox="0 0 1280 54" preserveAspectRatio="none"><path d="M0,4 Q160,52 320,10 Q480,54 640,12 Q800,54 960,10 Q1120,52 1280,6" fill="none" stroke="#123524" stroke-width="3" stroke-dasharray="7 6"/></svg>
     </div>
 
-    <div class="level-banner" id="level-banner" hidden>
-      <p class="level-banner-kicker">LEVEL 1 CLEAR</p>
-      <h2>LEVEL 2</h2>
-      <p>The Clockmaker&rsquo;s Midnight</p>
+    <!-- v8: lock close-up overlay (chart / color wheel / honeycomb keypad) -->
+    <div class="hex-closeup" id="hex-closeup" hidden>
+      <div class="cu-backdrop" id="cu-backdrop"></div>
+      <div class="cu-card" role="dialog" aria-modal="true" aria-labelledby="cu-title">
+        <button class="cu-close" id="cu-close" type="button" aria-label="Close close-up">&#10005;</button>
+        <section class="cu-panel" id="cu-keypad" hidden>
+          <h2 id="cu-title">LOCK 2 &middot; HONEYCOMB CODE</h2>
+          <p class="cu-clue">B=2 &middot; HIVES 3 &middot; SIDES 6 &middot; JARS 3 &middot; LOCKS 3 &middot; QUEEN 1</p>
+          <div class="cu-display" id="cu-display"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="cu-grid" id="cu-keypad-grid"></div>
+          <p class="cu-note" id="cu-keypad-note">Six cells, six counts — read the comb left to right.</p>
+        </section>
+        <section class="cu-panel" id="cu-wheel" hidden>
+          <h2>LOCK 1 &middot; COLOR WHEEL</h2>
+          <p class="cu-clue">QUEEN &rarr; RED &middot; WORKER &rarr; ORANGE &middot; DRONE &rarr; PURPLE</p>
+          <button class="cu-wheel" id="cu-wheel-btn" type="button" aria-label="Color wheel close-up, click to rotate">
+            <span class="wheel-marker" aria-hidden="true">&#9660;</span>
+            <span class="cu-disc" id="cu-disc"></span><span class="wheel-shine" aria-hidden="true"></span>
+            <span class="wheel-hub">TURN</span>
+          </button>
+          <p class="cu-note" id="cu-marker">Marker: GOLD</p>
+          <div class="cu-jars">
+            <button type="button" class="cu-jar" id="cu-jar-queen" data-jar="queen">QUEEN &rarr; RED</button>
+            <button type="button" class="cu-jar" id="cu-jar-worker" data-jar="worker">WORKER &rarr; ORANGE</button>
+            <button type="button" class="cu-jar" id="cu-jar-drone" data-jar="drone">DRONE &rarr; PURPLE</button>
+          </div>
+        </section>
+        <section class="cu-panel cu-chart-panel" id="cu-chart" hidden>
+          <h2>BEE CHART</h2>
+          <p><i class="swatch sw-red"></i> QUEEN &rarr; RED poppy</p>
+          <p><i class="swatch sw-orange"></i> WORKER &rarr; ORANGE marigold</p>
+          <p><i class="swatch sw-purple"></i> DRONE &rarr; PURPLE lavender</p>
+          <p class="cu-chart-code">THE COMB COUNTS, LEFT TO RIGHT:<br><b>B=2 &middot; HIVES 3 &middot; SIDES 6 &middot; JARS 3 &middot; LOCKS 3 &middot; QUEEN 1</b></p>
+          <p class="cu-note">The beeswax candle is stamped B — B is the second letter.</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- v8: level-complete statistics card; door light + keeper girl stay visible -->
+    <div class="hex-victory" id="hex-victory" hidden>
+      <div class="victory-card" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+        <p class="victory-kicker">&#10003; LEVEL COMPLETE</p>
+        <h2 id="victory-title">THE HONEY HOUSE<br>LETS YOU GO</h2>
+        <div class="victory-stats">
+          <span>TIME<b id="victory-time">00:00</b></span>
+          <span>MOVES<b id="victory-moves">0</b></span>
+          <span>HINTS<b id="victory-hints">0</b></span>
+        </div>
+        <div class="victory-locks">
+          <span>&#10003; LOCK 1 COLOR WHEEL</span>
+          <span>&#10003; LOCK 2 HONEYCOMB CODE</span>
+          <span>&#10003; LOCK 3 SMOKE ORDER</span>
+        </div>
+        <button id="hex-continue" type="button">Enter Level 2 &rarr;</button>
+        <p class="victory-sub">The Clockmaker&rsquo;s Midnight — three more locks.</p>
+      </div>
     </div>
   </section>
 
@@ -581,7 +639,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 <div id="rotate-hint" aria-hidden="true">&#8635; Rotate for a bigger room / 横屏玩更大</div>
-<script src="game.js?v=10"></script>
-<script src="hex.js?v=10"></script>
+<script src="game.js?v=11"></script>
+<script src="hex.js?v=11"></script>
 </body>
 </html>
