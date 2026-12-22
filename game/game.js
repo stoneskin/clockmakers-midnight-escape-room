@@ -108,6 +108,8 @@ function locksOpen() {
 }
 
 function render() {
+  const open = locksOpen();
+  document.body.dataset.mood = open === 0 ? "curious" : open < 3 ? "focused" : "smile";
   els.objective.textContent = objective();
   els.moves.textContent = String(state.moves);
   els.lockCount.textContent = `${locksOpen()} / 3 locks`;

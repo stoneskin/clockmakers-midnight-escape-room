@@ -820,3 +820,105 @@ body:not(.christmas) #mode-btn { background: linear-gradient(#46538f, #2b3468); 
 @media (max-width: 900px) {
   .wreath, .snowman, .candy-canes, .stockings { display: none; }
 }
+
+/* ---------- v9.4: clockmaker visual upgrade ----------
+   Align level 3 with garden/hex: hero figure, gear border, lock chips,
+   always-on parchment labels, glow take-hints. Christmas swaps only
+   border / lights / particles / coat+hat / subtitle; layout identical.
+   Palette (5): indigo #141b3d, teal #14535a, mustard #e3a82b,
+   parchment #f0e6d2, coral #c2482e. */
+/* retire the v5 clutter pile: tree/snowman/gifts/stockings/candy/garlands */
+.xmas-tree, .snowman, .gift-pile, .stockings, .candy-canes,
+.garland, .icicles, .arch-lights-outer { display: none !important; }
+.wreath { width: 74px; height: 74px; left: 18.1%; top: 13.5%; }
+
+/* lock chips in the topbar, same language as levels 1-2 */
+.lock-progress { gap: 7px; }
+.lock-chip {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-size: 12px; letter-spacing: .05em; color: #b9c4ee;
+  background: rgba(10,13,36,.55); border: 1.5px solid rgba(227,168,43,.55);
+  border-radius: 999px; padding: 4px 11px 4px 6px;
+}
+.lock-chip b { color: #f0e6d2; }
+.lock-chip .pip { width: 14px; height: 14px; flex: none; }
+.lock-chip:has(.pip.open) { background: linear-gradient(#f2c14e, #d99a1f); color: #5e4008; border-color: #8a5f0e; }
+.lock-chip:has(.pip.open) b { color: #2a1c04; }
+#lock-count { font-size: 13px; white-space: nowrap; }
+#topbar { gap: 14px; }
+.title-block h1 { font-size: 27px; white-space: nowrap; }
+.stats { gap: 10px; white-space: nowrap; }
+.stats button { padding: 6px 11px; }
+
+/* hero clockmaker, foreground left of the door */
+.clockmaker-hero {
+  position: absolute; left: 24.6%; bottom: 3.5%; width: 148px; height: 402px;
+  z-index: 10; pointer-events: none;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.65));
+}
+.clockmaker-hero svg { width: 100%; height: 100%; }
+.hero-coat { fill: #14535a; }
+body.christmas .hero-coat { fill: #b3272d; }
+body:not(.christmas) .hero-xmas { display: none; }
+.clockmaker-hero .face { display: none; }
+body[data-mood="curious"] .clockmaker-hero .face-curious,
+body[data-mood="focused"] .clockmaker-hero .face-focused,
+body[data-mood="smile"] .clockmaker-hero .face-smile { display: block; }
+body:not([data-mood]) .clockmaker-hero .face-curious { display: block; }
+
+/* gear / holly border, same positions both skins */
+.clock-border { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; }
+body.christmas .clock-border .border-classic { display: none; }
+body:not(.christmas) .clock-border .border-xmas { display: none; }
+
+/* always-on hotspot labels (levels 1-2 language), parchment tags */
+#room .hotspot-label { opacity: 1; font-size: 11.5px; font-weight: bold; letter-spacing: .06em; }
+.notebook .hotspot-label { bottom: -26px; }
+.drawer .hotspot-label { bottom: -26px; }
+.padlock .hotspot-label { bottom: -30px; }
+.keyhole-plate .hotspot-label { bottom: -30px; }
+.wall-clock .hotspot-label { bottom: -28px; }
+.portrait .hotspot-label { bottom: -28px; }
+.dial-label { bottom: -34px; }
+
+/* glow take-hints: drawer key + niche gear breathe like hex drawer */
+.drawer.open:not(.key-taken) .drawer-inside { animation: take-glow 1.6s ease-in-out infinite; }
+.drawer.open:not(.key-taken) .hotspot-label { background: linear-gradient(#ffe9a8, #f2c14e); }
+@keyframes take-glow {
+  0%,100% { box-shadow: inset 0 10px 18px #000, 0 0 6px rgba(255,182,92,.35); }
+  50% { box-shadow: inset 0 10px 18px #000, 0 0 26px rgba(255,182,92,.95); }
+}
+.wall-niche:not(.gear-taken) .niche-gear { animation: niche-glow 1.8s ease-in-out infinite; }
+@keyframes niche-glow {
+  0%,100% { filter: drop-shadow(0 0 6px rgba(255,182,92,.45)); }
+  50% { filter: drop-shadow(0 0 18px rgba(255,182,92,1)); }
+}
+
+/* room depth: bigger door, calmer books (5-colour palette), floor sheen */
+.door-arch { width: 29%; }
+.b1,.b8 { background: #8a2e3a; } .b2,.b9 { background: #2b3468; }
+.b3,.b11 { background: #14535a; } .b4,.b10 { background: #d99a1f; }
+.b5,.b12 { background: #46538f; } .b6 { background: #17606b; } .b7 { background: #c2482e; }
+.bookshelf { box-shadow: 10px 16px 30px rgba(0,0,0,.7), inset 0 0 0 2px rgba(227,168,43,.35), inset -18px 0 26px rgba(4,6,20,.55); }
+.desk { filter: drop-shadow(8px 14px 18px rgba(0,0,0,.45)); }
+.wall-clock, .portrait-zone { filter: drop-shadow(8px 14px 18px rgba(0,0,0,.4)); }
+#objective {
+  background: linear-gradient(#f7ecd2, #ecd9ac); color: #3a2a12; text-shadow: none;
+  border: 2px solid #b97f16; border-radius: 6px 16px 7px 17px / 16px 6px 17px 7px;
+  padding: 7px 16px; transform: rotate(-.4deg);
+  box-shadow: 0 6px 16px rgba(0,0,0,.55);
+}
+
+/* v9.4 topbar fit: chips + title + stats inside 1280 with font slack */
+#topbar { padding: 8px 16px; gap: 10px; overflow: hidden; }
+.title-block { min-width: 0; flex: 0 1 auto; }
+.title-block h1 { font-size: 22px; letter-spacing: .03em; }
+.title-block p { font-size: 11.5px; white-space: nowrap; }
+.lock-progress { flex: none; }
+.lock-chip { font-size: 11px; padding: 3px 9px 3px 5px; }
+#lock-count { display: none; }
+.stats { flex: none; gap: 7px; font-size: 12.5px; }
+.stats button { padding: 5px 9px; font-size: 12.5px; }
+.clockmaker-hero { left: 23.6%; width: 166px; height: 428px; }
+.keyhole-plate .hotspot-label { bottom: auto; top: -32px; }
+.dial-label { bottom: auto; top: -34px; }

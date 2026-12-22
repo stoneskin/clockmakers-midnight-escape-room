@@ -6,6 +6,18 @@ make.fun bounty *Make the best escape room game*
 SDLC loop: feedback → design review → build → playtest → publish.
 Ranks are blind-round results (own rank / field size).
 
+## v9.4 — 2026-12-22 (clockmaker visual upgrade)
+
+- Level 3 brought up to the garden/beekeeper standard so the finale
+  doesn't look like the first draft: E. Vane hero figure (mood by
+  lock progress, Santa coat/hat in Christmas), gear-and-vine border
+  (holly in Christmas, same layout), lock chips in the header,
+  always-on parchment hotspot labels, breathing glow on the drawer
+  key and niche gear. The v5 Christmas clutter pile (tree, snowman,
+  gifts, stockings, candy canes, garlands) retired — Christmas now
+  swaps only border, lights, snow, coat/hat and subtitle, like the
+  other levels. Puzzles, randomization and clues unchanged.
+
 ## v9.3 — 2026-12-22 (final round entry)
 
 - Screenshot set re-adjudicated by a multi-model panel: garden wide

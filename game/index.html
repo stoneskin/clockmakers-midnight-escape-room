@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three Rooms, Nine Locks — The Moon Gate Garden · The Beekeeper's Hex · The Clockmaker's Midnight</title>
-<link rel="stylesheet" href="style.css?v=16">
-<link rel="stylesheet" href="hex.css?v=16">
-<link rel="stylesheet" href="garden.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="hex.css?v=17">
+<link rel="stylesheet" href="garden.css?v=17">
 </head>
 <body class="christmas level-1">
 <main id="stage" aria-label="Three Rooms, Nine Locks escape game: garden, beekeeper, clockmaker">
@@ -710,9 +710,9 @@
       <p>3 levels &middot; 9 locks &middot; 36 hotspots &middot; codes reshuffle<span class="xmas-only merry-tag"> &middot; Merry Midnight</span></p>
     </div>
     <div class="lock-progress" aria-label="Lock progress">
-      <span class="pip" id="pip-dial" title="Combination dial"></span>
-      <span class="pip" id="pip-padlock" title="Brass padlock"></span>
-      <span class="pip" id="pip-keyhole" title="Iron keyhole plate"></span>
+      <span class="lock-chip"><span class="pip" id="pip-dial" title="Combination dial"></span><b>LOCK 1</b> DIAL</span>
+      <span class="lock-chip"><span class="pip" id="pip-padlock" title="Brass padlock"></span><b>LOCK 2</b> PADLOCK</span>
+      <span class="lock-chip"><span class="pip" id="pip-keyhole" title="Iron keyhole plate"></span><b>LOCK 3</b> GEAR</span>
       <strong id="lock-count">0 / 3 locks</strong>
     </div>
     <div class="stats">
@@ -941,6 +941,124 @@
       <path d="M58,106 L58,52 C58,34 84,32 84,48" fill="none" stroke="#fff6ea" stroke-width="12" stroke-linecap="round"/>
       <path d="M58,106 L58,52 C58,34 84,32 84,48" fill="none" stroke="#1f7a4d" stroke-width="12" stroke-dasharray="9 11" stroke-linecap="round"/>
     </svg>
+    <!-- Annabelle-style hero: E. Vane the clockmaker, mood by lock progress -->
+    <div class="clockmaker-hero" aria-hidden="true">
+      <svg viewBox="0 0 200 430">
+        <ellipse cx="100" cy="416" rx="64" ry="10" fill="rgba(0,0,0,.45)"/>
+        <!-- long coat -->
+        <path d="M78,148 C62,220 52,310 44,396 L154,396 C146,308 136,220 118,150 C104,140 88,140 78,148Z" class="hero-coat" stroke="#14102e" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M118,150 C136,220 146,308 154,396 L120,396 C118,308 114,220 106,156Z" fill="rgba(10,8,40,.38)"/>
+        <path d="M84,150 L104,196 L118,150 L108,142 L92,142Z" fill="#f0e6d2" stroke="#14102e" stroke-width="2"/>
+        <path d="M98,158 L104,196 L96,210 L90,164Z" fill="#c2482e"/>
+        <g fill="#e3a82b" stroke="#14102e" stroke-width="1.6">
+          <circle cx="104" cy="224" r="4.6"/><circle cx="105" cy="254" r="4.6"/><circle cx="106" cy="284" r="4.6"/>
+        </g>
+        <!-- waistcoat pocket + watch chain -->
+        <rect x="70" y="262" width="36" height="30" rx="5" fill="rgba(240,230,210,.16)" stroke="#e3a82b" stroke-width="2"/>
+        <path d="M96,196 C84,224 78,244 82,264" fill="none" stroke="#e3a82b" stroke-width="3" stroke-dasharray="4 3"/>
+        <g transform="translate(88 282)"><circle r="13" fill="#f7ecd2" stroke="#e3a82b" stroke-width="4"/><path d="M0,0 L0,-8 M0,0 L6,3" stroke="#33270f" stroke-width="2.6" stroke-linecap="round"/><circle r="2.2" fill="#c2482e"/></g>
+        <path d="M48,378 C80,368 122,368 150,378 L152,392 C118,382 78,382 46,392Z" fill="rgba(227,168,43,.4)"/>
+        <!-- boots -->
+        <path d="M62,396 h30 v13 h-38 q-2,-13 8,-13Z" fill="#241407" stroke="#14102e" stroke-width="2.2"/>
+        <path d="M112,396 h30 v13 h-38 q-2,-13 8,-13Z" fill="#241407" stroke="#14102e" stroke-width="2.2"/>
+        <!-- arm holding a gear -->
+        <path d="M112,166 C140,190 152,216 154,242 L132,250 C126,222 116,200 100,182Z" class="hero-coat" stroke="#14102e" stroke-width="2.4" stroke-linejoin="round"/>
+        <g transform="translate(158 252)">
+          <circle r="27" fill="none" stroke="#e3a82b" stroke-width="13" stroke-dasharray="8.5 6.4"/>
+          <circle r="19" fill="none" stroke="#b97f16" stroke-width="3"/>
+          <path d="M-19,0 H19 M0,-19 V19" stroke="#b97f16" stroke-width="5"/>
+          <circle r="6" fill="#f2c14e" stroke="#14102e" stroke-width="2"/>
+        </g>
+        <circle cx="140" cy="248" r="9" fill="#eec39a" stroke="#14102e" stroke-width="2.2"/>
+        <!-- scarf, christmas only -->
+        <g class="hero-xmas">
+          <path d="M76,140 C92,152 112,152 126,140 L130,158 C112,172 88,172 72,158Z" fill="#1f7a4d" stroke="#0f4d2a" stroke-width="2.2"/>
+          <path d="M118,156 L126,196 L108,200 L104,162Z" fill="#1f7a4d" stroke="#0f4d2a" stroke-width="2.2"/>
+          <path d="M110,182 L124,178" stroke="#d92b2b" stroke-width="6"/>
+        </g>
+        <!-- neck + head profile -->
+        <path d="M92,126 h20 v26 q-10,7 -20,0Z" fill="#e8b088" stroke="#14102e" stroke-width="2.2"/>
+        <path d="M84,54 C110,48 129,66 128,88 L139,101 L129,107 C133,119 127,132 112,137 C92,141 77,127 75,102 C73,77 76,60 84,54Z" fill="#eec39a" stroke="#14102e" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- white hair + beard -->
+        <path d="M62,44 C86,32 118,36 132,58 C112,46 84,46 68,60 C58,70 56,90 60,108 L76,108 C71,76 75,54 62,44Z" fill="#e6e1f2" stroke="#14102e" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="58" cy="56" r="17" fill="#d8d3e8" stroke="#14102e" stroke-width="2.2"/>
+        <path d="M84,126 C96,118 116,118 128,126 C124,146 112,160 98,160 C86,154 80,140 84,126Z" fill="#e6e1f2" stroke="#14102e" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M92,128 C96,140 102,146 108,148" fill="none" stroke="#b9b2d4" stroke-width="3" stroke-linecap="round"/>
+        <!-- santa hat, christmas only -->
+        <g class="hero-xmas">
+          <path d="M58,52 C64,14 118,6 140,34 C118,24 84,26 66,44Z" fill="#c22f36" stroke="#6e1420" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M128,26 C146,20 158,30 158,44 C148,36 138,34 130,38Z" fill="#c22f36" stroke="#6e1420" stroke-width="2.2"/>
+          <circle cx="160" cy="47" r="9" fill="#fff6ea" stroke="#14102e" stroke-width="1.8"/>
+          <rect x="56" y="42" width="80" height="16" rx="8" fill="#fff6ea" stroke="#14102e" stroke-width="2" transform="rotate(-4 96 50)"/>
+        </g>
+        <!-- glasses -->
+        <g fill="none" stroke="#e3a82b" stroke-width="3">
+          <circle cx="112" cy="90" r="15"/><path d="M97,86 L76,78"/>
+        </g>
+        <ellipse cx="104" cy="108" rx="8" ry="5.4" fill="#e8907c" opacity=".6"/>
+        <g class="face face-curious" stroke="#14102e" stroke-linecap="round" fill="none">
+          <path d="M100,70 q11,-6 20,-2" stroke-width="4"/>
+          <circle cx="112" cy="90" r="4.4" fill="#14102e" stroke="none"/><circle cx="113.6" cy="88.4" r="1.5" fill="#fff" stroke="none"/>
+          <ellipse cx="122" cy="120" rx="4.4" ry="5.6" fill="#8f4a3a" stroke-width="2"/>
+        </g>
+        <g class="face face-focused" stroke="#14102e" stroke-linecap="round" fill="none">
+          <path d="M99,73 l21,4" stroke-width="4.2"/>
+          <path d="M104,91 q8,4 15,0" stroke-width="3"/>
+          <path d="M114,121 h13" stroke-width="3"/>
+        </g>
+        <g class="face face-smile" stroke="#14102e" stroke-linecap="round" fill="none">
+          <path d="M100,69 q11,-5 19,-1" stroke-width="4"/>
+          <path d="M103,90 q9,-7 17,0" stroke-width="3.2"/>
+          <path d="M111,116 q9,9 18,2 q-3,10 -12,10 q-7,0 -6,-12Z" fill="#8f4a3a" stroke-width="2.2"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- gear + vine border: classic gears, christmas holly, same layout -->
+    <svg class="clock-border" viewBox="0 0 1280 620" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <g id="cb-gear">
+          <circle r="24" fill="none" stroke="#e3a82b" stroke-width="12" stroke-dasharray="7.6 5.8"/>
+          <circle r="16" fill="none" stroke="#b97f16" stroke-width="3"/>
+          <circle r="5" fill="#f2c14e" stroke="#14102e" stroke-width="1.8"/>
+        </g>
+        <g id="cb-leaf"><path d="M0,0 C16,-12 34,-10 44,0 C34,11 16,12 0,0Z" fill="#2e8a6b" stroke="#14535a" stroke-width="1.8"/><path d="M2,0 L42,0" stroke="#14535a" stroke-width="1.6"/></g>
+        <g id="cb-holly">
+          <g fill="#1f7a4d" stroke="#0f4d2a" stroke-width="1.8">
+            <path d="M0,0 L-26,-14 L-18,-2 L-30,4 L-14,8 L-20,20 L0,10Z"/>
+            <path d="M0,0 L26,-14 L18,-2 L30,4 L14,8 L20,20 L0,10Z"/>
+          </g>
+          <g fill="#d92b2b" stroke="#6e1420" stroke-width="1.6"><circle cx="-6" cy="8" r="7"/><circle cx="7" cy="10" r="7"/><circle cx="0" cy="0" r="7"/></g>
+        </g>
+      </defs>
+      <g fill="none" stroke="#14535a" stroke-width="4.4" stroke-linecap="round" opacity=".9">
+        <path d="M8,614 C4,480 18,360 10,240 C4,150 16,70 44,12"/>
+        <path d="M1272,614 C1278,480 1264,360 1272,240 C1278,150 1266,70 1238,12"/>
+      </g>
+      <g class="border-classic">
+        <use href="#cb-gear" transform="translate(30 44) scale(.9)"/>
+        <use href="#cb-leaf" transform="translate(14 150) rotate(38)"/>
+        <use href="#cb-gear" transform="translate(28 268) scale(.72)"/>
+        <use href="#cb-leaf" transform="translate(14 380) rotate(-30) scale(-1 1)"/>
+        <use href="#cb-gear" transform="translate(42 560) scale(.8)"/>
+        <use href="#cb-gear" transform="translate(1252 128) scale(.85)"/>
+        <use href="#cb-leaf" transform="translate(1236 240) rotate(140)"/>
+        <use href="#cb-gear" transform="translate(1254 368) scale(.72)"/>
+        <use href="#cb-gear" transform="translate(1254 566) scale(.8)"/>
+      </g>
+      <g class="border-xmas">
+        <use href="#cb-holly" transform="translate(34 50)"/>
+        <use href="#cb-holly" transform="translate(24 176) scale(.9)"/>
+        <use href="#cb-holly" transform="translate(26 300)"/>
+        <use href="#cb-holly" transform="translate(24 432) scale(.92)"/>
+        <use href="#cb-holly" transform="translate(42 560)"/>
+        <use href="#cb-holly" transform="translate(1252 130)"/>
+        <use href="#cb-holly" transform="translate(1256 262) scale(.92)"/>
+        <use href="#cb-holly" transform="translate(1256 400)"/>
+        <use href="#cb-holly" transform="translate(1256 568) scale(.85)"/>
+      </g>
+    </svg>
+
     <div class="escaped-banner" id="escaped-banner" hidden>
       <h2>ESCAPED</h2>
       <p class="xmas-only merry-line">&#127876; Merry Midnight! &#127876;</p>
@@ -989,8 +1107,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 <div id="rotate-hint" aria-hidden="true">&#8635; Rotate for a bigger room / 横屏玩更大</div>
-<script src="game.js?v=16"></script>
-<script src="hex.js?v=16"></script>
-<script src="garden.js?v=16"></script>
+<script src="game.js?v=17"></script>
+<script src="hex.js?v=17"></script>
+<script src="garden.js?v=17"></script>
 </body>
 </html>
