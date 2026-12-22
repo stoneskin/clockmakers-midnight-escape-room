@@ -3,357 +3,334 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Beekeeper's Hex — 2 levels, 6 locks, 23 hotspots, 1 honeycomb code</title>
-<link rel="stylesheet" href="style.css?v=11">
-<link rel="stylesheet" href="hex.css?v=11">
+<title>The Moon Gate Garden — 2 levels, 6 locks, 3 water levels, 23 hotspots</title>
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="garden.css?v=12">
 </head>
 <body class="christmas level-1">
 <main id="stage" aria-label="The Clockmaker's Midnight escape room">
-  <!-- ===== LEVEL 1: The Beekeeper's Hex ===== -->
-  <header id="hex-top">
-    <div class="hex-title">
+    <!-- ===== LEVEL 1: The Moon Gate Garden ===== -->
+  <header id="garden-top">
+    <div class="garden-title">
       <span class="level-badge">LEVEL 1 / 2</span>
-      <h1>The Beekeeper&rsquo;s Hex</h1>
-      <p>2 levels &middot; 6 locks &middot; 23 hotspots<span class="xmas-only merry-tag"> &middot; Merry Hexmas</span></p>
+      <h1>The Moon Gate Garden</h1>
+      <p>2 levels &middot; 6 locks &middot; 3 water levels &middot; 23 hotspots<span class="xmas-only merry-tag"> &middot; Merry Moonmas</span></p>
     </div>
-    <div class="hex-locks" aria-label="Lock progress">
-      <span class="hex-lock-chip" id="hex-chip-1"><b>LOCK 1</b> COLOR WHEEL</span>
-      <span class="hex-lock-chip" id="hex-chip-2"><b>LOCK 2</b> HONEYCOMB CODE</span>
-      <span class="hex-lock-chip" id="hex-chip-3"><b>LOCK 3</b> SMOKE ORDER</span>
+    <div class="garden-locks" aria-label="Lock progress">
+      <span class="garden-lock-chip" id="garden-chip-1"><b>LOCK 1</b> STEPPING STONES</span>
+      <span class="garden-lock-chip" id="garden-chip-2"><b>LOCK 2</b> POND CODE</span>
+      <span class="garden-lock-chip" id="garden-chip-3"><b>LOCK 3</b> KOI ORDER</span>
     </div>
-    <div class="hex-stats">
-      <span class="hex-counters" aria-label="Moves and hints used">MOVES <b id="hex-moves">0</b> &middot; HINTS <b id="hex-hints-count">0</b></span>
-      <div class="hex-timer" aria-label="Honey timer, six cells">
-        <span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span><span class="hex-cell"></span>
-        <strong id="hex-clock">00:00</strong>
-      </div>
-      <button id="hex-mode-btn" type="button" aria-pressed="true" title="Toggle Christmas / Classic look">&#127876; Christmas</button>
-      <button id="hex-sound-btn" type="button" aria-pressed="true" title="Toggle sound (M)">&#128266; Sound</button>
-      <button id="hex-hint" type="button">HINT</button>
-      <button id="hex-restart" type="button">Restart</button>
+    <div class="garden-stats">
+      <span class="water-gauge" aria-label="Pond water level">
+        <b>WATER</b>
+        <span class="water-seg" id="water-seg-0"></span><span class="water-seg" id="water-seg-1"></span><span class="water-seg" id="water-seg-2"></span>
+        <strong id="water-name">MID</strong>
+      </span>
+      <span class="garden-counters">MOVES <b id="garden-moves">0</b> &middot; HINTS <b id="garden-hints-count">0</b></span>
+      <strong id="garden-clock">00:00</strong>
+      <button id="garden-mode-btn" type="button" aria-pressed="true" title="Toggle Christmas / Classic look">&#127876; Christmas</button>
+      <button id="garden-sound-btn" type="button" aria-pressed="true" title="Toggle sound (M)">&#128266; Sound</button>
+      <button id="garden-hint" type="button">HINT</button>
     </div>
   </header>
 
-  <section id="hex-room" aria-label="The Beekeeper's Hex, level 1">
-    <div class="hex-wall" aria-hidden="true"></div>
-    <div class="hex-floor" aria-hidden="true"></div>
-    <p id="hex-objective" role="status">Lock 1 — match each jar to its flower. Pick a jar, then turn the color wheel.</p>
-
-    <!-- left: observation hive + beeswax candle -->
-    <button class="hex-hot hive-big" id="hive-big" type="button" aria-label="Glass observation hive">
-      <span class="hive-frame"><span class="hive-comb"></span>
-        <i class="bee bee-1"></i><i class="bee bee-2"></i><i class="bee bee-3"></i><i class="bee bee-4"></i><i class="bee bee-5"></i>
-      </span>
-      <span class="hex-label">OBSERVATION HIVE</span>
-    </button>
-    <button class="hex-hot hex-candle" id="hex-candle" type="button" aria-label="Beeswax candle stamped with the letter B">
-      <span class="candle-glowdot" aria-hidden="true"></span>
-      <span class="candle-flame"></span>
-      <span class="candle-body"><b>B</b></span>
-      <span class="hex-label">BEESWAX CANDLE</span>
-    </button>
-
-    <svg class="bee-trails" viewBox="0 0 1280 600" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M280,120 C420,60 600,140 745,85" fill="none" stroke="rgba(255,233,168,.55)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
-      <path d="M150,470 C190,430 210,450 222,418" fill="none" stroke="rgba(255,233,168,.45)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <section id="garden-room" aria-label="The Moon Gate Garden, level 1">
+    <svg class="garden-scene" viewBox="0 0 1280 620" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="sky-a"/><stop offset=".62" class="sky-b"/><stop offset="1" class="sky-c"/>
+        </linearGradient>
+        <radialGradient id="moonglow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".55" stop-color="#ffe9a8" stop-opacity=".35"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1280" height="620" fill="url(#sky)"/>
+      <circle cx="1052" cy="92" r="118" fill="url(#moonglow)"/>
+      <circle cx="1052" cy="92" r="46" fill="#fff3c4" stroke="#d9b45c" stroke-width="3"/>
+      <circle cx="1036" cy="80" r="8" fill="#ecd28e"/><circle cx="1066" cy="104" r="6" fill="#ecd28e"/>
+      <g fill="#fff8dc"><circle cx="120" cy="60" r="2.6"/><circle cx="300" cy="38" r="2"/><circle cx="520" cy="70" r="2.4"/><circle cx="760" cy="42" r="2"/><circle cx="900" cy="80" r="2.2"/><circle cx="640" cy="110" r="1.8"/><circle cx="200" cy="120" r="1.8"/></g>
+      <!-- distant hills + pine silhouettes -->
+      <path d="M0,300 C180,210 340,250 520,205 C720,158 900,225 1280,170 L1280,620 L0,620Z" class="hill-far"/>
+      <g class="pine-sil">
+        <path d="M96,318 L112,190 L128,318Z"/><ellipse cx="112" cy="176" rx="86" ry="34"/><ellipse cx="76" cy="216" rx="62" ry="26"/><ellipse cx="150" cy="214" rx="64" ry="27"/>
+        <path d="M1176,300 L1190,196 L1204,300Z"/><ellipse cx="1190" cy="184" rx="76" ry="30"/><ellipse cx="1154" cy="222" rx="54" ry="23"/><ellipse cx="1228" cy="220" rx="56" ry="24"/>
+      </g>
+      <!-- garden wall with tile cap -->
+      <path d="M0,352 L1280,352 L1280,620 L0,620Z" class="wall"/>
+      <path d="M0,352 L1280,352 L1280,376 L0,376Z" class="wall-cap"/>
+      <g class="wall-tiles"><path d="M0,364 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0 q32,-16 64,0" fill="none"/></g>
+      <!-- raked sand (karesansui) left foreground -->
+      <path d="M0,470 C220,440 420,452 560,486 L560,620 L0,620Z" class="sand"/>
+      <g class="sand-lines" fill="none">
+        <path d="M10,500 C180,474 380,482 540,510"/><path d="M10,532 C180,506 380,514 540,542"/>
+        <path d="M10,564 C180,538 380,546 540,574"/><path d="M10,596 C180,570 380,578 540,606"/>
+        <circle cx="150" cy="520" r="34"/><circle cx="150" cy="520" r="52"/>
+      </g>
+      <ellipse cx="150" cy="520" rx="42" ry="26" class="rock"/><ellipse cx="138" cy="508" rx="20" ry="11" class="rock-hi"/>
+      <!-- maple branches top corners -->
+      <g class="maple">
+        <path d="M-10,10 C120,30 210,80 260,150" fill="none" stroke="#3a2410" stroke-width="13" stroke-linecap="round"/>
+        <path d="M1290,6 C1170,26 1090,74 1046,140" fill="none" stroke="#3a2410" stroke-width="12" stroke-linecap="round"/>
+      </g>
+      <g class="maple-leaves"></g>
+      <g class="snow-caps xmas-only-svg">
+        <ellipse cx="112" cy="150" rx="80" ry="20" fill="#f4f8ff"/><ellipse cx="1190" cy="158" rx="70" ry="18" fill="#f4f8ff"/>
+        <path d="M0,352 L1280,352 L1280,362 L0,362Z" fill="#eef4ff"/>
+      </g>
     </svg>
-    <i class="bee bee-fly fly-1" aria-hidden="true"></i>
-    <i class="bee bee-fly fly-2" aria-hidden="true"></i>
+    <canvas id="garden-canvas" width="1280" height="620" aria-hidden="true"></canvas>
+    <p id="garden-objective" role="status">Lock 1 — drain the pond to LOW, then step the stones II, I, III.</p>
 
-    <!-- centre: chart + bench with color wheel and jars -->
-    <div class="hex-chart" id="hex-chart" role="button" tabindex="0" title="Click to enlarge the bee chart" aria-label="Bee chart, click to enlarge: queen to red poppy, worker to orange marigold, drone to purple lavender">
-      <h2>BEE CHART</h2>
-      <p><i class="swatch sw-red"></i> QUEEN &rarr; RED poppy</p>
-      <p><i class="swatch sw-orange"></i> WORKER &rarr; ORANGE marigold</p>
-      <p><i class="swatch sw-purple"></i> DRONE &rarr; PURPLE lavender</p>
-      <p class="chart-code">THE COMB COUNTS, LEFT TO RIGHT:<br><b>B=2 &middot; HIVES 3 &middot; SIDES 6<br>JARS 3 &middot; LOCKS 3 &middot; QUEEN 1</b></p>
-    </div>
-
-    <div class="hex-bench">
-      <button class="hex-hot color-wheel" id="color-wheel" type="button" aria-label="Six-segment color wheel, click to rotate">
-        <span class="wheel-marker" aria-hidden="true">&#9660;</span>
-        <span class="wheel-disc" id="wheel-disc"></span><span class="wheel-shine" aria-hidden="true"></span>
-        <span class="wheel-hub">TURN</span>
-        <span class="hex-label">LOCK 1 &middot; COLOR WHEEL</span>
-      </button>
-      <div class="hex-jars">
-        <button class="hex-hot honey-jar" id="jar-queen" type="button" data-jar="queen" aria-label="Queen honey jar">
-          <span class="jar-lid"></span><span class="jar-body"><span class="jar-fill fill-red"></span><b>QUEEN</b></span>
-        </button>
-        <button class="hex-hot honey-jar" id="jar-worker" type="button" data-jar="worker" aria-label="Worker honey jar">
-          <span class="jar-lid"></span><span class="jar-body"><span class="jar-fill fill-orange"></span><b>WORKER</b></span>
-        </button>
-        <button class="hex-hot honey-jar" id="jar-drone" type="button" data-jar="drone" aria-label="Drone honey jar">
-          <span class="jar-lid"></span><span class="jar-body"><span class="jar-fill fill-purple"></span><b>DRONE</b></span>
-        </button>
-      </div>
-      <button class="hex-hot hex-drawer" id="hex-drawer" type="button" aria-label="Bench drawer">
-        <span class="hex-drawer-face"><span class="hex-drawer-knob"></span><b id="hex-drawer-text">DRAWER &middot; LOCKED</b></span>
-      </button>
-    </div>
-
-    <!-- right: smoke sketch, three hives, honeycomb keypad, door -->
-    <div class="smoke-sketch" aria-label="Smoke order sketch: hive two, then one, then three">
-      <h2>SMOKE ORDER</h2>
-      <p class="smoke-seq"><span>II</span> &rarr; <span>I</span> &rarr; <span>III</span></p>
-      <p class="smoke-note">calm them in this order</p>
-    </div>
-    <div class="hex-hives">
-      <button class="hex-hot mini-hive" id="mini-hive-1" type="button" data-hive="1" aria-label="Observation hive one">
-        <span class="mini-hive-body"><i class="bee"></i></span><b>HIVE I</b>
-      </button>
-      <button class="hex-hot mini-hive" id="mini-hive-2" type="button" data-hive="2" aria-label="Observation hive two">
-        <span class="mini-hive-body"><i class="bee"></i></span><b>HIVE II</b>
-      </button>
-      <button class="hex-hot mini-hive" id="mini-hive-3" type="button" data-hive="3" aria-label="Observation hive three">
-        <span class="mini-hive-body"><i class="bee"></i></span><b>HIVE III</b>
-      </button>
-    </div>
-
-    <div class="hex-keypad" id="hex-keypad" aria-label="Honeycomb keypad, lock 2">
-      <div class="keypad-display" id="keypad-display"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="keypad-grid" id="keypad-grid"></div>
-      <span class="hex-label">LOCK 2 &middot; HONEYCOMB CODE</span>
-    </div>
-
-    <button class="hex-hot hex-door" id="hex-door" type="button" aria-label="The honey-house door, three locks">
-      <span class="hex-door-light" aria-hidden="true"></span><span class="hex-portal" aria-hidden="true"></span>
-      <span class="hex-door-planks" aria-hidden="true"></span>
-      <span class="door-lock-icon" id="door-lock-1"><b>1</b></span>
-      <span class="door-lock-icon" id="door-lock-2"><b>2</b></span>
-      <span class="door-lock-icon" id="door-lock-3"><b>3</b></span>
-      <span class="hex-door-ring" aria-hidden="true"></span>
-      <span class="hex-label">THE DOOR &middot; 3 LOCKS</span>
+    <!-- moon gate hero -->
+    <button class="garden-hot moon-gate" id="moon-gate" type="button" aria-label="The moon gate, three locks">
+      <span class="gate-ring"></span><span class="gate-light"></span>
+      <span class="gate-lock" id="gate-lock-1"><b>1</b></span>
+      <span class="gate-lock" id="gate-lock-2"><b>2</b></span>
+      <span class="gate-lock" id="gate-lock-3"><b>3</b></span>
+      <span class="garden-label">MOON GATE &middot; 3 LOCKS</span>
     </button>
 
+    <!-- stone tablet clue -->
+    <div class="stone-tablet" id="stone-tablet" role="button" tabindex="0" title="Click to enlarge the stone tablet" aria-label="Stone tablet: stones two one three, pond counts three three one two, koi red white gold">
+      <h2>&#30707;&#30965; GARDEN TABLET</h2>
+      <p>STONES <b>II &rarr; I &rarr; III</b> at LOW water</p>
+      <p>POND COUNTS: <b>3 stones &middot; 3 koi<br>1 moon &middot; 2 pines</b></p>
+      <p>KOI <i class="koi-dot kd-red"></i>RED <i class="koi-dot kd-white"></i>WHITE <i class="koi-dot kd-gold"></i>GOLD at MID</p>
+    </div>
 
-    <!-- v8: magnifier badges open lock close-ups; hotspot bodies keep their play behaviour -->
-    <button class="zoom-badge zoom-chart" id="zoom-chart" type="button" aria-label="Enlarge the bee chart" title="Enlarge chart">&#128269;</button>
-    <button class="zoom-badge zoom-wheel" id="zoom-wheel" type="button" aria-label="Enlarge the color wheel" title="Enlarge color wheel">&#128269;</button>
-    <button class="zoom-badge zoom-keypad" id="zoom-keypad" type="button" aria-label="Enlarge the honeycomb keypad" title="Enlarge keypad">&#128269;</button>
+    <!-- shishi-odoshi fill + drain gate -->
+    <button class="garden-hot shishi" id="shishi" type="button" aria-label="Shishi-odoshi bamboo fountain, raise the water">
+      <svg viewBox="0 0 150 190" aria-hidden="true">
+        <path d="M28,178 L52,84 L66,88 L50,178Z" fill="#7a9a4d" stroke="#2c3a14" stroke-width="3"/>
+        <path d="M112,178 L92,84 L78,88 L96,178Z" fill="#68863e" stroke="#2c3a14" stroke-width="3"/>
+        <g class="shishi-arm">
+          <path d="M18,66 L128,34 L134,54 L26,88Z" fill="#a8c46a" stroke="#2c3a14" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M118,37 L124,57 M92,45 L98,65 M64,53 L70,73" stroke="#2c3a14" stroke-width="3"/>
+          <ellipse cx="128" cy="44" rx="9" ry="13" transform="rotate(74 128 44)" fill="#3d5220" stroke="#2c3a14" stroke-width="3"/>
+        </g>
+        <path d="M132,58 q4,34 -2,58" fill="none" stroke="#bfe6ff" stroke-width="5" stroke-linecap="round" class="shishi-stream"/>
+        <ellipse cx="128" cy="126" rx="20" ry="8" fill="none" stroke="#bfe6ff" stroke-width="3"/>
+        <path d="M96,178 h44 l-6,-34 h-32Z" fill="#5d6b72" stroke="#26333a" stroke-width="3"/>
+      </svg>
+      <span class="garden-label">SHISHI-ODOSHI &middot; FILL &#9650;</span>
+    </button>
+    <button class="garden-hot drain-gate" id="drain-gate" type="button" aria-label="Drain gate, lower the water">
+      <svg viewBox="0 0 120 110" aria-hidden="true">
+        <rect x="14" y="18" width="92" height="76" rx="8" fill="#6b4a26" stroke="#2c1a08" stroke-width="4"/>
+        <path d="M14,42 h92 M14,66 h92" stroke="#2c1a08" stroke-width="4"/>
+        <circle cx="60" cy="56" r="17" fill="none" stroke="#d9b45c" stroke-width="6"/>
+        <path d="M60,39 v34 M43,56 h34" stroke="#d9b45c" stroke-width="5"/>
+      </svg>
+      <span class="garden-label">DRAIN GATE &#9660;</span>
+    </button>
 
-    <!-- Annabelle-style hero: storybook beekeeper girl by the door -->
-    <div class="keeper-girl" aria-hidden="true">
+    <!-- stone lantern with drawer -->
+    <button class="garden-hot stone-lantern" id="stone-lantern" type="button" aria-label="Stone lantern">
+      <svg viewBox="0 0 130 220" aria-hidden="true">
+        <path d="M65,6 L122,52 L8,52Z" fill="#77828c" stroke="#33404a" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="65" cy="14" r="9" fill="#8b97a1" stroke="#33404a" stroke-width="3"/>
+        <rect x="30" y="52" width="70" height="58" rx="8" fill="#8b97a1" stroke="#33404a" stroke-width="4"/>
+        <rect x="46" y="64" width="38" height="34" rx="6" class="lantern-window"/>
+        <path d="M65,64 v34 M46,81 h38" stroke="#33404a" stroke-width="4"/>
+        <rect x="52" y="110" width="26" height="52" fill="#77828c" stroke="#33404a" stroke-width="4"/>
+        <path d="M28,162 h74 l10,26 h-94Z" fill="#8b97a1" stroke="#33404a" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="38" y="188" width="54" height="24" rx="5" class="lantern-drawer"/>
+      </svg>
+      <span class="garden-label" id="lantern-label">STONE LANTERN</span>
+    </button>
+
+    <!-- pond: water level drives stones, box, koi -->
+    <div class="pond" id="pond" aria-label="Koi pond">
+      <div class="pond-bed"></div>
+      <div class="pond-water" id="pond-water">
+        <span class="water-shine"></span>
+        <span class="moon-reflection"></span>
+      </div>
+      <button class="garden-hot stepping-stone" id="stone-1" type="button" data-stone="1" aria-label="Stepping stone one"><b>I</b></button>
+      <button class="garden-hot stepping-stone" id="stone-2" type="button" data-stone="2" aria-label="Stepping stone two"><b>II</b></button>
+      <button class="garden-hot stepping-stone" id="stone-3" type="button" data-stone="3" aria-label="Stepping stone three"><b>III</b></button>
+      <button class="garden-hot floating-box" id="floating-box" type="button" aria-label="Floating lacquer box">
+        <svg viewBox="0 0 110 84" aria-hidden="true">
+          <path d="M10,34 h90 l-8,40 h-74Z" fill="#8f1d24" stroke="#3a0d10" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M6,34 q49,-26 98,0 l-4,12 q-45,-20 -90,0Z" fill="#c22f36" stroke="#3a0d10" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="55" cy="44" r="11" fill="#f4c430" stroke="#7a4e0a" stroke-width="3.4"/>
+          <path d="M55,36 v16 M47,44 h16" stroke="#7a4e0a" stroke-width="3"/>
+        </svg>
+        <span class="garden-label">FLOATING BOX</span>
+      </button>
+      <button class="garden-hot koi koi-red" id="koi-red" type="button" data-koi="red" aria-label="Red koi">
+        <svg viewBox="0 0 120 54" aria-hidden="true"><path d="M14,27 C38,6 78,4 100,27 C78,50 38,48 14,27Z" class="koi-body"/><path d="M16,27 L2,12 C6,24 6,30 2,42Z" class="koi-tail"/><circle cx="88" cy="22" r="4" fill="#1c1410"/><path d="M52,14 q10,13 0,26" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="4"/></svg>
+        <span class="garden-label">RED KOI</span>
+      </button>
+      <button class="garden-hot koi koi-white" id="koi-white" type="button" data-koi="white" aria-label="White koi">
+        <svg viewBox="0 0 120 54" aria-hidden="true"><path d="M14,27 C38,6 78,4 100,27 C78,50 38,48 14,27Z" class="koi-body"/><path d="M16,27 L2,12 C6,24 6,30 2,42Z" class="koi-tail"/><circle cx="88" cy="22" r="4" fill="#1c1410"/><ellipse cx="58" cy="24" rx="13" ry="8" fill="#c22f36" opacity=".8"/></svg>
+        <span class="garden-label">WHITE KOI</span>
+      </button>
+      <button class="garden-hot koi koi-gold" id="koi-gold" type="button" data-koi="gold" aria-label="Gold koi">
+        <svg viewBox="0 0 120 54" aria-hidden="true"><path d="M14,27 C38,6 78,4 100,27 C78,50 38,48 14,27Z" class="koi-body"/><path d="M16,27 L2,12 C6,24 6,30 2,42Z" class="koi-tail"/><circle cx="88" cy="22" r="4" fill="#1c1410"/><path d="M52,14 q10,13 0,26" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="4"/></svg>
+        <span class="garden-label">GOLD KOI</span>
+      </button>
+      <span class="pond-label">KOI POND &middot; <b id="pond-water-name">MID WATER</b></span>
+    </div>
+
+    <!-- keypad pillar -->
+    <div class="keypad-pillar" id="keypad-pillar" aria-label="Pond code keypad, lock 2">
+      <div class="pillar-cap"></div>
+      <div class="keypad-display" id="garden-keypad-display"><span></span><span></span><span></span><span></span></div>
+      <div class="keypad-grid" id="garden-keypad-grid"></div>
+      <span class="garden-label">LOCK 2 &middot; POND CODE</span>
+    </div>
+
+    <!-- garden keeper girl (Annabelle mature style, kimono) -->
+    <div class="garden-girl" aria-hidden="true">
       <svg viewBox="0 0 200 430">
-        <ellipse cx="102" cy="416" rx="66" ry="10" fill="rgba(0,0,0,.45)"/>
-        <!-- dress + apron -->
-        <path d="M80,148 C62,214 50,306 40,394 L152,394 C144,304 134,216 118,150 C104,140 90,140 80,148 Z" fill="#14535a" stroke="#2a1a08" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M118,150 C134,216 144,304 152,394 L118,394 C116,306 114,220 108,156 Z" fill="#0d3a40" opacity=".65"/>
-        <path d="M84,192 L122,192 L136,362 L68,362 Z" fill="#fff3c4" stroke="#2a1a08" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M84,192 L122,192 L126,240 L80,240 Z" fill="#f0dfae" opacity=".8"/>
-        <rect x="88" y="292" width="34" height="38" rx="5" fill="#f7e3a1" stroke="#2a1a08" stroke-width="2.2"/>
-        <g stroke="#2a1a08" stroke-width="1.6">
-          <circle cx="97" cy="290" r="7" fill="#e8a81c"/><circle cx="97" cy="290" r="3" fill="#5e3a12"/>
-          <circle cx="112" cy="286" r="6" fill="#a51f2d"/><circle cx="112" cy="286" r="2.4" fill="#2a1a08"/>
-          <path d="M97,297 L99,312 M112,292 L110,312" stroke="#1f7a4d" stroke-width="2.4" fill="none"/>
+        <ellipse cx="102" cy="416" rx="64" ry="10" fill="rgba(0,0,0,.4)"/>
+        <path d="M78,146 C60,230 48,316 40,396 L156,396 C148,314 136,228 118,148 C104,138 88,138 78,146Z" class="kimono" stroke="#241a2e" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M118,148 C136,228 148,314 156,396 L120,396 C118,312 114,224 106,154Z" fill="rgba(20,16,48,.35)"/>
+        <path d="M82,150 L118,196 M118,150 L82,196" stroke="#fff3c4" stroke-width="9" fill="none"/>
+        <rect x="66" y="226" width="68" height="34" rx="7" fill="#c22f36" stroke="#241a2e" stroke-width="2.4"/>
+        <rect x="90" y="232" width="22" height="22" rx="4" fill="#f4c430" stroke="#241a2e" stroke-width="2"/>
+        <g fill="#f6c6d8" stroke="#8a4a62" stroke-width="1.4">
+          <circle cx="66" cy="320" r="7"/><circle cx="132" cy="344" r="6"/><circle cx="92" cy="368" r="5.4"/><circle cx="122" cy="292" r="5"/>
         </g>
-        <!-- boots -->
-        <path d="M64,394 h30 v14 h-38 q-2,-14 8,-14Z" fill="#38200a" stroke="#2a1a08" stroke-width="2.2"/>
-        <path d="M112,394 h30 v14 h-38 q-2,-14 8,-14Z" fill="#38200a" stroke="#2a1a08" stroke-width="2.2"/>
-        <!-- arm holding honey jar -->
-        <path d="M112,166 C138,190 150,214 152,238 L132,246 C126,220 116,198 102,182 Z" fill="#14535a" stroke="#2a1a08" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M62,396 h30 v13 h-38 q-2,-13 8,-13Z" fill="#38200a" stroke="#241a2e" stroke-width="2.2"/>
+        <path d="M112,396 h30 v13 h-38 q-2,-13 8,-13Z" fill="#38200a" stroke="#241a2e" stroke-width="2.2"/>
+        <path d="M112,164 C140,188 152,214 154,240 L132,248 C126,220 116,198 100,180Z" class="kimono" stroke="#241a2e" stroke-width="2.4" stroke-linejoin="round"/>
         <g>
-          <rect x="136" y="222" width="48" height="14" rx="4" fill="#8a5a24" stroke="#2a1a08" stroke-width="2.2"/>
-          <path d="M138,236 h44 v40 q0,14 -14,14 h-16 q-14,0 -14,-14 Z" fill="#f4c430" stroke="#2a1a08" stroke-width="2.4"/>
-          <path d="M138,252 q11,-8 22,0 q11,8 22,0 v24 q0,14 -14,14 h-16 q-14,0 -14,-14 Z" fill="#e8a81c"/>
-          <path d="M146,244 v34" stroke="rgba(255,248,220,.8)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M138,226 h46 l-5,34 h-36Z" fill="#8a5a24" stroke="#241a2e" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M146,226 q15,-18 30,0" fill="none" stroke="#5e3a12" stroke-width="5"/>
+          <g fill="#f6c6d8" stroke="#8a4a62" stroke-width="1.4"><circle cx="150" cy="220" r="8"/><circle cx="166" cy="214" r="9"/><circle cx="178" cy="224" r="7"/></g>
         </g>
-        <circle cx="140" cy="244" r="9" fill="#f2c9a4" stroke="#2a1a08" stroke-width="2.2"/>
-        <!-- neck + head profile -->
-        <path d="M92,128 h20 v26 q-10,7 -20,0Z" fill="#eec39a" stroke="#2a1a08" stroke-width="2.2"/>
-        <path d="M84,56 C110,50 129,68 128,90 L139,103 L129,109 C133,121 127,134 112,139 C92,143 77,129 75,104 C73,79 76,62 84,56 Z" fill="#f2c9a4" stroke="#2a1a08" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M76,104 C74,79 77,62 85,56 C94,52 104,53 112,58 C96,62 86,78 86,104 C86,122 92,134 102,140 C88,140 78,126 76,104Z" fill="#e8b088" opacity=".55"/>
-        <circle cx="56" cy="60" r="21" fill="#4a2c14" stroke="#2a1a08" stroke-width="2.4"/>
-        <path d="M62,44 C84,34 116,38 130,58 C112,48 84,48 68,62 C58,72 56,88 60,104 L74,104 C70,76 74,56 62,44Z" fill="#4a2c14"/>
-        <ellipse cx="106" cy="113" rx="9" ry="6" fill="#e8907c" opacity=".65"/>
-        <!-- faces by mood -->
-        <g class="face face-curious" stroke="#2a1a08" stroke-linecap="round" fill="none">
-          <path d="M102,80 q10,-6 19,-2" stroke-width="3"/>
-          <circle cx="113" cy="94" r="4.6" fill="#2a1a08" stroke="none"/><circle cx="114.6" cy="92.4" r="1.5" fill="#fff" stroke="none"/>
-          <ellipse cx="123" cy="123" rx="4.6" ry="6" fill="#8f4a3a" stroke-width="2"/>
+        <circle cx="140" cy="246" r="9" fill="#f2c9a4" stroke="#241a2e" stroke-width="2.2"/>
+        <path d="M92,126 h20 v26 q-10,7 -20,0Z" fill="#eec39a" stroke="#241a2e" stroke-width="2.2"/>
+        <path d="M84,54 C110,48 129,66 128,88 L139,101 L129,107 C133,119 127,132 112,137 C92,141 77,127 75,102 C73,77 76,60 84,54Z" fill="#f2c9a4" stroke="#241a2e" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="58" cy="52" r="20" fill="#241a2e" stroke="#241a2e" stroke-width="2.4"/>
+        <path d="M62,40 C86,30 118,36 131,56 C112,46 84,46 68,60 C58,70 56,88 60,104 L75,104 C71,74 75,52 62,40Z" fill="#241a2e"/>
+        <path d="M44,44 l34,-16 M50,58 l36,-10" stroke="#f4c430" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="80" cy="27" r="6" fill="#c22f36" stroke="#241a2e" stroke-width="1.6"/>
+        <ellipse cx="106" cy="111" rx="9" ry="6" fill="#e8907c" opacity=".65"/>
+        <g class="face face-curious" stroke="#241a2e" stroke-linecap="round" fill="none">
+          <path d="M102,78 q10,-6 19,-2" stroke-width="3"/>
+          <circle cx="113" cy="92" r="4.6" fill="#241a2e" stroke="none"/><circle cx="114.6" cy="90.4" r="1.5" fill="#fff" stroke="none"/>
+          <ellipse cx="123" cy="121" rx="4.6" ry="6" fill="#8f4a3a" stroke-width="2"/>
         </g>
-        <g class="face face-focused" stroke="#2a1a08" stroke-linecap="round" fill="none">
-          <path d="M101,83 l20,4" stroke-width="3.2"/>
-          <path d="M106,95 q7,4 14,0" stroke-width="3"/>
-          <path d="M116,124 h13" stroke-width="3"/>
+        <g class="face face-focused" stroke="#241a2e" stroke-linecap="round" fill="none">
+          <path d="M101,81 l20,4" stroke-width="3.2"/><path d="M106,93 q7,4 14,0" stroke-width="3"/><path d="M116,122 h13" stroke-width="3"/>
         </g>
-        <g class="face face-smile" stroke="#2a1a08" stroke-linecap="round" fill="none">
-          <path d="M102,79 q10,-5 18,-1" stroke-width="3"/>
-          <path d="M105,94 q8,-7 16,0" stroke-width="3.2"/>
-          <path d="M113,119 q9,9 18,2 q-3,10 -12,10 q-7,0 -6,-12Z" fill="#8f4a3a" stroke-width="2.2"/>
-        </g>
-        <!-- wide-brim bee hat + veil -->
-        <path d="M60,78 C64,32 136,28 142,76 C118,64 84,64 60,78Z" fill="#e8c15a" stroke="#2a1a08" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M64,66 C90,54 116,54 138,66" fill="none" stroke="#a51f2d" stroke-width="7"/>
-        <ellipse cx="100" cy="80" rx="76" ry="15" transform="rotate(-3 100 80)" fill="#f4c430" stroke="#2a1a08" stroke-width="2.6"/>
-        <path d="M36,86 L166,78 L154,176 C120,190 76,190 50,174 Z" fill="rgba(255,248,220,.10)" stroke="rgba(255,248,220,.55)" stroke-width="2" stroke-dasharray="3 5"/>
-        <g transform="translate(52 58)">
-          <g fill="#f4c430" stroke="#2a1a08" stroke-width="1.4">
-            <ellipse cx="0" cy="-13" rx="5" ry="11"/><ellipse cx="0" cy="13" rx="5" ry="11"/>
-            <ellipse cx="-13" cy="0" rx="11" ry="5"/><ellipse cx="13" cy="0" rx="11" ry="5"/>
-            <ellipse cx="-9" cy="-9" rx="5" ry="10" transform="rotate(-45 -9 -9)"/><ellipse cx="9" cy="9" rx="5" ry="10" transform="rotate(-45 9 9)"/>
-            <ellipse cx="9" cy="-9" rx="5" ry="10" transform="rotate(45 9 -9)"/><ellipse cx="-9" cy="9" rx="5" ry="10" transform="rotate(45 -9 9)"/>
-          </g><circle r="8" fill="#5e3a12" stroke="#2a1a08" stroke-width="1.6"/>
+        <g class="face face-smile" stroke="#241a2e" stroke-linecap="round" fill="none">
+          <path d="M102,77 q10,-5 18,-1" stroke-width="3"/><path d="M105,92 q8,-7 16,0" stroke-width="3.2"/>
+          <path d="M113,117 q9,9 18,2 q-3,10 -12,10 q-7,0 -6,-12Z" fill="#8f4a3a" stroke-width="2.2"/>
         </g>
       </svg>
     </div>
 
-    <!-- floral border: flowers are the clue (poppy/marigold/lavender/sunflower);
-         Christmas swaps the same border to holly + berries -->
-    <svg class="flora-border" viewBox="0 0 1280 600" preserveAspectRatio="none" aria-hidden="true">
+    <!-- floral border: sakura/maple classic, holly+snow christmas, same layout -->
+    <svg class="garden-border" viewBox="0 0 1280 620" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <g id="fl-sunflower">
-          <g fill="#f4c430" stroke="#7a4e0a" stroke-width="1.6">
-            <ellipse cx="0" cy="-20" rx="7" ry="17"/><ellipse cx="0" cy="20" rx="7" ry="17"/>
-            <ellipse cx="-20" cy="0" rx="17" ry="7"/><ellipse cx="20" cy="0" rx="17" ry="7"/>
-            <ellipse cx="-14" cy="-14" rx="7" ry="15" transform="rotate(-45 -14 -14)"/><ellipse cx="14" cy="14" rx="7" ry="15" transform="rotate(-45 14 14)"/>
-            <ellipse cx="14" cy="-14" rx="7" ry="15" transform="rotate(45 14 -14)"/><ellipse cx="-14" cy="14" rx="7" ry="15" transform="rotate(45 -14 14)"/>
-          </g><circle r="12" fill="#5e3a12" stroke="#2a1a08" stroke-width="2"/>
-          <g fill="#8a5a24"><circle cx="-5" cy="-4" r="2"/><circle cx="4" cy="-6" r="2"/><circle cx="0" cy="3" r="2"/><circle cx="7" cy="5" r="2"/><circle cx="-8" cy="5" r="2"/></g>
+        <g id="gb-sakura">
+          <g fill="#f6c6d8" stroke="#8a4a62" stroke-width="1.6">
+            <ellipse cx="0" cy="-14" rx="9" ry="14"/><ellipse cx="13" cy="-4" rx="9" ry="14" transform="rotate(72 13 -4)"/>
+            <ellipse cx="8" cy="12" rx="9" ry="14" transform="rotate(144 8 12)"/><ellipse cx="-8" cy="12" rx="9" ry="14" transform="rotate(-144 -8 12)"/>
+            <ellipse cx="-13" cy="-4" rx="9" ry="14" transform="rotate(-72 -13 -4)"/>
+          </g><circle r="5" fill="#f4c430" stroke="#8a4a62" stroke-width="1.4"/>
         </g>
-        <g id="fl-poppy">
-          <g fill="#c22f36" stroke="#6e1420" stroke-width="1.8">
-            <ellipse cx="-11" cy="-6" rx="13" ry="16" transform="rotate(-28 -11 -6)"/>
-            <ellipse cx="11" cy="-6" rx="13" ry="16" transform="rotate(28 11 -6)"/>
-            <ellipse cx="0" cy="10" rx="15" ry="12"/>
-          </g><circle r="6" fill="#2a1a08"/><g fill="#f4c430"><circle cx="-7" cy="-3" r="1.8"/><circle cx="7" cy="-3" r="1.8"/><circle cx="0" cy="7" r="1.8"/></g>
+        <g id="gb-maple">
+          <path d="M0,-24 L6,-8 L22,-14 L12,0 L24,6 L8,8 L12,24 L0,12 L-12,24 L-8,8 L-24,6 L-12,0 L-22,-14 L-6,-8Z" fill="#c2482e" stroke="#6e2412" stroke-width="1.8" stroke-linejoin="round"/>
         </g>
-        <g id="fl-marigold">
-          <g fill="#f07d18" stroke="#8a4a08" stroke-width="1.6">
-            <circle cx="-11" cy="0" r="10"/><circle cx="11" cy="0" r="10"/><circle cx="0" cy="-11" r="10"/><circle cx="0" cy="11" r="10"/>
-            <circle cx="-8" cy="-8" r="9"/><circle cx="8" cy="-8" r="9"/><circle cx="-8" cy="8" r="9"/><circle cx="8" cy="8" r="9"/>
-          </g><circle r="8" fill="#f5a03c" stroke="#8a4a08" stroke-width="1.6"/><circle r="3.6" fill="#c25e10"/>
-        </g>
-        <g id="fl-lavender">
-          <path d="M0,26 C2,8 0,-8 0,-26" fill="none" stroke="#1f7a4d" stroke-width="3.4" stroke-linecap="round"/>
-          <g fill="#7d3fc4" stroke="#4a2070" stroke-width="1.4">
-            <ellipse cx="0" cy="-30" rx="6" ry="9"/><ellipse cx="-7" cy="-18" rx="5.4" ry="8" transform="rotate(-24 -7 -18)"/>
-            <ellipse cx="7" cy="-18" rx="5.4" ry="8" transform="rotate(24 7 -18)"/><ellipse cx="-7" cy="-5" rx="5" ry="7.4" transform="rotate(-24 -7 -5)"/>
-            <ellipse cx="7" cy="-5" rx="5" ry="7.4" transform="rotate(24 7 -5)"/>
-          </g>
-        </g>
-        <g id="fl-leaf"><path d="M0,0 C16,-12 34,-10 44,0 C34,11 16,12 0,0Z" fill="#1f7a4d" stroke="#0f4d2a" stroke-width="1.8"/><path d="M2,0 L42,0" stroke="#0f4d2a" stroke-width="1.6"/></g>
-        <g id="fl-holly">
+        <g id="gb-holly">
           <g fill="#1f7a4d" stroke="#0f4d2a" stroke-width="1.8">
             <path d="M0,0 L-26,-14 L-18,-2 L-30,4 L-14,8 L-20,20 L0,10Z"/>
             <path d="M0,0 L26,-14 L18,-2 L30,4 L14,8 L20,20 L0,10Z"/>
           </g>
           <g fill="#d92b2b" stroke="#6e1420" stroke-width="1.6"><circle cx="-6" cy="8" r="7"/><circle cx="7" cy="10" r="7"/><circle cx="0" cy="0" r="7"/></g>
-          <g fill="rgba(255,248,220,.85)"><circle cx="-8" cy="5" r="2"/><circle cx="5" cy="7" r="2"/><circle cx="-2" cy="-3" r="2"/></g>
         </g>
       </defs>
-      <g fill="none" stroke="#1f7a4d" stroke-width="4.4" stroke-linecap="round" opacity=".92">
-        <path d="M8,596 C4,470 18,360 10,240 C4,150 16,70 44,14"/>
-        <path d="M1272,596 C1278,470 1264,360 1272,240 C1278,150 1266,70 1238,14"/>
-        <path d="M1068,548 C1054,420 1062,250 1096,128 C1118,52 1218,44 1248,122 C1270,250 1266,420 1258,548"/>
+      <g fill="none" stroke="#2e4a2a" stroke-width="4.4" stroke-linecap="round" opacity=".9">
+        <path d="M8,614 C4,480 18,360 10,240 C4,150 16,70 44,12"/>
+        <path d="M1272,614 C1278,480 1264,360 1272,240 C1278,150 1266,70 1238,12"/>
       </g>
-      <g class="flora-classic">
-        <use href="#fl-sunflower" transform="translate(26 34) scale(.82)"/>
-        <use href="#fl-poppy" transform="translate(22 168)"/>
-        <use href="#fl-lavender" transform="translate(26 292) rotate(-8)"/>
-        <use href="#fl-marigold" transform="translate(24 424)"/>
-        <use href="#fl-sunflower" transform="translate(40 556) scale(.8)"/>
-        <use href="#fl-leaf" transform="translate(14 96) rotate(38)"/>
-        <use href="#fl-leaf" transform="translate(14 356) rotate(-32) scale(-1 1)"/>
-        <use href="#fl-lavender" transform="translate(1252 120) rotate(9)"/>
-        <use href="#fl-poppy" transform="translate(1258 252) scale(.92)"/>
-        <use href="#fl-marigold" transform="translate(1256 392)"/>
-        <use href="#fl-sunflower" transform="translate(1258 566) scale(.66)"/>
-        <use href="#fl-poppy" transform="translate(1086 150) scale(.85)"/>
-        <use href="#fl-lavender" transform="translate(1062 452) rotate(-7) scale(.82)"/>
-        <use href="#fl-sunflower" transform="translate(1162 58) scale(.72)"/>
-        <use href="#fl-leaf" transform="translate(1090 220) rotate(52)"/>
-        <use href="#fl-leaf" transform="translate(1240 176) rotate(140)"/>
+      <g class="border-classic">
+        <use href="#gb-sakura" transform="translate(28 40)"/><use href="#gb-maple" transform="translate(24 170)"/>
+        <use href="#gb-sakura" transform="translate(26 300) scale(.9)"/><use href="#gb-maple" transform="translate(24 440) scale(.92)"/>
+        <use href="#gb-sakura" transform="translate(42 566) scale(.85)"/>
+        <use href="#gb-maple" transform="translate(1254 130)"/><use href="#gb-sakura" transform="translate(1256 262) scale(.92)"/>
+        <use href="#gb-maple" transform="translate(1256 402)"/><use href="#gb-sakura" transform="translate(1256 574) scale(.8)"/>
       </g>
-      <g class="flora-xmas">
-        <use href="#fl-holly" transform="translate(34 48)"/>
-        <use href="#fl-holly" transform="translate(24 176) scale(.9)"/>
-        <use href="#fl-holly" transform="translate(26 300)"/>
-        <use href="#fl-holly" transform="translate(24 430) scale(.92)"/>
-        <use href="#fl-holly" transform="translate(42 552)"/>
-        <use href="#fl-holly" transform="translate(1252 126)"/>
-        <use href="#fl-holly" transform="translate(1258 258) scale(.92)"/>
-        <use href="#fl-holly" transform="translate(1256 398)"/>
-        <use href="#fl-holly" transform="translate(1258 564) scale(.85)"/>
-        <use href="#fl-holly" transform="translate(1086 154) scale(.88)"/>
-        <use href="#fl-holly" transform="translate(1062 456) scale(.84)"/>
-        <use href="#fl-holly" transform="translate(1162 60) scale(.8)"/>
+      <g class="border-xmas">
+        <use href="#gb-holly" transform="translate(34 50)"/><use href="#gb-holly" transform="translate(24 178) scale(.9)"/>
+        <use href="#gb-holly" transform="translate(26 302)"/><use href="#gb-holly" transform="translate(24 442) scale(.92)"/>
+        <use href="#gb-holly" transform="translate(42 564)"/>
+        <use href="#gb-holly" transform="translate(1252 132)"/><use href="#gb-holly" transform="translate(1256 264) scale(.92)"/>
+        <use href="#gb-holly" transform="translate(1256 404)"/><use href="#gb-holly" transform="translate(1256 572) scale(.85)"/>
       </g>
     </svg>
-
-    <!-- Christmas layer (border dressing only, labels stay clear) -->
-    <div class="hex-xmas xmas-only" aria-hidden="true">
-      <svg class="hex-lights hex-lights-top" viewBox="0 0 1280 54" preserveAspectRatio="none"><path d="M0,4 Q160,52 320,10 Q480,54 640,12 Q800,54 960,10 Q1120,52 1280,6" fill="none" stroke="#123524" stroke-width="3" stroke-dasharray="7 6"/></svg>
+    <div class="garden-xmas xmas-only" aria-hidden="true">
+      <svg class="garden-lights" viewBox="0 0 1280 54" preserveAspectRatio="none"><path d="M0,4 Q160,52 320,10 Q480,54 640,12 Q800,54 960,10 Q1120,52 1280,6" fill="none" stroke="#123524" stroke-width="3" stroke-dasharray="7 6"/></svg>
     </div>
 
-    <!-- v8: lock close-up overlay (chart / color wheel / honeycomb keypad) -->
-    <div class="hex-closeup" id="hex-closeup" hidden>
-      <div class="cu-backdrop" id="cu-backdrop"></div>
-      <div class="cu-card" role="dialog" aria-modal="true" aria-labelledby="cu-title">
-        <button class="cu-close" id="cu-close" type="button" aria-label="Close close-up">&#10005;</button>
-        <section class="cu-panel" id="cu-keypad" hidden>
-          <h2 id="cu-title">LOCK 2 &middot; HONEYCOMB CODE</h2>
-          <p class="cu-clue">B=2 &middot; HIVES 3 &middot; SIDES 6 &middot; JARS 3 &middot; LOCKS 3 &middot; QUEEN 1</p>
-          <div class="cu-display" id="cu-display"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="cu-grid" id="cu-keypad-grid"></div>
-          <p class="cu-note" id="cu-keypad-note">Six cells, six counts — read the comb left to right.</p>
+    <button class="zoom-badge zoom-tablet" id="zoom-tablet" type="button" aria-label="Enlarge the stone tablet" title="Enlarge tablet">&#128269;</button>
+    <button class="zoom-badge zoom-keypad" id="zoom-garden-keypad" type="button" aria-label="Enlarge the pond code keypad" title="Enlarge keypad">&#128269;</button>
+    <button class="zoom-badge zoom-pond" id="zoom-pond" type="button" aria-label="Enlarge the koi pond clue" title="Enlarge pond clue">&#128269;</button>
+
+    <!-- close-up overlay -->
+    <div class="garden-closeup" id="garden-closeup" hidden>
+      <div class="cu-backdrop" id="garden-cu-backdrop"></div>
+      <div class="cu-card" role="dialog" aria-modal="true" aria-labelledby="garden-cu-title">
+        <button class="cu-close" id="garden-cu-close" type="button" aria-label="Close close-up">&#10005;</button>
+        <section class="cu-panel" id="cu-garden-keypad" hidden>
+          <h2 id="garden-cu-title">LOCK 2 &middot; POND CODE</h2>
+          <p class="cu-clue">3 STONES &middot; 3 KOI &middot; 1 MOON &middot; 2 PINES</p>
+          <div class="cu-display" id="garden-cu-display"><span></span><span></span><span></span><span></span></div>
+          <div class="cu-grid" id="garden-cu-keypad-grid"></div>
+          <p class="cu-note" id="garden-cu-keypad-note">Count the garden, left to right — the pond keeps the code.</p>
         </section>
-        <section class="cu-panel" id="cu-wheel" hidden>
-          <h2>LOCK 1 &middot; COLOR WHEEL</h2>
-          <p class="cu-clue">QUEEN &rarr; RED &middot; WORKER &rarr; ORANGE &middot; DRONE &rarr; PURPLE</p>
-          <button class="cu-wheel" id="cu-wheel-btn" type="button" aria-label="Color wheel close-up, click to rotate">
-            <span class="wheel-marker" aria-hidden="true">&#9660;</span>
-            <span class="cu-disc" id="cu-disc"></span><span class="wheel-shine" aria-hidden="true"></span>
-            <span class="wheel-hub">TURN</span>
-          </button>
-          <p class="cu-note" id="cu-marker">Marker: GOLD</p>
-          <div class="cu-jars">
-            <button type="button" class="cu-jar" id="cu-jar-queen" data-jar="queen">QUEEN &rarr; RED</button>
-            <button type="button" class="cu-jar" id="cu-jar-worker" data-jar="worker">WORKER &rarr; ORANGE</button>
-            <button type="button" class="cu-jar" id="cu-jar-drone" data-jar="drone">DRONE &rarr; PURPLE</button>
+        <section class="cu-panel cu-tablet-panel" id="cu-tablet" hidden>
+          <h2>GARDEN TABLET</h2>
+          <p>STONES <b>II &rarr; I &rarr; III</b> — only at <b>LOW</b> water</p>
+          <p>POND COUNTS <b>3 stones &middot; 3 koi &middot; 1 moon &middot; 2 pines</b></p>
+          <p>KOI <b>RED &rarr; WHITE &rarr; GOLD</b> — only at <b>MID</b> water</p>
+          <p class="cu-note">The floating box rides only at HIGH water. The sluice handle sleeps in the lantern.</p>
+        </section>
+        <section class="cu-panel" id="cu-pond" hidden>
+          <h2>THE KOI POND</h2>
+          <p class="cu-clue">LOW: stones &middot; MID: koi &middot; HIGH: floating box</p>
+          <div class="cu-pond-art" aria-hidden="true">
+            <span class="cu-koi cu-koi-red"></span><span class="cu-koi cu-koi-white"></span><span class="cu-koi cu-koi-gold"></span>
           </div>
-        </section>
-        <section class="cu-panel cu-chart-panel" id="cu-chart" hidden>
-          <h2>BEE CHART</h2>
-          <p><i class="swatch sw-red"></i> QUEEN &rarr; RED poppy</p>
-          <p><i class="swatch sw-orange"></i> WORKER &rarr; ORANGE marigold</p>
-          <p><i class="swatch sw-purple"></i> DRONE &rarr; PURPLE lavender</p>
-          <p class="cu-chart-code">THE COMB COUNTS, LEFT TO RIGHT:<br><b>B=2 &middot; HIVES 3 &middot; SIDES 6 &middot; JARS 3 &middot; LOCKS 3 &middot; QUEEN 1</b></p>
-          <p class="cu-note">The beeswax candle is stamped B — B is the second letter.</p>
+          <p class="cu-note" id="cu-pond-note">One pond, three water levels, three locks.</p>
         </section>
       </div>
     </div>
 
-    <!-- v8: level-complete statistics card; door light + keeper girl stay visible -->
-    <div class="hex-victory" id="hex-victory" hidden>
-      <div class="victory-card" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+    <!-- victory statistics card -->
+    <div class="garden-victory" id="garden-victory" hidden>
+      <div class="victory-card" role="dialog" aria-modal="true" aria-labelledby="garden-victory-title">
         <p class="victory-kicker">&#10003; LEVEL COMPLETE</p>
-        <h2 id="victory-title">THE HONEY HOUSE<br>LETS YOU GO</h2>
+        <h2 id="garden-victory-title">THE MOON GATE<br>LETS YOU PASS</h2>
         <div class="victory-stats">
-          <span>TIME<b id="victory-time">00:00</b></span>
-          <span>MOVES<b id="victory-moves">0</b></span>
-          <span>HINTS<b id="victory-hints">0</b></span>
+          <span>TIME<b id="garden-victory-time">00:00</b></span>
+          <span>MOVES<b id="garden-victory-moves">0</b></span>
+          <span>HINTS<b id="garden-victory-hints">0</b></span>
         </div>
         <div class="victory-locks">
-          <span>&#10003; LOCK 1 COLOR WHEEL</span>
-          <span>&#10003; LOCK 2 HONEYCOMB CODE</span>
-          <span>&#10003; LOCK 3 SMOKE ORDER</span>
+          <span>&#10003; LOCK 1 STEPPING STONES</span>
+          <span>&#10003; LOCK 2 POND CODE</span>
+          <span>&#10003; LOCK 3 KOI ORDER</span>
         </div>
-        <button id="hex-continue" type="button">Enter Level 2 &rarr;</button>
+        <button id="garden-continue" type="button">Enter Level 2 &rarr;</button>
         <p class="victory-sub">The Clockmaker&rsquo;s Midnight — three more locks.</p>
       </div>
     </div>
   </section>
 
-  <footer id="hex-bottom">
-    <p id="hex-toastline" role="status">The honey house hums. Three locks stand between you and the clockmaker&rsquo;s workshop.</p>
-    <div class="hex-inventory" aria-label="Inventory">
-      <span class="hex-inventory-title">INVENTORY</span>
-      <button class="hex-slot" id="hex-slot-key" type="button" disabled><span class="hex-slot-shape">&#128273;</span><span>Hex key</span></button>
-      <button class="hex-slot" id="hex-slot-smoker" type="button" disabled><span class="hex-slot-shape">&#128168;</span><span>Smoker</span></button>
-      <button class="hex-slot" id="hex-slot-chart" type="button"><span class="hex-slot-shape">&#128220;</span><span>Bee chart</span></button>
+  <footer id="garden-bottom">
+    <p id="garden-toastline" role="status">A classical garden at dusk. One pond, three water levels, three locks on the moon gate.</p>
+    <div class="garden-inventory" aria-label="Inventory">
+      <span class="garden-inventory-title">INVENTORY</span>
+      <button class="garden-slot" id="garden-slot-handle" type="button" disabled><span class="garden-slot-shape">&#128295;</span><span>Sluice handle</span></button>
+      <button class="garden-slot" id="garden-slot-key" type="button" disabled><span class="garden-slot-shape">&#127769;</span><span>Moon key</span></button>
+      <button class="garden-slot" id="garden-slot-scroll" type="button"><span class="garden-slot-shape">&#128220;</span><span>Tablet</span></button>
     </div>
-    <span class="hex-keys">Keys: 0-9 code &middot; H hint &middot; M mute &middot; &#8592;&#8594; select</span>
+    <span class="garden-keys">Keys: 0-9 code &middot; H hint &middot; M mute &middot; &#8592;&#8594; select</span>
   </footer>
 
   <!-- top chrome (level 2) -->
@@ -639,7 +616,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 <div id="rotate-hint" aria-hidden="true">&#8635; Rotate for a bigger room / 横屏玩更大</div>
-<script src="game.js?v=11"></script>
-<script src="hex.js?v=11"></script>
+<script src="game.js?v=12"></script>
+<script src="garden.js?v=12"></script>
 </body>
 </html>
