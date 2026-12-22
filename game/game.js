@@ -1,10 +1,43 @@
 "use strict";
+/* Seeded replay randomization (Stone): every fresh run reshuffles codes and
+   orders; clues are generated from the same values, always in plain sight.
+   ?seed=<n> pins a run; ?state= screenshot poses and ?seed=classic keep the
+   original values so screenshots stay stable. */
+window.__puzzle = {};
+window.__seeded = (() => {
+  const q = new URLSearchParams(window.location.search);
+  const classic = Boolean(q.get("state")) || q.get("seed") === "classic";
+  let h = 2166136261;
+  const seedStr = classic ? "classic" : (q.get("seed") || String(Math.random()));
+  for (const ch of seedStr) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  let a = h >>> 0;
+  const rng = () => { a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const shuffle = (arr) => { const r = [...arr];
+    for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+    return r; };
+  const int = (lo, hi) => lo + Math.floor(rng() * (hi - lo + 1));
+  return { classic, rng, shuffle, int };
+})();
+
 /* The Clockmaker's Midnight — puzzle state machine.
    Chain: clock + notebook -> dial code 1147 -> drawer -> brass key
           -> candle wax on the dry key -> padlock -> portrait -> door gear
           -> seat gear, turn marker tooth to XII -> door. */
 
-const CODE = [1, 1, 4, 7]; // tower clock stopped at 11:47, hour first
+const CLOCK = window.__seeded.classic
+  ? { hour: 11, minute: 47, gearNumeral: "XII", gearTurns: 3 }
+  : (() => { const hour = window.__seeded.int(1, 12);
+      const minute = window.__seeded.int(0, 59);
+      const gears = [["XII", 3], ["III", 0], ["VI", 1], ["IX", 2]];
+      const [gearNumeral, gearTurns] = gears[window.__seeded.int(0, 3)];
+      return { hour, minute, gearNumeral, gearTurns }; })();
+const CODE = [Math.floor(CLOCK.hour / 10), CLOCK.hour % 10,
+              Math.floor(CLOCK.minute / 10), CLOCK.minute % 10];
+const CLOCK_TIME = `${CLOCK.hour}:${String(CLOCK.minute).padStart(2, "0")}`;
+window.__puzzle.clock = { code: CODE.join(""), time: CLOCK_TIME, gearNumeral: CLOCK.gearNumeral };
 
 const state = {
   digits: [0, 0, 0, 0],
@@ -38,6 +71,18 @@ const els = {
   slots: { key: $("slot-key"), gear: $("slot-gear"), note: $("slot-note") },
 };
 
+/* clock hands + notebook show this run's stopped time / gear numeral */
+(() => {
+  const hh = document.querySelector(".hour-hand"), mh = document.querySelector(".minute-hand");
+  if (hh) hh.style.transform = `translateX(-50%) rotate(${((CLOCK.hour % 12) + CLOCK.minute / 60) * 30}deg)`;
+  if (mh) mh.style.transform = `translateX(-50%) rotate(${CLOCK.minute * 6}deg)`;
+  const wc = $("wall-clock");
+  if (wc) wc.setAttribute("aria-label", `Tower clock, stopped at ${CLOCK_TIME}`);
+  document.querySelectorAll("#notebook-modal p").forEach((el) => {
+    el.innerHTML = el.innerHTML.replace("points to XII", `points to ${CLOCK.gearNumeral}`);
+  });
+})();
+
 let toastTimer = null;
 function toast(message) {
   els.toast.textContent = message;
@@ -54,7 +99,7 @@ function objective() {
   if (!state.padlockOpen) return "Lock 2 — select the waxed brass key, then try it on the padlock.";
   if (!state.gearHeld) return "Behind the portrait sleeps the spare heart of the door.";
   if (!state.gearSeated) return "Lock 3 — give the gear back to the iron plate.";
-  if (!state.gearIn) return "Lock 3 — turn the seated gear until its marker tooth points to XII.";
+  if (!state.gearIn) return `Lock 3 — turn the seated gear until its marker tooth points to ${CLOCK.gearNumeral}.`;
   return "All three locks are open. Push the door.";
 }
 
@@ -125,7 +170,7 @@ function turnDigit(i, delta) {
     state.dialSolved = true; if (window.__sfx) window.__sfx("lock");
     els.dialPlate.classList.add("solved");
     els.drawer.classList.add("open");
-    toast("Click — 11:47. Somewhere left, a drawer springs open.");
+    toast(`Click — ${CLOCK_TIME}. Somewhere left, a drawer springs open.`);
     render();
   }
 }
@@ -152,7 +197,7 @@ els.modal.addEventListener("click", (e) => { if (e.target === els.modal) els.mod
 
 $("wall-clock").addEventListener("click", () => {
   move();
-  toast("The tower clock stopped at 11:47. Its hands have not moved since.");
+  toast(`The tower clock stopped at ${CLOCK_TIME}. Its hands have not moved since.`);
 });
 
 els.drawer.addEventListener("click", () => {
@@ -216,7 +261,7 @@ function takeGear() {
   render();
 }
 
-const GEAR_TARGET_TURNS = 3; // marker tooth starts pointing right; 3 clicks bring it to XII
+const GEAR_TARGET_TURNS = CLOCK.gearTurns; // marker starts pointing right
 els.keyholePlate.addEventListener("click", () => {
   move();
   if (state.gearIn) { toast("The gear turns, patient as a heartbeat. The plate has let go."); return; }
@@ -227,7 +272,7 @@ els.keyholePlate.addEventListener("click", () => {
     state.selected = null;
     els.keyholePlate.classList.add("gear-seated");
     $("socket-gear").style.transform = "rotate(90deg)";
-    toast("The gear seats with a deep clunk, marker tooth pointing right. Turn it to XII.");
+    toast(`The gear seats with a deep clunk, marker tooth pointing right. Turn it to ${CLOCK.gearNumeral}.`);
     render();
     return;
   }
@@ -236,9 +281,9 @@ els.keyholePlate.addEventListener("click", () => {
   if (state.gearTurns % 4 === GEAR_TARGET_TURNS) {
     state.gearIn = true; if (window.__sfx) window.__sfx("lock");
     els.keyholePlate.classList.add("gear-in", "released");
-    toast("Click — marker tooth to XII. The plate lets go. Three locks, all open.");
+    toast(`Click — marker tooth to ${CLOCK.gearNumeral}. The plate lets go. Three locks, all open.`);
   } else {
-    toast(`Click. The marker tooth points ${["right", "down", "left", "up"][state.gearTurns % 4]} — not XII yet.`);
+    toast(`Click. The marker tooth points ${["right", "down", "left", "up"][state.gearTurns % 4]} — not ${CLOCK.gearNumeral} yet.`);
   }
   render();
 });
@@ -284,9 +329,7 @@ $("hint-btn").addEventListener("click", () => {
   else toast("Hint: push the door.");
 });
 
-function reset() { window.location.reload(); }
-$("reset-btn").addEventListener("click", reset);
-$("again-btn").addEventListener("click", reset);
+/* reset-btn / again-btn wired in garden.js: reset to level 1, keep mode */
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") els.modal.hidden = true;

@@ -6,12 +6,12 @@ const js = readFileSync(new URL("../game/garden.js", import.meta.url), "utf8");
 const html = readFileSync(new URL("../game/index.html", import.meta.url), "utf8");
 
 // The pond code is the garden count, left to right: 3 stones, 3 koi, 1 moon, 2 pines.
-assert.match(js, /POND_CODE = "3312"/);
+assert.match(js, /code: "3312", stones: \[2, 1, 3\], koi: \["red", "white", "gold"\]/);
 assert.match(html, /3 stones &middot; 3 koi/);
 assert.match(html, /1 moon &middot; 2 pines/);
 // Stone and koi orders match the tablet clue.
-assert.match(js, /STONE_ORDER = \[2, 1, 3\]/);
-assert.match(js, /KOI_ORDER = \["red", "white", "gold"\]/);
+assert.match(js, /STONE_ORDER = GARDEN_GEN\.stones/);
+assert.match(js, /KOI_ORDER = GARDEN_GEN\.koi/);
 assert.match(html, /STONES <b>II &rarr; I &rarr; III<\/b>/);
 assert.match(html, /RED <i class="koi-dot kd-red"><\/i>RED|KOI <i/);
 // Water gating: each lock needs a different level (LOW stones, HIGH box, MID koi).
@@ -30,9 +30,9 @@ console.log("verify-puzzles PASS");
 
 // Level 2 — The Beekeeper's Hex: code is the bee chart, orders match clues.
 const hexJs = readFileSync(new URL("../game/hex.js", import.meta.url), "utf8");
-assert.match(hexJs, /HEX_CODE = "236331"/);
-assert.match(hexJs, /SMOKE_ORDER = \[2, 1, 3\]/);
-assert.match(hexJs, /JAR_NEEDS = \{ queen: "red", worker: "orange", drone: "purple" \}/);
+assert.match(hexJs, /code: "236331"/);
+assert.match(hexJs, /smoke: \[2, 1, 3\]/);
+assert.match(hexJs, /needs: \{ queen: "red", worker: "orange", drone: "purple" \}/);
 for (const id of ["hive-big", "hex-candle", "hex-chart", "color-wheel",
   "jar-queen", "jar-worker", "jar-drone", "hex-drawer",
   "mini-hive-1", "mini-hive-2", "mini-hive-3", "hex-keypad", "hex-door"]) {
@@ -47,5 +47,5 @@ assert.match(clockJs, /__level3Start/);
 assert.match(html, /LEVEL 1 \/ 3/);
 assert.match(html, /LEVEL 2 \/ 3/);
 assert.match(html, /LEVEL 3 \/ 3/);
-assert.match(html, /3 levels &middot; 9 locks &middot; 3 water levels &middot; 36 hotspots/);
+assert.match(html, /3 levels &middot; 9 locks &middot; 36 hotspots &middot; codes reshuffle every replay/);
 console.log("verify-puzzles 3-level PASS");

@@ -23,9 +23,18 @@
    -> level 2 beekeeper's hex -> level 3 clockmaker. The water level is the system: every lock needs
    a different level, and the HUD gauge says where you are. */
 
-const POND_CODE = "3312";
-const STONE_ORDER = [2, 1, 3];
-const KOI_ORDER = ["red", "white", "gold"];
+const GARDEN_GEN = window.__seeded.classic
+  ? { code: "3312", stones: [2, 1, 3], koi: ["red", "white", "gold"] }
+  : (() => { const r = window.__seeded;
+      return { code: Array.from({ length: 4 }, () => r.int(1, 4)).join(""),
+               stones: r.shuffle([1, 2, 3]),
+               koi: r.shuffle(["red", "white", "gold"]) }; })();
+const POND_CODE = GARDEN_GEN.code;
+const STONE_ORDER = GARDEN_GEN.stones;
+const KOI_ORDER = GARDEN_GEN.koi;
+const STONE_ROMAN = STONE_ORDER.map((n) => ["I", "II", "III"][n - 1]).join(", ");
+const KOI_CAPS = KOI_ORDER.map((c) => c.toUpperCase()).join(", ");
+window.__puzzle.garden = { code: POND_CODE, stones: [...STONE_ORDER], koi: [...KOI_ORDER] };
 const WATER_NAMES = ["LOW", "MID", "HIGH"];
 
 const garden = {
@@ -97,18 +106,37 @@ const gEls = {
   slots: { handle: g$("garden-slot-handle"), key: g$("garden-slot-key"), scroll: g$("garden-slot-scroll") },
 };
 
+/* generated clues in plain sight: tablet + close-ups */
+(() => {
+  const roman = STONE_ORDER.map((n) => ["I", "II", "III"][n - 1]).join(" → ");
+  const counts = `${POND_CODE[0]} stones · ${POND_CODE[1]} koi · ${POND_CODE[2]} moon · ${POND_CODE[3]} pines`;
+  const koiLine = KOI_ORDER.map((c) => c.toUpperCase()).join(" → ");
+  document.querySelectorAll(".stone-tablet p, .cu-tablet-panel p").forEach((el) => {
+    if (el.textContent.startsWith("STONES")) el.innerHTML = `STONES <b>${roman}</b> at LOW water`;
+    else if (el.textContent.startsWith("POND COUNTS")) el.innerHTML = `POND COUNTS: <b>${counts}</b>`;
+    else if (el.textContent.startsWith("KOI")) el.innerHTML =
+      "KOI " + KOI_ORDER.map((c) => `<i class="koi-dot kd-${c}"></i>${c.toUpperCase()}`).join(" ") + " at MID";
+  });
+  document.querySelectorAll(".cu-clue").forEach((el) => {
+    if (el.textContent.includes("STONES")) el.textContent =
+      `${POND_CODE[0]} STONES · ${POND_CODE[1]} KOI · ${POND_CODE[2]} MOON · ${POND_CODE[3]} PINES`;
+  });
+  const tab = g$("stone-tablet");
+  if (tab) tab.setAttribute("aria-label", `Stone tablet: stones ${roman}, pond counts ${counts}, koi ${koiLine}`);
+})();
+
 function gardenObjective() {
   if (!garden.lock1) return garden.water === 0
-    ? "Lock 1 — LOW water. Step the stones II, I, III."
-    : "Lock 1 — drain the pond to LOW, then step the stones II, I, III.";
+    ? `Lock 1 — LOW water. Step the stones ${STONE_ROMAN}.`
+    : `Lock 1 — drain the pond to LOW, then step the stones ${STONE_ROMAN}.`;
   if (!garden.handleHeld) return "Lock 1 open — take the sluice handle from the stone lantern.";
   if (!garden.keyHeld) return garden.water === 2
     ? "HIGH water — the floating box has drifted to the bridge. Open it."
     : "Lock 2 — fill the pond to HIGH so the floating box reaches the bridge.";
-  if (!garden.lock2) return "Lock 2 — the pond code: 3 stones, 3 koi, 1 moon, 2 pines.";
+  if (!garden.lock2) return `Lock 2 — the pond code: ${POND_CODE[0]} stones, ${POND_CODE[1]} koi, ${POND_CODE[2]} moon, ${POND_CODE[3]} pines.`;
   if (!garden.lock3) return garden.water === 1
-    ? "Lock 3 — MID water. Select the moon key, call the koi RED, WHITE, GOLD."
-    : "Lock 3 — settle the pond to MID, then call the koi RED, WHITE, GOLD.";
+    ? `Lock 3 — MID water. Select the moon key, call the koi ${KOI_CAPS}.`
+    : `Lock 3 — settle the pond to MID, then call the koi ${KOI_CAPS}.`;
   return "The moon gate stands open.";
 }
 
@@ -191,7 +219,7 @@ for (const n of [1, 2, 3]) {
       if (garden.stoneStep === 3) {
         garden.lock1 = true;
         sfx("lock");
-        gardenSay("II, I, III — under the stone lantern, a drawer clicks open.");
+        gardenSay(`${STONE_ROMAN} — under the stone lantern, a drawer clicks open.`);
       } else {
         gardenSay(`Stone ${["I", "II", "III"][n - 1]} holds. ${garden.stoneStep} of 3.`);
       }
@@ -201,7 +229,7 @@ for (const n of [1, 2, 3]) {
       e.currentTarget.classList.remove("shake"); void e.currentTarget.offsetWidth;
       e.currentTarget.classList.add("shake");
       sfx("wrong");
-      gardenSay("Wrong stone — the pond ripples and the order resets. The tablet says II, I, III.");
+      gardenSay(`Wrong stone — the pond ripples and the order resets. The tablet says ${STONE_ROMAN}.`);
     }
     gardenRender();
   });
@@ -246,7 +274,7 @@ function pressGardenKey(d) {
     if (garden.code === POND_CODE) {
       garden.lock2 = true;
       sfx("lock");
-      gardenSay("3, 3, 1, 2 — stones, koi, moon, pines. Lock 2 opens with a stone sigh.");
+      gardenSay(`${POND_CODE.split("").join(", ")} — stones, koi, moon, pines. Lock 2 opens with a stone sigh.`);
     } else {
       garden.code = "";
       gEls.pillar.classList.remove("shake"); void gEls.pillar.offsetWidth;
@@ -292,7 +320,7 @@ for (const color of KOI_ORDER) {
         garden.lock3 = true;
         garden.finishedSecs = Math.floor((Date.now() - garden.startedAt) / 1000);
         sfx("door");
-        gardenSay("Red, white, gold — the moon key turns itself. The gate swings open on moonlight.");
+        gardenSay(`${KOI_ORDER.join(", ")} — the moon key turns itself. The gate swings open on moonlight.`);
         setTimeout(showGardenVictory, 900);
       } else {
         gardenSay(`The ${color} koi circles once. ${garden.koiStep} of 3.`);
@@ -301,7 +329,7 @@ for (const color of KOI_ORDER) {
       garden.koiStep = 0;
       document.querySelectorAll(".koi").forEach((k) => k.classList.remove("swum"));
       sfx("wrong");
-      gardenSay("Wrong koi — they scatter. The tablet calls RED, WHITE, GOLD.");
+      gardenSay(`Wrong koi — they scatter. The tablet calls ${KOI_CAPS}.`);
     }
     gardenRender();
   });
@@ -388,6 +416,38 @@ g$("garden-mode-btn").addEventListener("click", () => {
     : "Spring dusk: sakura on the border, maple over the wall.");
 });
 g$("garden-sound-btn").addEventListener("click", toggleMute);
+/* ---- restart: back to level 1 initial state, keep Classic/Christmas choice ---- */
+window.__restartGame = () => {
+  const mode = document.body.classList.contains("christmas") ? "christmas" : "classic";
+  window.location.href = window.location.pathname + "?mode=" + mode;
+};
+for (const id of ["garden-restart", "hex-restart", "reset-btn", "again-btn"]) {
+  const btn = document.getElementById(id);
+  if (btn) btn.addEventListener("click", window.__restartGame);
+}
+/* ---- victory strip: tap an unlocked level to replay it (Stone) ---- */
+document.querySelectorAll(".level-strip").forEach((strip) => {
+  [...strip.querySelectorAll(".ls-thumb")].forEach((thumb, i) => {
+    thumb.setAttribute("role", "button");
+    thumb.setAttribute("tabindex", thumb.classList.contains("ls-locked") ? "-1" : "0");
+    thumb.title = thumb.classList.contains("ls-locked") ? "Locked" : `Replay level ${i + 1}`;
+    thumb.addEventListener("click", () => {
+      if (thumb.classList.contains("ls-locked")) return;
+      const mode = document.body.classList.contains("christmas") ? "christmas" : "classic";
+      window.location.href = window.location.pathname + `?replay=${i + 1}&mode=${mode}`;
+    });
+  });
+});
+const replayLevel = new URLSearchParams(window.location.search).get("replay");
+if (replayLevel === "2" || replayLevel === "3") {
+  document.body.classList.remove("level-1");
+  document.body.classList.add("level-" + replayLevel);
+  if (replayLevel === "2" && window.__hexStart) window.__hexStart();
+  if (replayLevel === "3" && window.__level3Start) window.__level3Start();
+}
+if (new URLSearchParams(window.location.search).get("mode") === "classic") {
+  document.body.classList.remove("christmas");
+}
 const l2SoundBtn = g$("sound-btn");
 if (l2SoundBtn) l2SoundBtn.addEventListener("click", toggleMute);
 

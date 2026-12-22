@@ -267,7 +267,8 @@ body:not(.christmas) .border-xmas { display: none; }
 #bottombar { height: 73px; flex: none; overflow: hidden; }
 .title-block p { height: 17px; line-height: 17px; overflow: hidden; white-space: nowrap; }
 #garden-mode-btn { width: 104px; }
-#hex-mode-btn, #mode-btn { width: 122px; flex: none; text-align: center; white-space: nowrap; }
+#hex-mode-btn { width: 106px; flex: none; text-align: center; white-space: nowrap; }
+#mode-btn { width: 122px; flex: none; text-align: center; white-space: nowrap; }
 
 /* snow on the stone lantern roof (Christmas only, hugs the roof shape) */
 body.christmas .stone-lantern::before { content: ""; position: absolute; left: 6%; right: 6%; top: -4px; height: 26px; z-index: 2;
@@ -302,3 +303,39 @@ body.christmas .stone-lantern::before { content: ""; position: absolute; left: 6
 .garden-lock-chip { font-size: 10.5px; padding: 6px 7px; }
 .garden-stats { gap: 6px; }
 .water-gauge { padding: 5px 9px; }
+
+/* v9.3: victory strip level select (Stone) */
+.ls-thumb:not(.ls-locked) { cursor: pointer; }
+.ls-thumb:not(.ls-locked):hover svg { transform: translateY(-3px); filter: brightness(1.12); }
+.ls-thumb svg { transition: transform .15s, filter .15s; }
+.ls-locked { cursor: not-allowed; }
+.ls-hint { margin: -8px 0 14px; font-size: 13px; font-style: italic; color: #ffe9a8; text-align: center; letter-spacing: .04em; }
+
+/* v9.3: hex header must fit restart button inside 1280 stage */
+#hex-top { gap: 8px; padding: 8px 12px; }
+.hex-title { min-width: 200px; }
+.hex-title h1 { font-size: 19px; }
+.hex-lock-chip { font-size: 11px; padding: 7px 7px; }
+.hex-stats { gap: 5px; }
+#hex-hint, #hex-restart { font-size: 12px; padding: 7px 9px; }
+#hex-sound-btn { font-size: 11.5px; padding: 7px 8px; }
+.hex-counters { font-size: 12px; white-space: nowrap; }
+.sw-gold { background: #e8a812; } .sw-green { background: #3f9e4d; } .sw-blue { background: #2b6fd9; }
+.fill-gold { --fill-top: #f2c14e; background: linear-gradient(#ffd94d, #d99a1f); }
+.fill-green { --fill-top: #6fce7e; background: linear-gradient(#8fe39a, #2e7d3c); }
+.fill-blue { --fill-top: #6fb1f2; background: linear-gradient(#8fc2f7, #1f4f9e); }
+
+/* v9.3: garden header fits restart + reshuffle subtitle inside 1280 */
+#garden-top { gap: 8px; }
+.garden-lock-chip { font-size: 11px; padding: 7px 8px; }
+.garden-stats { gap: 5px; }
+.garden-stats button { padding: 5px 7px; font-size: 12px; white-space: nowrap; }
+#garden-mode-btn { width: 96px; }
+.garden-counters { font-size: 12px; }
+.water-gauge { font-size: 12px; }
+.garden-title h1 { font-size: 21px; }
+.garden-locks { gap: 5px; }
+#garden-clock { font-size: 15px; }
+.garden-lock-chip { font-size: 10.5px; padding: 6px 6px; letter-spacing: .04em; }
+.water-seg { width: 16px; }
+.garden-title p { font-size: 12px; }

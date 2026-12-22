@@ -19,10 +19,19 @@
    honeycomb code 236331 (B=2, hives 3, sides 6, jars 3, locks 3, queen 1)
    -> smoker -> smoke order II,I,III -> door -> level 3 clockmaker. */
 
-const HEX_CODE = "236331";
 const WHEEL_COLORS = ["red", "orange", "gold", "green", "blue", "purple"];
-const JAR_NEEDS = { queen: "red", worker: "orange", drone: "purple" };
-const SMOKE_ORDER = [2, 1, 3];
+const HEX_GEN = window.__seeded.classic
+  ? { code: "236331", needs: { queen: "red", worker: "orange", drone: "purple" }, smoke: [2, 1, 3] }
+  : (() => { const r = window.__seeded;
+      const colors = r.shuffle(WHEEL_COLORS).slice(0, 3);
+      return { code: Array.from({ length: 6 }, () => r.int(1, 9)).join(""),
+               needs: { queen: colors[0], worker: colors[1], drone: colors[2] },
+               smoke: r.shuffle([1, 2, 3]) }; })();
+const HEX_CODE = HEX_GEN.code;
+const JAR_NEEDS = HEX_GEN.needs;
+const SMOKE_ORDER = HEX_GEN.smoke;
+const SMOKE_ROMAN = SMOKE_ORDER.map((n) => ["I", "II", "III"][n - 1]).join(", ");
+window.__puzzle.hex = { code: HEX_CODE, needs: { ...JAR_NEEDS }, smoke: [...SMOKE_ORDER] };
 
 const hex = {
   wheel: 2, // marker starts on gold: no jar matches yet
@@ -97,6 +106,39 @@ const hEls = {
   hives: [null, h$("mini-hive-1"), h$("mini-hive-2"), h$("mini-hive-3")],
 };
 
+/* generated clues in plain sight: chart, close-ups, smoke sketch, jar fills */
+(() => {
+  const d = HEX_CODE.split("");
+  const counts = `B=${d[0]} · HIVES ${d[1]} · SIDES ${d[2]} · JARS ${d[3]} · LOCKS ${d[4]} · QUEEN ${d[5]}`;
+  document.querySelectorAll(".chart-code b, .cu-chart-code b").forEach((el) => {
+    el.innerHTML = `B=${d[0]} &middot; HIVES ${d[1]} &middot; SIDES ${d[2]}<br>JARS ${d[3]} &middot; LOCKS ${d[4]} &middot; QUEEN ${d[5]}`;
+  });
+  document.querySelectorAll(".cu-clue").forEach((el) => {
+    if (el.textContent.includes("B=")) el.textContent = counts;
+    if (el.textContent.includes("QUEEN")) el.textContent =
+      `QUEEN → ${JAR_NEEDS.queen.toUpperCase()} · WORKER → ${JAR_NEEDS.worker.toUpperCase()} · DRONE → ${JAR_NEEDS.drone.toUpperCase()}`;
+  });
+  const flowers = { red: "RED poppy", orange: "ORANGE marigold", gold: "GOLD marigold",
+                    green: "GREEN clover", blue: "BLUE cornflower", purple: "PURPLE lavender" };
+  document.querySelectorAll(".bee-chart p, .cu-chart-panel p").forEach((el) => {
+    for (const jar of ["queen", "worker", "drone"]) {
+      if (el.textContent.trim().startsWith(jar.toUpperCase())) {
+        el.innerHTML = `<i class="swatch sw-${JAR_NEEDS[jar]}"></i> ${jar.toUpperCase()} → ${flowers[JAR_NEEDS[jar]]}`;
+      }
+    }
+  });
+  for (const jar of ["queen", "worker", "drone"]) {
+    const btn = document.getElementById(`cu-jar-${jar}`);
+    if (btn) btn.textContent = `${jar.toUpperCase()} → ${JAR_NEEDS[jar].toUpperCase()}`;
+    const fill = document.querySelector(`#jar-${jar} .jar-fill`);
+    if (fill) fill.className = `jar-fill fill-${JAR_NEEDS[jar]}`;
+  }
+  const seq = document.querySelector(".smoke-seq");
+  if (seq) seq.innerHTML = SMOKE_ORDER.map((n) => `<span>${["I", "II", "III"][n - 1]}</span>`).join(" → ");
+  const sketch = document.querySelector(".smoke-sketch");
+  if (sketch) sketch.setAttribute("aria-label", `Smoke order sketch: ${SMOKE_ROMAN}`);
+})();
+
 function hexSay(text) { hEls.toastline.textContent = text; }
 function hexObjective() {
   if (hex.done) return "LEVEL COMPLETE — ESCAPED! The honey house lets you go.";
@@ -109,7 +151,7 @@ function hexObjective() {
   if (!hex.keyInserted) return "Lock 2 — select the hex key, then wake the honeycomb keypad.";
   if (!hex.lock2) return "Lock 2 — the comb counts, left to right. Six digits on the honeycomb pad.";
   if (!hex.smokerHeld) return "Lock 2 open — take the smoker from the keypad cabinet.";
-  if (!hex.lock3) return "Lock 3 — select the smoker and calm the hives in the sketched order: II, I, III.";
+  if (!hex.lock3) return `Lock 3 — select the smoker and calm the hives in the sketched order: ${SMOKE_ROMAN}.`;
   return "All three locks open. Push the honey-house door.";
 }
 function hexRender() {
@@ -283,7 +325,7 @@ for (let n = 1; n <= 3; n += 1) {
       if (hex.smokeStep === 3) {
         hex.lock3 = true; hexSfx("lock");
         hex.selectedItem = null;
-        hexSay("II, I, III — the hum softens to a purr. Lock 3 lets go. The door is free.");
+        hexSay(`${SMOKE_ROMAN} — the hum softens to a purr. Lock 3 lets go. The door is free.`);
       } else {
         hexSay(`Hive ${["I", "II", "III"][n - 1]} calms under the smoke. ${hex.smokeStep} of 3.`);
       }
@@ -294,7 +336,7 @@ for (let n = 1; n <= 3; n += 1) {
       row.classList.remove("wrong");
       void row.offsetWidth;
       row.classList.add("wrong"); hexSfx("buzz");
-      hexSay("Wrong hive — the bees boil up and the pattern resets. The sketch: II, I, III.");
+      hexSay(`Wrong hive — the bees boil up and the pattern resets. The sketch: ${SMOKE_ROMAN}.`);
     }
     hexRender();
   });
@@ -334,7 +376,7 @@ h$("hex-hint").addEventListener("click", () => {
   else if (!hex.lock3) hexSay("Hint: select the smoker, puff hive II, then I, then III.");
   else hexSay("Hint: push the door.");
 });
-h$("hex-restart").addEventListener("click", () => window.location.reload());
+/* hex-restart wired in garden.js: reset to level 1, keep mode */
 /* smoker pickup: clicking the keypad after lock 2 */
 hEls.keypad.addEventListener("dblclick", () => {});
 document.addEventListener("click", (e) => {

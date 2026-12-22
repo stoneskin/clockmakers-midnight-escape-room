@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Moon Gate Garden — 3 levels, 9 locks, 3 water levels, 36 hotspots</title>
-<link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="hex.css?v=14">
-<link rel="stylesheet" href="garden.css?v=14">
+<title>The Moon Gate Garden — 3 levels, 9 locks, 36 hotspots, codes reshuffle every replay</title>
+<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="hex.css?v=15">
+<link rel="stylesheet" href="garden.css?v=15">
 </head>
 <body class="christmas level-1">
 <main id="stage" aria-label="The Clockmaker's Midnight escape room">
@@ -15,7 +15,7 @@
     <div class="garden-title">
       <span class="level-badge">LEVEL 1 / 3</span>
       <h1>The Moon Gate Garden</h1>
-      <p>3 levels &middot; 9 locks &middot; 3 water levels &middot; 36 hotspots<span class="xmas-only merry-tag"> &middot; Merry Moonmas</span></p>
+      <p>3 levels &middot; 9 locks &middot; 36 hotspots &middot; codes reshuffle every replay<span class="xmas-only merry-tag"> &middot; Merry Moonmas</span></p>
     </div>
     <div class="garden-locks" aria-label="Lock progress">
       <span class="garden-lock-chip" id="garden-chip-1"><b>LOCK 1</b> STEPPING STONES</span>
@@ -33,6 +33,7 @@
       <button id="garden-mode-btn" type="button" aria-pressed="true" title="Toggle Christmas / Classic look">&#127876; Christmas</button>
       <button id="garden-sound-btn" type="button" aria-pressed="true" title="Toggle sound (M)">&#128266; Sound</button>
       <button id="garden-hint" type="button">HINT</button>
+      <button id="garden-restart" type="button" title="Restart from level 1">&#8635; Restart</button>
     </div>
   </header>
 
@@ -335,6 +336,7 @@
           <span>&#10003; LOCK 3 KOI ORDER</span>
         </div>
         <div class="level-strip" aria-label="Level progress"><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#2e3a75"/><circle cx="60" cy="34" r="24" fill="#ffe9a8" stroke="#e8ddc8" stroke-width="7"/><ellipse cx="60" cy="68" rx="46" ry="10" fill="#2e7fb8"/><circle cx="96" cy="14" r="7" fill="#fff3c4"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>1 &middot; MOON GATE</figcaption></figure><figure class="ls-thumb ls-current"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#241505"/><g fill="#f4c430" stroke="#7a4e0a" stroke-width="2"><polygon points="60,10 78,20 78,42 60,52 42,42 42,20"/><polygon points="30,34 44,42 44,58 30,66 16,58 16,42" opacity=".75"/><polygon points="90,34 104,42 104,58 90,66 76,58 76,42" opacity=".75"/></g><circle cx="60" cy="31" r="6" fill="#241505"/></svg><span class="ls-badge ls-now">NEXT</span><figcaption>2 &middot; BEEKEEPER</figcaption></figure><figure class="ls-thumb ls-locked"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#141b3d"/><circle cx="60" cy="38" r="27" fill="#fff3c4" stroke="#e3a82b" stroke-width="5"/><path d="M60,38 L60,20 M60,38 L73,45" stroke="#33270f" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="38" r="4" fill="#c2482e"/></svg><span class="ls-badge ls-lock">&#128274;</span><figcaption>3 &middot; CLOCKMAKER</figcaption></figure></div>
+        <p class="ls-hint">Tap a level to replay</p>
         <button id="garden-continue" type="button">Enter Level 2 &rarr;</button>
         <p class="victory-sub">The Beekeeper&rsquo;s Hex — three more locks, then the clockmaker.</p>
       </div>
@@ -357,7 +359,7 @@
     <div class="hex-title">
       <span class="level-badge">LEVEL 2 / 3</span>
       <h1>The Beekeeper&rsquo;s Hex</h1>
-      <p>3 levels &middot; 9 locks &middot; 36 hotspots<span class="xmas-only merry-tag"> &middot; Merry Hexmas</span></p>
+      <p>3 levels &middot; 9 locks &middot; 36 hotspots &middot; codes reshuffle<span class="xmas-only merry-tag"> &middot; Merry Hexmas</span></p>
     </div>
     <div class="hex-locks" aria-label="Lock progress">
       <span class="hex-lock-chip" id="hex-chip-1"><b>LOCK 1</b> COLOR WHEEL</span>
@@ -373,7 +375,7 @@
       <button id="hex-mode-btn" type="button" aria-pressed="true" title="Toggle Christmas / Classic look">&#127876; Christmas</button>
       <button id="hex-sound-btn" type="button" aria-pressed="true" title="Toggle sound (M)">&#128266; Sound</button>
       <button id="hex-hint" type="button">HINT</button>
-      <button id="hex-restart" type="button">Restart</button>
+      <button id="hex-restart" type="button" title="Restart from level 1">&#8635; Restart</button>
     </div>
   </header>
 
@@ -683,6 +685,7 @@
           <span>&#10003; LOCK 3 SMOKE ORDER</span>
         </div>
         <div class="level-strip" aria-label="Level progress"><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#2e3a75"/><circle cx="60" cy="34" r="24" fill="#ffe9a8" stroke="#e8ddc8" stroke-width="7"/><ellipse cx="60" cy="68" rx="46" ry="10" fill="#2e7fb8"/><circle cx="96" cy="14" r="7" fill="#fff3c4"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>1 &middot; MOON GATE</figcaption></figure><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#241505"/><g fill="#f4c430" stroke="#7a4e0a" stroke-width="2"><polygon points="60,10 78,20 78,42 60,52 42,42 42,20"/><polygon points="30,34 44,42 44,58 30,66 16,58 16,42" opacity=".75"/><polygon points="90,34 104,42 104,58 90,66 76,58 76,42" opacity=".75"/></g><circle cx="60" cy="31" r="6" fill="#241505"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>2 &middot; BEEKEEPER</figcaption></figure><figure class="ls-thumb ls-current"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#141b3d"/><circle cx="60" cy="38" r="27" fill="#fff3c4" stroke="#e3a82b" stroke-width="5"/><path d="M60,38 L60,20 M60,38 L73,45" stroke="#33270f" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="38" r="4" fill="#c2482e"/></svg><span class="ls-badge ls-now">NEXT</span><figcaption>3 &middot; CLOCKMAKER</figcaption></figure></div>
+        <p class="ls-hint">Tap a level to replay</p>
         <button id="hex-continue" type="button">Enter Level 3 &rarr;</button>
         <p class="victory-sub">The Clockmaker&rsquo;s Midnight — three more locks.</p>
       </div>
@@ -718,7 +721,7 @@
       <button id="mode-btn" type="button" aria-pressed="true" title="Toggle Christmas / Classic look">&#127876; Christmas</button>
       <button id="sound-btn" type="button" aria-pressed="true" title="Toggle sound (M)">&#128266; Sound</button>
       <button id="hint-btn" type="button">Hint</button>
-      <button id="reset-btn" type="button">Restart</button>
+      <button id="reset-btn" type="button" title="Restart from level 1">&#8635; Restart</button>
     </div>
   </header>
 
@@ -944,6 +947,7 @@
       <p id="escaped-line">The door swings into the cold, clean night.</p>
       <p class="escaped-stats">3/3 LEVELS &middot; 9/9 LOCKS &middot; 36 HOTSPOTS</p>
       <div class="level-strip" aria-label="Level progress"><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#2e3a75"/><circle cx="60" cy="34" r="24" fill="#ffe9a8" stroke="#e8ddc8" stroke-width="7"/><ellipse cx="60" cy="68" rx="46" ry="10" fill="#2e7fb8"/><circle cx="96" cy="14" r="7" fill="#fff3c4"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>1 &middot; MOON GATE</figcaption></figure><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#241505"/><g fill="#f4c430" stroke="#7a4e0a" stroke-width="2"><polygon points="60,10 78,20 78,42 60,52 42,42 42,20"/><polygon points="30,34 44,42 44,58 30,66 16,58 16,42" opacity=".75"/><polygon points="90,34 104,42 104,58 90,66 76,58 76,42" opacity=".75"/></g><circle cx="60" cy="31" r="6" fill="#241505"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>2 &middot; BEEKEEPER</figcaption></figure><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#141b3d"/><circle cx="60" cy="38" r="27" fill="#fff3c4" stroke="#e3a82b" stroke-width="5"/><path d="M60,38 L60,20 M60,38 L73,45" stroke="#33270f" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="38" r="4" fill="#c2482e"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>3 &middot; CLOCKMAKER</figcaption></figure></div>
+        <p class="ls-hint">Tap a level to replay</p>
       <button id="again-btn" type="button">Play again</button>
     </div>
   </section>
@@ -985,8 +989,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 <div id="rotate-hint" aria-hidden="true">&#8635; Rotate for a bigger room / 横屏玩更大</div>
-<script src="game.js?v=14"></script>
-<script src="hex.js?v=14"></script>
-<script src="garden.js?v=14"></script>
+<script src="game.js?v=15"></script>
+<script src="hex.js?v=15"></script>
+<script src="garden.js?v=15"></script>
 </body>
 </html>

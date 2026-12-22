@@ -18,10 +18,10 @@ body.level-2 #stage { background: radial-gradient(120% 90% at 50% 0%, #3a2410 0%
   background: linear-gradient(#2e1c0a, #1a0f08);
   border-bottom: 3px solid #f4c430; box-shadow: 0 4px 18px rgba(0,0,0,.6);
 }
-.hex-title { min-width: 238px; }
+.hex-title { min-width: 206px; }
 .hex-title h1 {
   display: inline-block; margin-left: 8px; vertical-align: middle; white-space: nowrap;
-  font-size: 23.7px; letter-spacing: .04em; font-variant: small-caps;
+  font-size: 21px; letter-spacing: .04em; font-variant: small-caps;
   background: linear-gradient(#fff8dc, #f4c430 72%, #c98f10);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 2px 2px rgba(0,0,0,.8));
@@ -30,14 +30,14 @@ body.level-2 #stage { background: radial-gradient(120% 90% at 50% 0%, #3a2410 0%
 .hex-locks { display: flex; gap: 7px; }
 .hex-lock-chip {
   background: #241505; color: #cbb27a; border: 2px solid #6b4d16;
-  padding: 8px 10px; font-size: 10.5px; white-space: nowrap; letter-spacing: .08em; font-weight: bold;
+  padding: 7px 7px; font-size: 10px; white-space: nowrap; letter-spacing: .08em; font-weight: bold;
   clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
   transition: background .35s, color .35s;
 }
 .hex-lock-chip b { color: #f4c430; margin-right: 5px; }
 .hex-lock-chip.open { background: #f4c430; color: #1a0f08; }
 .hex-lock-chip.open b { color: #1a0f08; }
-.hex-stats { display: flex; align-items: center; gap: 8px; }
+.hex-stats { display: flex; align-items: center; gap: 5px; }
 .hex-timer { display: flex; align-items: center; gap: 3px; }
 .hex-cell {
   width: 21px; height: 24px; background: #4a3410;
@@ -48,7 +48,7 @@ body.level-2 #stage { background: radial-gradient(120% 90% at 50% 0%, #3a2410 0%
 #hex-clock { color: #fff8dc; font-variant-numeric: tabular-nums; margin-left: 7px; font-size: 16px; }
 #hex-hint, #hex-restart {
   background: linear-gradient(#ffe27a, #f4c430); color: #1a0f08; border: 2px solid #8a5f0e;
-  font-weight: bold; font-size: 13px; letter-spacing: .06em; padding: 8px 15px;
+  font-weight: bold; font-size: 12.5px; letter-spacing: .04em; padding: 7px 10px; white-space: nowrap;
   clip-path: polygon(12% 0, 88% 0, 100% 50%, 88% 100%, 12% 100%, 0 50%);
 }
 #hex-hint:hover, #hex-restart:hover { filter: brightness(1.12); }
@@ -446,11 +446,11 @@ body.christmas #hex-room .hex-wall {
     linear-gradient(#402a12, #2c1c09 55%, #1e1206);
 }
 
-#hex-restart { display: none; }
+/* v9.3: restart visible in tool cluster (Stone feedback) */
 
 #hex-sound-btn {
   background: linear-gradient(#ffe27a, #f4c430); color: #1a0f08; border: 2px solid #8a5f0e;
-  font-weight: bold; font-size: 12.5px; padding: 7px 13px; white-space: nowrap;
+  font-weight: bold; font-size: 12px; padding: 7px 9px; white-space: nowrap;
   clip-path: polygon(12% 0, 88% 0, 100% 50%, 88% 100%, 12% 100%, 0 50%);
 }
 .hex-keys { color: #cbb27a; font-size: 12.5px; letter-spacing: .05em; white-space: nowrap; }

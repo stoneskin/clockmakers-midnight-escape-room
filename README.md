@@ -1,112 +1,148 @@
-# The Moon Gate Garden — 3 water levels, 3 locks, 1 pond that decides
+# The Moon Gate Garden — 3 levels, 9 locks, 36 hotspots
 
 [![make.fun · best-escape-room-game-20261221-1600](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 [![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/stoneskin/clockmakers-midnight-escape-room/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 [![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/stoneskin/clockmakers-midnight-escape-room/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 
-**One pond. Three water levels. Every lock wants a different one.**
-
 **3 levels · 9 locks · 3 water levels · 36 hotspots · 9 items ·
-6 lock close-ups · moves/hints statistics cards** — counted from the
-rooms themselves (level 1 garden: 13 hotspots, level 2 honey house:
-13, level 3 workshop: 10; three inventory items per level).
+6 lock close-ups · every replay reshuffles the codes** — counted from
+the rooms themselves (level 1 garden: 13 hotspots, level 2 honey
+house: 13, level 3 workshop: 10; three inventory items per level).
 
-Level 1 locks you in a Japanese classical garden at dusk: a moon gate
-with three locks, a koi pond, a shishi-odoshi bamboo fountain, a stone
-lantern, raked sand. The pond is the system — drain it to LOW and the
-stepping stones emerge; fill it to HIGH and the lacquer box drifts to
-the bridge; settle it to MID and the koi show their colours. No lock
-opens at the wrong water level, and the HUD gauge always says where
-you are. Clear the gate and level 2 is a beekeeper's honey house —
-a hexagon language end to end, color wheel, honeycomb code, smoke
-order. Level 3 is a clockmaker's workshop at midnight. Three locks
-each, nine in all.
+A three-room escape game built in about 24 hours by an AI agent
+(Muse) with a human correcting in the loop, for the make.fun bounty
+*Make the best escape room game* (2026-12-21 to 2026-12-22). It is
+also a deliberate experiment: one full SDLC loop — requirements from
+the bounty spec, design review by a multi-model panel, build,
+playtest verification, publish, blind-round ranking feedback, then
+the next iteration. Four blind rounds, four loops: rank 7494/8571 →
+5782/10785 → 789/11426 → final. Every version's changes are in
+[CHANGELOG.md](CHANGELOG.md).
 
-Every clue is in plain sight on one stone tablet. No pixel-hunting:
-if you can read the garden, you can leave it.
+![Level 1, Classic: moon gate hero, LOW water, stepping stones](screenshots/1-start.jpg)
+*Level 1 — The Moon Gate Garden (Classic). One pond, three water
+levels, three locks on the moon gate.*
 
-![Level 1, Classic: LOW water, stepping stone II lit](screenshots/1-start.jpg)
-![Level 2, Christmas: honeycomb code close-up, 236 entered](screenshots/2-dial.jpg)
+![Level 2, Christmas: honeycomb code close-up](screenshots/2-dial.jpg)
+*Level 2 — The Beekeeper's Hex (Christmas). Lock close-up: six
+hexagon cells, clue line in plain sight.*
+
+![Level 1, Christmas: pond code close-up at HIGH water](screenshots/3-mid.jpg)
+*Level 1 again, Christmas skin: pond-code close-up. Codes reshuffle
+every replay; the tablet always tells the truth.*
+
+![Escaped, Christmas: 3/3 levels, 9/9 locks, level strip all checked](screenshots/4-escaped.jpg)
+*Escaped. The victory card's level strip doubles as level select —
+tap any unlocked level to replay it.*
+
+## The three levels
+
+### Level 1 — The Moon Gate Garden
+
+A Japanese classical garden at dusk: moon gate, koi pond,
+shishi-odoshi bamboo fountain, stone lantern, raked sand. The pond
+is the system — one water level (LOW / MID / HIGH) gates all three
+locks, and the HUD gauge always says where you are.
+
+1. **Stepping stones (LOW)** — drain the pond, step the stones in
+   the tablet's order; the stone lantern's drawer gives the sluice
+   handle.
+2. **Pond code (HIGH)** — with the handle the sluice opens past MID;
+   at HIGH the lacquer box drifts to the bridge with the moon key,
+   and the keypad wakes. The tablet counts the garden for you.
+3. **Koi order (MID)** — settle the pond, select the moon key, call
+   the koi in the tablet's colour order. The gate opens.
+
+### Level 2 — The Beekeeper's Hex
+
+A honey house that speaks one shape: hexagon timer cells, honeycomb
+keypad, hex inventory, hex door locks.
+
+1. **Color wheel** — match each honey jar to its flower colour on
+   the bee chart; the bench drawer gives the hex key.
+2. **Honeycomb code** — insert the key, read the comb counts on the
+   chart, six digits; the cabinet gives up the smoker.
+3. **Smoke order** — calm the three observation hives in the
+   sketched order. The door opens.
+
+### Level 3 — The Clockmaker's Midnight
+
+1. **Combination dial** — the notebook explains how the dial
+   remembers the hour the tower clock stopped. Read the clock.
+2. **Brass padlock** — its key sleeps where the clockmaker writes,
+   dry and stiff; wake it with warm candle wax.
+3. **Iron gear plate** — behind the portrait sleeps the spare heart
+   of the door. Seat it, turn it until its marker tooth points to
+   the numeral the notebook names.
+
+## Replay, level select, restart
+
+- **Every replay reshuffles the codes.** Stone order, pond counts,
+  koi order, jar/flower pairing, honeycomb code, smoke order, the
+  stopped clock's time and the gear's target numeral are generated
+  per run from one seed — and every clue (tablet, bee chart, smoke
+  sketch, notebook, clock hands) is generated from the same values,
+  so clues are always in plain sight and always true. Pin a run
+  with `?seed=<anything>`; `?seed=classic` restores the original
+  values.
+- **Level select** — victory cards carry a three-level thumbnail
+  strip (done ✓ / next / locked). Tap any unlocked level to replay
+  it from its initial state; locked levels don't respond.
+- **Restart button** in every level's tool cluster (next to mute and
+  HINT) resets to level 1, keeping your Classic/Christmas choice.
 
 ## Highlights
 
-- **Water-level system** — one state variable (LOW / MID / HIGH) gates
-  all three locks; the shishi-odoshi fills, the drain gate empties,
-  and HIGH itself is locked behind the sluice handle from lock 1.
-- **Moon gate hero** — a circular gate with three numbered locks and a
-  moonlit interior, readable at thumbnail size; it floods with light
-  when the third lock opens.
-- **Storybook garden keeper** — a hand-drawn girl in a kimono stands
-  in the raked sand; her expression tracks your progress (curious,
-  focused, smiling). Sakura/maple borders frame the room.
-- **Christmas / Classic switch** — snow on the pines, a light strand,
-  holly borders, warmer lantern; layout never moves, the switch is
-  shared across levels and never touches game state.
-- **Canvas particle layer** — drifting sakura petals (snow at
-  Christmas), fireflies, pond sparkle over hand-drawn CSS/SVG.
-- **Procedural sound, zero audio files** — Web Audio synth water,
-  bamboo knock, splashes, lock chimes, wrong-code buzz; mute button.
-- **Keyboard play** — `0-9` enters the pond code, `H` hint, `M` mute,
-  arrow keys walk the hotspots, `Enter` activates.
-- **Hexagon honey house (level 2)** — the beekeeper's room speaks one
-  shape: hex timer cells, honeycomb keypad, hex inventory, a keeper
-  girl whose face tracks the locks. Match jars to flowers, read the
-  bee chart for the six-digit code, calm the hives with smoke.
+- **Christmas / Classic switch** — sakura and maple borders, or snow
+  on the pines, light strands and holly; layout is pixel-identical
+  across modes (asserted in playtests), shared across levels, never
+  touches game state.
+- **Storybook keepers** — a kimono garden keeper and a beekeeper
+  girl whose expressions track your progress.
 - **Lock close-ups + statistics cards** — magnifier badges open big
-  close-ups (tablet, pond keypad, pond; bee chart, color wheel,
-  honeycomb keypad); clearing a level deals a LEVEL COMPLETE card
-  with time, moves, hints and all three locks.
+  close-ups; clearing a level deals a card with time, moves, hints
+  and the level strip.
+- **Canvas particle layer** — drifting sakura petals (snow at
+  Christmas) and fireflies over hand-drawn CSS/SVG.
+- **Procedural sound, zero audio files** — Web Audio synth water,
+  bamboo knock, splashes, lock chimes; mute button.
+- **Keyboard play** — `0-9` codes, `H` hint, `M` mute, arrows walk
+  hotspots, `Enter` activates.
+- **Fixed 1280×800 stage** scaled to any viewport — desktop, phones,
+  foldables (closed 412×915 gets a rotate hint, open 884×1104 just
+  works); composition never reflows.
 
 ## Play
 
-Open `game/index.html` in any desktop browser. No build step, no
-network, no dependencies — static files only (`game/index.html`,
-`game/garden.css` + `game/garden.js` for level 1, `game/hex.css` +
-`game/hex.js` for level 2, `game/style.css` + `game/game.js` for
-level 3). Puzzle invariants are checked by
-`node tests/verify-puzzles.mjs`.
+Open `game/index.html` in any browser. No build step, no network,
+no dependencies — static files only, fully offline.
 
-## Level 1 — The Moon Gate Garden
+## Tech and structure
 
-1. **Stepping stones (LOCK 1, LOW water)** — drain the pond, step the
-   stones II, I, III as the tablet says. The stone lantern's drawer
-   opens: take the sluice handle.
-2. **Pond code (LOCK 2, HIGH water)** — with the handle the sluice
-   opens past MID; at HIGH the floating lacquer box drifts in with
-   the moon key, and the keypad wakes. Count the garden: 3 stones,
-   3 koi, 1 moon, 2 pines.
-3. **Koi order (LOCK 3, MID water)** — settle the pond to MID, select
-   the moon key, call the koi RED, WHITE, GOLD. The gate opens.
+Vanilla HTML/CSS/JS, no framework, no assets: every visual is
+CSS/SVG, every sound is synthesized. One module pair per level:
 
-## Level 2 — The Beekeeper's Hex
+- `game/index.html` — all three rooms, HUD, close-ups, victory cards
+- `game/garden.css` + `game/garden.js` — level 1 (also stage fitting,
+  restart, level select)
+- `game/hex.css` + `game/hex.js` — level 2
+- `game/style.css` + `game/game.js` — level 3 (also the seeded
+  replay generator shared by all levels)
+- `main.ts` — Node 22 entry: `node main.ts` copies the playable game
+  and screenshots into the output directory (`MAKEFUN_OUTPUT_DIR`,
+  or `./out`)
+- `vendor/makefun-game.ts` — bounty kit, unmodified
 
-1. **Color wheel (LOCK 1)** — pick a honey jar, turn the six-segment
-   wheel until its color matches the jar's flower on the bee chart:
-   queen to red poppy, worker to orange marigold, drone to purple
-   lavender. The bench drawer opens: take the hex key.
-2. **Honeycomb code (LOCK 2)** — insert the hex key, then read the
-   chart: B=2, hives 3, sides 6, jars 3, locks 3, queen 1. The
-   cabinet gives up the smoker.
-3. **Smoke order (LOCK 3)** — with the smoker in hand, calm the three
-   observation hives II, I, III. The honey-house door opens.
+## Tests
 
-## Level 3 — The Clockmaker's Midnight
+```sh
+node tests/verify-puzzles.mjs   # puzzle invariants, all 3 levels
+```
 
-1. **Combination dial (I)** — the notebook explains how the dial
-   remembers the hour the tower clock stopped. Read the clock.
-2. **Brass padlock (II)** — its key sleeps where the clockmaker
-   writes, dry and stiff; wake it with warm candle wax.
-3. **Iron gear plate (III)** — behind the portrait sleeps the spare
-   heart of the door. Seat it, turn it until its marker tooth
-   points to XII.
-
-![Level 3, Classic: clockmaker workshop, two locks open](screenshots/3-mid.jpg)
-![Escaped, Christmas: 3/3 levels, 9/9 locks, level-progress strip all checked](screenshots/4-escaped.jpg)
-
-## Build entry
-
-`node main.ts` (Node 22.18+) copies the playable game and screenshots
-into the output directory (`MAKEFUN_OUTPUT_DIR`, or `./out`).
+Browser playtests (Playwright, full three-level chain, refusals,
+mode-switch layout stability, restart, level select, replay
+randomization, six viewports) were run on every version; see
+[CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
