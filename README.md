@@ -1,4 +1,6 @@
-# The Moon Gate Garden — 3 levels, 9 locks, 36 hotspots
+# Three Rooms, Nine Locks — The Moon Gate Garden · The Beekeeper's Hex · The Clockmaker's Midnight
+
+**▶ Play it now: https://stoneskin.github.io/clockmakers-midnight-escape-room/game/**
 
 [![make.fun · best-escape-room-game-20261221-1600](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 [![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/stoneskin/clockmakers-midnight-escape-room/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
@@ -9,7 +11,10 @@
 the rooms themselves (level 1 garden: 13 hotspots, level 2 honey
 house: 13, level 3 workshop: 10; three inventory items per level).
 
-A three-room escape game built in about 24 hours by an AI agent
+The repo is named `clockmakers-midnight-escape-room` after the first
+version — one clockmaker room. Over four blind rounds it grew into
+three rooms (garden, honey house, workshop; see CHANGELOG), and the
+name stayed. A three-room escape game built in about 24 hours by an AI agent
 (Muse) with a human correcting in the loop, for the make.fun bounty
 *Make the best escape room game* (2026-12-21 to 2026-12-22). It is
 also a deliberate experiment: one full SDLC loop — requirements from

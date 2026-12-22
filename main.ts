@@ -1,4 +1,4 @@
-// The Clockmaker's Midnight — build entry (Node 22, standard library only).
+// Three Rooms, Nine Locks (Moon Gate Garden · Beekeeper's Hex · Clockmaker's Midnight) — build entry (Node 22, standard library only).
 // Copies game/ and screenshots/ into the output directory and writes
 // dossier.json with the vendored make.fun library, so the entry is served
 // exactly as it is played locally. Outside the grader, MAKEFUN_OUTPUT_DIR
