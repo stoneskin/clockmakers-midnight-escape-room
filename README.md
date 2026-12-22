@@ -92,12 +92,45 @@ keypad, hex inventory, hex door locks.
 - **Restart button** in every level's tool cluster (next to mute and
   HINT) resets to level 1, keeping your Classic/Christmas choice.
 
+## Two skins: Classic / Christmas
+
+Every level ships in two looks, switched by one button in each
+level's tool cluster (🌙 Classic / 🎄 Christmas, next to mute, HINT
+and Restart; the game opens in Christmas). The choice is shared
+across all three levels, survives Restart, and never touches game
+state — flip it mid-puzzle and nothing moves.
+
+That last part is the discipline: **layout is pixel-identical across
+skins** (asserted in playtests — top bar, room and bottom bar
+bounding boxes match exactly). Only the dressing changes:
+
+- **Classic** — spring dusk: sakura and maple borders, flower vines
+  (sunflower, poppy, marigold, lavender — the same flowers the jars
+  ask for), drifting petals, the garden keeper in indigo.
+- **Christmas** — holly and berries on the same border lines, light
+  strands along the top edge, snow settled on pine tiers, lantern
+  roof and wall caps, warmer light, falling snow, the keeper in
+  crimson, and a subtitle tag per level: *Merry Moonmas*,
+  *Merry Hexmas*, *Merry Midnight*.
+
+Same room, same state, both skins — level 1 (LOW water, stone II
+stepped) and level 2 (two locks open, smoke order 1 of 3):
+
+![Level 1 Classic vs Christmas, same state](screenshots/compare-garden.jpg)
+*Level 1 — sakura/maple and indigo kimono vs holly, light strands,
+pine snow and crimson. Every hotspot sits in the same pixel.*
+
+![Level 2 Classic vs Christmas, same state](screenshots/compare-hex.jpg)
+*Level 2 — flower vines vs holly and light strands on the identical
+border; the honeycomb, jars and door locks don't move a pixel.*
+
+The four entry screenshots at the top of this README are split 2+2
+across the skins for the same reason: both looks are the game.
+
 ## Highlights
 
-- **Christmas / Classic switch** — sakura and maple borders, or snow
-  on the pines, light strands and holly; layout is pixel-identical
-  across modes (asserted in playtests), shared across levels, never
-  touches game state.
+- **Christmas / Classic switch** — see
+  [Two skins](#two-skins-classic--christmas) above.
 - **Storybook keepers** — a kimono garden keeper and a beekeeper
   girl whose expressions track your progress.
 - **Lock close-ups + statistics cards** — magnifier badges open big
