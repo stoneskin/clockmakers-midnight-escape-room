@@ -27,3 +27,25 @@ for (const id of ["shishi", "drain-gate", "stone-1", "stone-2", "stone-3",
   assert.equal(html.split(`id="${id}"`).length - 1, 1, id);
 }
 console.log("verify-puzzles PASS");
+
+// Level 2 — The Beekeeper's Hex: code is the bee chart, orders match clues.
+const hexJs = readFileSync(new URL("../game/hex.js", import.meta.url), "utf8");
+assert.match(hexJs, /HEX_CODE = "236331"/);
+assert.match(hexJs, /SMOKE_ORDER = \[2, 1, 3\]/);
+assert.match(hexJs, /JAR_NEEDS = \{ queen: "red", worker: "orange", drone: "purple" \}/);
+for (const id of ["hive-big", "hex-candle", "hex-chart", "color-wheel",
+  "jar-queen", "jar-worker", "jar-drone", "hex-drawer",
+  "mini-hive-1", "mini-hive-2", "mini-hive-3", "hex-keypad", "hex-door"]) {
+  assert.equal(html.split(`id="${id}"`).length - 1, 1, id);
+}
+// Level flow: garden -> hex (level 2) -> clockmaker (level 3).
+const gardenJs = readFileSync(new URL("../game/garden.js", import.meta.url), "utf8");
+const clockJs = readFileSync(new URL("../game/game.js", import.meta.url), "utf8");
+assert.match(gardenJs, /classList\.add\("level-2"\)/);
+assert.match(hexJs, /classList\.add\("level-3"\)/);
+assert.match(clockJs, /__level3Start/);
+assert.match(html, /LEVEL 1 \/ 3/);
+assert.match(html, /LEVEL 2 \/ 3/);
+assert.match(html, /LEVEL 3 \/ 3/);
+assert.match(html, /3 levels &middot; 9 locks &middot; 3 water levels &middot; 36 hotspots/);
+console.log("verify-puzzles 3-level PASS");

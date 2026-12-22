@@ -20,7 +20,7 @@
    three locks: LOW stepping stones II,I,III -> sluice handle in the stone
    lantern -> HIGH floating box -> moon key -> pond code 3312 (3 stones,
    3 koi, 1 moon, 2 pines) -> MID koi order red,white,gold -> moon gate
-   -> level 2 clockmaker. The water level is the system: every lock needs
+   -> level 2 beekeeper's hex -> level 3 clockmaker. The water level is the system: every lock needs
    a different level, and the HUD gauge says where you are. */
 
 const POND_CODE = "3312";
@@ -66,11 +66,14 @@ function sfx(kind) {
   } catch (e) { /* audio is decoration, never break the game */ }
 }
 window.__sfx = sfx;
+window.__isMuted = () => sfxState.muted;
 function syncSoundButtons() {
-  for (const id of ["garden-sound-btn", "sound-btn"]) {
+  for (const id of ["garden-sound-btn", "hex-sound-btn", "sound-btn"]) {
     const btn = document.getElementById(id);
     if (!btn) continue;
-    btn.innerHTML = sfxState.muted ? "\u{1F507}" : "\u{1F50A}";
+    btn.innerHTML = id === "garden-sound-btn"
+      ? (sfxState.muted ? "\u{1F507}" : "\u{1F50A}")
+      : (sfxState.muted ? "\u{1F507} Muted" : "\u{1F50A} Sound");
     btn.setAttribute("aria-pressed", String(!sfxState.muted));
   }
 }
@@ -79,6 +82,7 @@ function toggleMute() {
   syncSoundButtons();
   if (!sfxState.muted) sfx("click");
 }
+window.__toggleMute = toggleMute;
 
 const gEls = {
   objective: g$("garden-objective"), toast: g$("garden-toastline"),
@@ -356,8 +360,9 @@ function showGardenVictory() {
 }
 g$("garden-continue").addEventListener("click", () => {
   document.body.classList.remove("level-1");
+  document.body.classList.add("level-2");
   garden.done = true;
-  if (window.__level2Start) window.__level2Start();
+  if (window.__hexStart) window.__hexStart();
 });
 
 /* ---- hint / restart / mode / sound ---- */
@@ -368,7 +373,7 @@ g$("garden-hint").addEventListener("click", () => {
 });
 function syncModeButtons() {
   const on = document.body.classList.contains("christmas");
-  for (const id of ["garden-mode-btn", "mode-btn"]) {
+  for (const id of ["garden-mode-btn", "hex-mode-btn", "mode-btn"]) {
     const btn = document.getElementById(id);
     if (!btn) continue;
     btn.innerHTML = on ? "\u{1F384} Christmas" : "\u{1F319} Classic";

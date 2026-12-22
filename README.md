@@ -6,10 +6,10 @@
 
 **One pond. Three water levels. Every lock wants a different one.**
 
-**2 levels · 6 locks · 3 water levels · 23 hotspots · 6 items ·
-3 lock close-ups · moves/hints statistics card** — counted from the
-rooms themselves (level 1: 13 hotspots, level 2: 10; three inventory
-items per level).
+**3 levels · 9 locks · 3 water levels · 36 hotspots · 9 items ·
+6 lock close-ups · moves/hints statistics cards** — counted from the
+rooms themselves (level 1 garden: 13 hotspots, level 2 honey house:
+13, level 3 workshop: 10; three inventory items per level).
 
 Level 1 locks you in a Japanese classical garden at dusk: a moon gate
 with three locks, a koi pond, a shishi-odoshi bamboo fountain, a stone
@@ -17,8 +17,10 @@ lantern, raked sand. The pond is the system — drain it to LOW and the
 stepping stones emerge; fill it to HIGH and the lacquer box drifts to
 the bridge; settle it to MID and the koi show their colours. No lock
 opens at the wrong water level, and the HUD gauge always says where
-you are. Clear the gate and level 2 is a clockmaker's workshop at
-midnight, three more locks.
+you are. Clear the gate and level 2 is a beekeeper's honey house —
+a hexagon language end to end, color wheel, honeycomb code, smoke
+order. Level 3 is a clockmaker's workshop at midnight. Three locks
+each, nine in all.
 
 Every clue is in plain sight on one stone tablet. No pixel-hunting:
 if you can read the garden, you can leave it.
@@ -46,16 +48,22 @@ if you can read the garden, you can leave it.
   bamboo knock, splashes, lock chimes, wrong-code buzz; mute button.
 - **Keyboard play** — `0-9` enters the pond code, `H` hint, `M` mute,
   arrow keys walk the hotspots, `Enter` activates.
-- **Lock close-ups + statistics card** — magnifier badges open big
-  close-ups of the tablet, keypad and pond; clearing level 1 deals a
-  LEVEL COMPLETE card with time, moves, hints and all three locks.
+- **Hexagon honey house (level 2)** — the beekeeper's room speaks one
+  shape: hex timer cells, honeycomb keypad, hex inventory, a keeper
+  girl whose face tracks the locks. Match jars to flowers, read the
+  bee chart for the six-digit code, calm the hives with smoke.
+- **Lock close-ups + statistics cards** — magnifier badges open big
+  close-ups (tablet, pond keypad, pond; bee chart, color wheel,
+  honeycomb keypad); clearing a level deals a LEVEL COMPLETE card
+  with time, moves, hints and all three locks.
 
 ## Play
 
 Open `game/index.html` in any desktop browser. No build step, no
 network, no dependencies — static files only (`game/index.html`,
-`game/garden.css` + `game/garden.js` for level 1, `game/style.css` +
-`game/game.js` for level 2). Puzzle invariants are checked by
+`game/garden.css` + `game/garden.js` for level 1, `game/hex.css` +
+`game/hex.js` for level 2, `game/style.css` + `game/game.js` for
+level 3). Puzzle invariants are checked by
 `node tests/verify-puzzles.mjs`.
 
 ## Level 1 — The Moon Gate Garden
@@ -70,7 +78,19 @@ network, no dependencies — static files only (`game/index.html`,
 3. **Koi order (LOCK 3, MID water)** — settle the pond to MID, select
    the moon key, call the koi RED, WHITE, GOLD. The gate opens.
 
-## Level 2 — The Clockmaker's Midnight
+## Level 2 — The Beekeeper's Hex
+
+1. **Color wheel (LOCK 1)** — pick a honey jar, turn the six-segment
+   wheel until its color matches the jar's flower on the bee chart:
+   queen to red poppy, worker to orange marigold, drone to purple
+   lavender. The bench drawer opens: take the hex key.
+2. **Honeycomb code (LOCK 2)** — insert the hex key, then read the
+   chart: B=2, hives 3, sides 6, jars 3, locks 3, queen 1. The
+   cabinet gives up the smoker.
+3. **Smoke order (LOCK 3)** — with the smoker in hand, calm the three
+   observation hives II, I, III. The honey-house door opens.
+
+## Level 3 — The Clockmaker's Midnight
 
 1. **Combination dial (I)** — the notebook explains how the dial
    remembers the hour the tower clock stopped. Read the clock.

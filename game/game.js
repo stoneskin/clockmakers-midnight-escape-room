@@ -262,7 +262,7 @@ $("door").addEventListener("click", () => {
 /* ---- Christmas / Classic look toggle (visual only, no game state) ---- */
 $("mode-btn").addEventListener("click", () => {
   const on = document.body.classList.toggle("christmas");
-  for (const id of ["mode-btn", "garden-mode-btn"]) {
+  for (const id of ["mode-btn", "garden-mode-btn", "hex-mode-btn"]) {
     const btn = $(id);
     if (!btn) continue;
     btn.innerHTML = on ? "\u{1F384} Christmas" : "\u{1F319} Classic";
@@ -300,7 +300,8 @@ setInterval(() => {
 
 buildDial();
 render();
-window.__level2Start = () => { state.startedAt = Date.now(); render(); };
+window.__level3Start = () => { state.startedAt = Date.now(); render(); };
+window.__level2Start = window.__level3Start;
 
 /* Screenshot / playtest hook: ?state=dial|mid|escaped poses the room
    exactly as a player would reach it, for honest screenshots. */
@@ -308,6 +309,7 @@ window.__level2Start = () => { state.startedAt = Date.now(); render(); };
   const pose = new URLSearchParams(window.location.search).get("state");
   if (!["dial", "mid", "escaped"].includes(pose)) return;
   document.body.classList.remove("level-1");
+  document.body.classList.add("level-3");
   const clickDigit = (i, times) => {
     const btn = els.dialDigits.children[i].querySelector("button");
     for (let n = 0; n < times; n += 1) btn.click();

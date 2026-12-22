@@ -2,7 +2,7 @@
    indigo dusk sky, moon gate hero, koi pond with 3 water levels.
    Palette: indigo #1b2348, pine #1f4d3a, stone #8b97a1, sakura #f6c6d8,
    maple #c2482e, gold #f4c430, parchment #fff3c4. Cold garden, warm lantern. */
-body.level-1 #topbar, body.level-1 #room, body.level-1 #bottombar { display: none; }
+body:not(.level-3) #topbar, body:not(.level-3) #room, body:not(.level-3) #bottombar { display: none; }
 body:not(.level-1) #garden-top, body:not(.level-1) #garden-room, body:not(.level-1) #garden-bottom { display: none; }
 body.level-1 { background: radial-gradient(120% 90% at 50% 0%, #232c5c 0%, #141b3d 52%, #070a20 100%); }
 body.level-1 #stage { background: radial-gradient(120% 90% at 50% 0%, #2b3468 0%, #1a2150 48%, #0a0d24 100%); }
@@ -21,7 +21,7 @@ body.show-rotate-hint #rotate-hint { display: block; }
   background: linear-gradient(#fff6d8, #f0d488 70%, #b98a2e); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 2px 2px rgba(0,0,0,.75)); }
 .garden-title p { font-size: 13px; color: #c3cdf2; font-style: italic; margin-top: 2px; }
-.level-badge { background: #c2482e; color: #fff6ea; font-size: 11px; font-weight: bold; letter-spacing: .12em;
+#garden-top .level-badge { background: #c2482e; color: #fff6ea; font-size: 11px; font-weight: bold; letter-spacing: .12em;
   padding: 3px 9px; border-radius: 4px 10px 5px 11px; vertical-align: 6px; margin-right: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
 .merry-tag { color: #ffb3b3; }
 .garden-locks { display: flex; gap: 6px; }
@@ -94,11 +94,11 @@ body[data-gate="open"] .gate-ring { border-color: #fff3c4; box-shadow: 0 0 70px 
 .moon-gate .garden-label { bottom: -34px; font-size: 14px; }
 
 /* tablet */
-.stone-tablet { position: absolute; left: 318px; top: 66px; width: 296px; z-index: 9; cursor: pointer;
+.stone-tablet { position: absolute; left: 296px; top: 70px; width: 268px; z-index: 9; cursor: pointer;
   background: linear-gradient(160deg, #f4ead2, #e2d2ac); border: 4px solid #77828c; border-radius: 14px 22px 15px 23px;
   padding: 13px 18px 11px; color: #33270f; box-shadow: 0 12px 30px rgba(0,0,0,.5); transform: rotate(-1.2deg); }
 .stone-tablet h2 { font-size: 18px; letter-spacing: .1em; color: #6e2412; margin-bottom: 6px; }
-.stone-tablet p { font-size: 15.5px; line-height: 1.42; }
+.stone-tablet p { font-size: 14.5px; line-height: 1.42; }
 .koi-dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin: 0 4px 0 8px; border: 1.6px solid rgba(0,0,0,.35); vertical-align: -1px; }
 .kd-red { background: #c22f36; } .kd-white { background: #fffaf0; } .kd-gold { background: #f4c430; }
 
@@ -162,18 +162,18 @@ body[data-water="2"] .koi { opacity: .55; }
 
 /* keypad pillar */
 .keypad-pillar { position: absolute; left: 1064px; top: 58px; width: 164px; z-index: 12;
-  background: linear-gradient(165deg, #8b97a1, #5d6b76); border: 4px solid #33404a; border-radius: 16px 24px 17px 25px;
+  background: linear-gradient(165deg, #3a2a1c, #241708 70%); border: 4px solid #d9b45c; border-radius: 16px 24px 17px 25px;
   padding: 26px 16px 30px; box-shadow: 0 14px 32px rgba(0,0,0,.55); }
 .pillar-cap { position: absolute; left: -12px; right: -12px; top: -20px; height: 30px;
-  background: linear-gradient(#4a5a6e, #33404a); border: 3px solid #26333a; border-radius: 50% 50% 8px 8px / 100% 100% 8px 8px; }
-.keypad-display { display: flex; gap: 7px; justify-content: center; margin-bottom: 11px; }
-.keypad-display span { width: 24px; height: 30px; border-radius: 5px 9px 6px 10px; background: #16213f;
+  background: linear-gradient(#5e3a12, #38200a); border: 3px solid #d9b45c; border-radius: 50% 50% 8px 8px / 100% 100% 8px 8px; }
+#garden-room .keypad-display { display: flex; gap: 7px; justify-content: center; margin-bottom: 11px; }
+#garden-room .keypad-display span { width: 24px; height: 30px; border-radius: 5px 9px 6px 10px; background: #16213f;
   border: 2px solid #d9b45c; color: #ffe9a8; font-size: 19px; font-weight: bold; display: grid; place-items: center; }
-.keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-.keypad-grid button { height: 38px; border-radius: 50%; border: 2.6px solid #33404a;
-  background: radial-gradient(circle at 35% 30%, #e8ddc8, #b8a87e 75%); color: #33270f;
+#garden-room .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+#garden-room .keypad-grid button { height: 38px; border-radius: 50%; border: 2.6px solid #d9b45c;
+  background: radial-gradient(circle at 35% 30%, #4a3620, #241708 78%); color: #ffe9a8;
   font-size: 17px; font-weight: bold; box-shadow: 0 4px 9px rgba(0,0,0,.45); }
-.keypad-grid button:hover { filter: brightness(1.1); }
+#garden-room .keypad-grid button:hover { filter: brightness(1.1); }
 .keypad-pillar .garden-label { bottom: 6px; }
 .keypad-pillar.dim { filter: brightness(.72) saturate(.8); }
 
@@ -190,56 +190,56 @@ body[data-mood="smile"] .garden-girl .face-smile { display: block; }
 body.christmas .border-classic { display: none; }
 body:not(.christmas) .border-xmas { display: none; }
 .garden-lights { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 54px; z-index: 16; pointer-events: none; }
-.zoom-badge { position: absolute; z-index: 18; width: 38px; height: 38px; border-radius: 50%;
+#garden-room .zoom-badge { position: absolute; z-index: 18; width: 38px; height: 38px; border-radius: 50%;
   border: 2.6px solid #8a5f0e; background: linear-gradient(#fff3c4, #f0d488); font-size: 17px;
   box-shadow: 0 4px 12px rgba(0,0,0,.55); }
-.zoom-badge:hover { filter: brightness(1.1); }
-.zoom-tablet { left: 600px; top: 58px; } .zoom-keypad { left: 1026px; top: 50px; } .zoom-pond { left: 1006px; bottom: 210px; }
+#garden-room .zoom-badge:hover { filter: brightness(1.1); }
+.zoom-tablet { left: 566px; top: 62px; } .zoom-keypad { left: 1026px; top: 50px; } .zoom-pond { left: 1006px; bottom: 210px; }
 
 /* close-up + victory (shared shell language) */
 .garden-closeup, .garden-victory { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; }
 .garden-closeup[hidden], .garden-victory[hidden] { display: none; }
-.cu-backdrop { position: absolute; inset: 0; background: rgba(7,10,32,.62); backdrop-filter: blur(2px); }
-.cu-card { position: relative; width: 560px; max-height: 540px; background: linear-gradient(165deg, #f7eed6, #e8d9b4);
+#garden-room .cu-backdrop { position: absolute; inset: 0; background: rgba(7,10,32,.62); backdrop-filter: blur(2px); }
+#garden-room .cu-card { position: relative; width: 560px; max-height: 540px; background: linear-gradient(165deg, #f7eed6, #e8d9b4);
   border: 5px solid #77828c; border-radius: 20px 32px 21px 33px; padding: 30px 40px 28px; color: #33270f;
   box-shadow: 0 30px 80px rgba(0,0,0,.7); text-align: center; }
-.cu-close { position: absolute; right: 14px; top: 12px; width: 38px; height: 38px; border-radius: 50%;
+#garden-room .cu-close { position: absolute; right: 14px; top: 12px; width: 38px; height: 38px; border-radius: 50%;
   border: 2.6px solid #8a5f0e; background: linear-gradient(#fff3c4, #f0d488); font-weight: bold; font-size: 16px; }
-.cu-panel h2 { font-size: 27px; letter-spacing: .08em; color: #6e2412; margin-bottom: 10px; }
-.cu-clue { font-size: 17px; font-weight: bold; letter-spacing: .05em; margin-bottom: 16px; }
-.cu-display { display: flex; gap: 9px; justify-content: center; margin-bottom: 16px; }
-.cu-display span { width: 44px; height: 54px; border-radius: 8px 14px 9px 15px; background: #16213f;
+#garden-room .cu-panel h2 { font-size: 27px; letter-spacing: .08em; color: #6e2412; margin-bottom: 10px; }
+#garden-room .cu-clue { font-size: 17px; font-weight: bold; letter-spacing: .05em; margin-bottom: 16px; }
+#garden-room .cu-display { display: flex; gap: 9px; justify-content: center; margin-bottom: 16px; }
+#garden-room .cu-display span { width: 44px; height: 54px; border-radius: 8px 14px 9px 15px; background: #16213f;
   border: 3px solid #d9b45c; color: #ffe9a8; font-size: 31px; font-weight: bold; display: grid; place-items: center; }
-.cu-grid { display: grid; grid-template-columns: repeat(3, 76px); gap: 11px; justify-content: center; margin-bottom: 14px; }
-.cu-grid button { height: 64px; border-radius: 50%; border: 3.4px solid #33404a;
+#garden-room .cu-grid { display: grid; grid-template-columns: repeat(3, 76px); gap: 11px; justify-content: center; margin-bottom: 14px; }
+#garden-room .cu-grid button { height: 64px; border-radius: 50%; border: 3.4px solid #33404a;
   background: radial-gradient(circle at 35% 30%, #fff8e6, #d9c48e 78%); color: #33270f;
   font-size: 27px; font-weight: bold; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
-.cu-grid button:hover { filter: brightness(1.08); }
-.cu-note { font-size: 15.5px; font-style: italic; color: #5d4a22; }
-.cu-tablet-panel p { font-size: 19px; line-height: 1.65; }
-.cu-pond-art { position: relative; height: 150px; border-radius: 46% 54% 18px 18px / 60px 60px 18px 18px; margin-bottom: 14px;
+#garden-room .cu-grid button:hover { filter: brightness(1.08); }
+#garden-room .cu-note { font-size: 15.5px; font-style: italic; color: #5d4a22; }
+#garden-room .cu-tablet-panel p { font-size: 19px; line-height: 1.65; }
+#garden-room .cu-pond-art { position: relative; height: 150px; border-radius: 46% 54% 18px 18px / 60px 60px 18px 18px; margin-bottom: 14px;
   background: linear-gradient(rgba(90,170,220,.55), rgba(16,58,96,.92)); overflow: hidden; }
-.cu-koi { position: absolute; width: 130px; height: 44px; border-radius: 50% 12% 50% 12% / 60% 40% 60% 40%; }
+#garden-room .cu-koi { position: absolute; width: 130px; height: 44px; border-radius: 50% 12% 50% 12% / 60% 40% 60% 40%; }
 .cu-koi-red { left: 52px; top: 34px; background: #c22f36; }
 .cu-koi-white { left: 196px; top: 78px; background: #fffaf0; }
 .cu-koi-gold { right: 52px; top: 30px; background: #f4c430; }
-.victory-card { position: relative; width: 540px; text-align: center; padding: 34px 42px 30px;
+#garden-room .victory-card { position: relative; width: 540px; text-align: center; padding: 34px 42px 30px;
   background: linear-gradient(165deg, rgba(27,35,72,.96), rgba(16,20,48,.97));
   border: 4px solid #d9b45c; border-radius: 22px 36px 23px 37px; color: #fff6d8;
   box-shadow: 0 30px 90px rgba(0,0,0,.8), 0 0 70px rgba(255,220,140,.35); }
-.victory-kicker { letter-spacing: .3em; color: #3fae8a; font-weight: bold; font-size: 15px; }
-.victory-card h2 { font-size: 42px; line-height: 1.14; margin: 10px 0 20px; font-variant: small-caps;
+#garden-room .victory-kicker { letter-spacing: .3em; color: #3fae8a; font-weight: bold; font-size: 15px; }
+#garden-room .victory-card h2 { font-size: 42px; line-height: 1.14; margin: 10px 0 20px; font-variant: small-caps;
   background: linear-gradient(#fff6d8, #f0d488); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.victory-stats { display: flex; gap: 14px; justify-content: center; margin-bottom: 16px; }
-.victory-stats span { background: rgba(255,243,196,.09); border: 2px solid #46538f; border-radius: 12px 18px 13px 19px;
+#garden-room .victory-stats { display: flex; gap: 14px; justify-content: center; margin-bottom: 16px; }
+#garden-room .victory-stats span { background: rgba(255,243,196,.09); border: 2px solid #46538f; border-radius: 12px 18px 13px 19px;
   padding: 9px 20px; font-size: 12.5px; letter-spacing: .14em; color: #c3cdf2; }
-.victory-stats b { display: block; font-size: 27px; color: #ffe9a8; letter-spacing: 0; }
-.victory-locks { display: grid; gap: 6px; margin-bottom: 20px; font-size: 15.5px; font-weight: bold; color: #b9f2dc; }
+#garden-room .victory-stats b { display: block; font-size: 27px; color: #ffe9a8; letter-spacing: 0; }
+#garden-room .victory-locks { display: grid; gap: 6px; margin-bottom: 20px; font-size: 15.5px; font-weight: bold; color: #b9f2dc; }
 #garden-continue { background: linear-gradient(#f2c14e, #d99a1f); color: #2a1c04; border: 2px solid #8a5f0e;
   border-radius: 10px 16px 11px 17px; padding: 12px 34px; font-size: 19px; font-weight: bold;
   box-shadow: 0 8px 22px rgba(0,0,0,.55); }
 #garden-continue:hover { filter: brightness(1.1); }
-.victory-sub { margin-top: 12px; font-style: italic; color: #c3cdf2; font-size: 14.5px; }
+#garden-room .victory-sub { margin-top: 12px; font-style: italic; color: #c3cdf2; font-size: 14.5px; }
 
 /* footer */
 #garden-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 9px 20px;
