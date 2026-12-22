@@ -19,8 +19,9 @@ the next iteration. Four blind rounds, four loops: rank 7494/8571 →
 5782/10785 → 789/11426 → final. Every version's changes are in
 [CHANGELOG.md](CHANGELOG.md).
 
-![Level 1, Classic: moon gate hero, LOW water, stepping stones](screenshots/1-start.jpg)
-*Level 1 — The Moon Gate Garden (Classic). One pond, three water
+![Level 1, Classic: moon gate hero, MID water, red white and gold koi](screenshots/1-start.jpg)
+*Level 1 — The Moon Gate Garden (Classic), MID water: red, white
+and gold koi in the pond, two locks open. One pond, three water
 levels, three locks on the moon gate.*
 
 ![Level 2, Christmas: honeycomb code close-up](screenshots/2-dial.jpg)
@@ -132,9 +133,13 @@ across the skins for the same reason: both looks are the game.
 More rooms, more states — every shot is a real mid-game frame.
 
 ![Level 1, Classic: MID water, red white and gold koi in the pond](screenshots/garden-koi.jpg)
-*Level 1 at MID water: drain the pond and the stepping stones
-appear; settle it at MID and the koi — red, white, gold — are the
-third lock.*
+*Level 1 at MID water: settle the pond here and the koi — red,
+white, gold — are the third lock.*
+
+![Level 1, Classic: LOW water, stepping stones exposed](screenshots/garden-stones.jpg)
+*The same pond drained to LOW: the koi slip away and the stepping
+stones surface — step them in the tablet's order for lock 1. Drain
+to reveal the stones, refill to call the koi.*
 
 ![Level 1, Christmas: pond code keypad close-up](screenshots/garden-keypad.jpg)
 *Level 1 lock close-up (Christmas): the pond-code keypad, clue line
