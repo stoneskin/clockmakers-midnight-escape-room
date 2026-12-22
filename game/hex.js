@@ -121,6 +121,8 @@ function hexRender() {
     jar.classList.toggle("selected", hex.selectedJar === name && !hex.filled[name]);
   }
   hEls.drawer.classList.toggle("open", hex.lock1);
+  hEls.drawer.classList.toggle("take-hint", hex.lock1 && !hex.keyHeld);
+  hEls.keypad.classList.toggle("take-hint", hex.lock2 && !hex.smokerHeld);
   hEls.drawerText.textContent = hex.keyHeld ? "DRAWER · EMPTY" : hex.lock1 ? "DRAWER · OPEN — TAKE THE HEX KEY" : "DRAWER · LOCKED";
   hEls.keypad.classList.toggle("dark", !hex.keyInserted && !hex.lock2);
   [...hEls.display.children].forEach((cell, i) => {

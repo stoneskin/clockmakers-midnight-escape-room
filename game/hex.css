@@ -903,3 +903,27 @@ body.show-rotate-hint #rotate-hint { display: block; }
 /* v7.1 fix: smoke-order hexagons fit inside the sketch panel */
 .smoke-seq { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 15px; }
 .smoke-seq span { width: 32px; height: 37px; flex: none; font-size: 17px; }
+
+/* v7.2: pickup discoverability — breathing honey glow + paper tag
+   while an unlocked item waits to be taken (hex key, smoker) */
+@keyframes take-breathe {
+  0%, 100% { box-shadow: 0 16px 34px rgba(0,0,0,.6), 0 0 14px rgba(244,196,48,.45); }
+  50% { box-shadow: 0 16px 34px rgba(0,0,0,.6), 0 0 38px rgba(244,196,48,.95); }
+}
+.hex-keypad.take-hint, .hex-drawer.take-hint .hex-drawer-face {
+  animation: take-breathe 1.6s ease-in-out infinite;
+  border-color: #ffd94d;
+}
+body[data-current-lock="3"] .hex-keypad.take-hint { filter: none; }
+.hex-keypad.take-hint::after, .hex-drawer.take-hint::after {
+  position: absolute; left: 50%; top: -16px; z-index: 9;
+  transform: translateX(-50%) rotate(-2deg);
+  background: #fff3c4; color: #38200a; border: 1.5px solid #8a5f22;
+  font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  font-size: 15px; font-weight: bold; letter-spacing: .05em;
+  padding: 2px 12px; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 4px 9px rgba(0,0,0,.55);
+}
+.hex-keypad.take-hint::after { content: "TAKE SMOKER ↓"; }
+.hex-drawer.take-hint::after { content: "TAKE HEX KEY ↓"; }
+.hex-drawer { position: absolute; }
