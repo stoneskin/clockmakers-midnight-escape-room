@@ -253,3 +253,52 @@ body:not(.christmas) .border-xmas { display: none; }
 .garden-slot.held { color: #fff6d8; border-color: #d9b45c; }
 .garden-slot.selected { background: linear-gradient(#f2c14e, #d99a1f); color: #2a1c04; border-color: #8a5f0e; }
 .garden-keys { font-size: 12.5px; color: #8fa3e8; white-space: nowrap; }
+
+/* ---- v9.2: mode switch must never move layout (Stone feedback 1).
+   Headers/footers get fixed heights and subtitles reserve their lines,
+   so Classic<->Christmas is pixel-identical on any font stack. ---- */
+#garden-top { height: 97px; flex: none; overflow: hidden; }
+#garden-bottom { height: 73px; flex: none; overflow: hidden; }
+.garden-title p { height: 34px; line-height: 17px; overflow: hidden; }
+#hex-top { height: 82px; flex: none; overflow: hidden; }
+#hex-bottom { height: 82px; flex: none; overflow: hidden; }
+.hex-title p { height: 17px; line-height: 17px; overflow: hidden; }
+#topbar { height: 93px; flex: none; overflow: hidden; }
+#bottombar { height: 73px; flex: none; overflow: hidden; }
+.title-block p { height: 17px; line-height: 17px; overflow: hidden; white-space: nowrap; }
+#garden-mode-btn { width: 104px; }
+#hex-mode-btn, #mode-btn { width: 122px; flex: none; text-align: center; white-space: nowrap; }
+
+/* snow on the stone lantern roof (Christmas only, hugs the roof shape) */
+body.christmas .stone-lantern::before { content: ""; position: absolute; left: 6%; right: 6%; top: -4px; height: 26px; z-index: 2;
+  background: radial-gradient(60% 100% at 50% 100%, #eef4ff 62%, transparent 63%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none; }
+
+/* ---- v9.2: level-progress thumbnail strip on victory cards (Stone feedback 3) ---- */
+.level-strip { display: flex; gap: 14px; justify-content: center; margin: 4px 0 18px; }
+.ls-thumb { position: relative; width: 132px; margin: 0; }
+.ls-thumb svg { display: block; width: 132px; height: 84px; border-radius: 10px 16px 11px 17px;
+  border: 3px solid #46538f; box-shadow: 0 8px 20px rgba(0,0,0,.55); }
+.ls-thumb figcaption { margin-top: 6px; font-size: 12px; font-weight: bold; letter-spacing: .1em; color: #c3cdf2; text-align: center; }
+.ls-done svg { border-color: #3fae8a; }
+.ls-done figcaption { color: #b9f2dc; }
+.ls-current svg { border-color: #f4c430; box-shadow: 0 0 22px rgba(244,196,48,.75), 0 8px 20px rgba(0,0,0,.55); }
+.ls-current figcaption { color: #ffe9a8; }
+.ls-locked svg { filter: grayscale(.92) brightness(.55); border-color: #3a3f52; }
+.ls-locked figcaption { color: #7d86a8; }
+.ls-badge { position: absolute; top: -10px; right: -8px; z-index: 2; font-size: 13px; font-weight: bold;
+  padding: 3px 9px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0,0,0,.55); }
+.ls-badge.ls-done { background: #1f7a4d; color: #eafff2; border: 2px solid #3fae8a; }
+.ls-badge.ls-now { background: linear-gradient(#f2c14e, #d99a1f); color: #2a1c04; border: 2px solid #8a5f0e; letter-spacing: .08em; }
+.ls-badge.ls-lock { background: rgba(16,20,48,.92); border: 2px solid #46538f; padding: 2px 7px; }
+.escaped-banner .level-strip { margin: 6px 0 16px; }
+
+.escaped-banner .escaped-stats { font-size: 15px; font-weight: bold; letter-spacing: .16em; color: #ffe9a8; margin: 2px 0 14px; font-style: normal; }
+
+.garden-title { width: 242px; }
+.garden-title p { font-size: 12.5px; }
+#garden-top { gap: 8px; padding: 9px 10px; }
+.garden-locks { gap: 5px; }
+.garden-lock-chip { font-size: 10.5px; padding: 6px 7px; }
+.garden-stats { gap: 6px; }
+.water-gauge { padding: 5px 9px; }

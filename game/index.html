@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Moon Gate Garden — 3 levels, 9 locks, 3 water levels, 36 hotspots</title>
-<link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="hex.css?v=13">
-<link rel="stylesheet" href="garden.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="hex.css?v=14">
+<link rel="stylesheet" href="garden.css?v=14">
 </head>
 <body class="christmas level-1">
 <main id="stage" aria-label="The Clockmaker's Midnight escape room">
@@ -73,9 +73,16 @@
         <path d="M1290,6 C1170,26 1090,74 1046,140" fill="none" stroke="#3a2410" stroke-width="12" stroke-linecap="round"/>
       </g>
       <g class="maple-leaves"></g>
-      <g class="snow-caps xmas-only-svg">
-        <ellipse cx="112" cy="150" rx="80" ry="20" fill="#f4f8ff"/><ellipse cx="1190" cy="158" rx="70" ry="18" fill="#f4f8ff"/>
-        <path d="M0,352 L1280,352 L1280,362 L0,362Z" fill="#eef4ff"/>
+      <g class="snow-caps" aria-hidden="true">
+        <!-- snow settled into the pine tiers: broken drifts, not floating bars -->
+        <path d="M52,158 Q84,140 112,146 Q140,140 170,156 Q146,166 128,160 Q112,168 94,161 Q70,167 52,158Z" fill="#eef4ff"/>
+        <path d="M38,204 Q62,190 88,196 Q108,191 124,202 Q102,211 84,206 Q58,212 38,204Z" fill="#e4edfb"/>
+        <path d="M104,202 Q130,188 156,194 Q180,189 198,200 Q174,209 154,204 Q126,210 104,202Z" fill="#e4edfb"/>
+        <path d="M1140,168 Q1168,152 1192,157 Q1218,152 1244,166 Q1222,175 1204,170 Q1188,177 1170,171 Q1152,176 1140,168Z" fill="#eef4ff"/>
+        <path d="M1122,211 Q1144,198 1168,203 Q1188,199 1202,209 Q1182,217 1164,212 Q1140,218 1122,211Z" fill="#e4edfb"/>
+        <path d="M1188,209 Q1212,196 1236,201 Q1258,197 1272,207 Q1252,215 1232,210 Q1206,216 1188,209Z" fill="#e4edfb"/>
+        <!-- snow line on the garden wall cap -->
+        <path d="M0,350 L1280,350 L1280,358 Q960,352 640,358 Q320,352 0,358Z" fill="#eef4ff"/>
       </g>
     </svg>
     <canvas id="garden-canvas" width="1280" height="620" aria-hidden="true"></canvas>
@@ -327,6 +334,7 @@
           <span>&#10003; LOCK 2 POND CODE</span>
           <span>&#10003; LOCK 3 KOI ORDER</span>
         </div>
+        <div class="level-strip" aria-label="Level progress"><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#2e3a75"/><circle cx="60" cy="34" r="24" fill="#ffe9a8" stroke="#e8ddc8" stroke-width="7"/><ellipse cx="60" cy="68" rx="46" ry="10" fill="#2e7fb8"/><circle cx="96" cy="14" r="7" fill="#fff3c4"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>1 &middot; MOON GATE</figcaption></figure><figure class="ls-thumb ls-current"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#241505"/><g fill="#f4c430" stroke="#7a4e0a" stroke-width="2"><polygon points="60,10 78,20 78,42 60,52 42,42 42,20"/><polygon points="30,34 44,42 44,58 30,66 16,58 16,42" opacity=".75"/><polygon points="90,34 104,42 104,58 90,66 76,58 76,42" opacity=".75"/></g><circle cx="60" cy="31" r="6" fill="#241505"/></svg><span class="ls-badge ls-now">NEXT</span><figcaption>2 &middot; BEEKEEPER</figcaption></figure><figure class="ls-thumb ls-locked"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#141b3d"/><circle cx="60" cy="38" r="27" fill="#fff3c4" stroke="#e3a82b" stroke-width="5"/><path d="M60,38 L60,20 M60,38 L73,45" stroke="#33270f" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="38" r="4" fill="#c2482e"/></svg><span class="ls-badge ls-lock">&#128274;</span><figcaption>3 &middot; CLOCKMAKER</figcaption></figure></div>
         <button id="garden-continue" type="button">Enter Level 2 &rarr;</button>
         <p class="victory-sub">The Beekeeper&rsquo;s Hex — three more locks, then the clockmaker.</p>
       </div>
@@ -674,6 +682,7 @@
           <span>&#10003; LOCK 2 HONEYCOMB CODE</span>
           <span>&#10003; LOCK 3 SMOKE ORDER</span>
         </div>
+        <div class="level-strip" aria-label="Level progress"><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#2e3a75"/><circle cx="60" cy="34" r="24" fill="#ffe9a8" stroke="#e8ddc8" stroke-width="7"/><ellipse cx="60" cy="68" rx="46" ry="10" fill="#2e7fb8"/><circle cx="96" cy="14" r="7" fill="#fff3c4"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>1 &middot; MOON GATE</figcaption></figure><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#241505"/><g fill="#f4c430" stroke="#7a4e0a" stroke-width="2"><polygon points="60,10 78,20 78,42 60,52 42,42 42,20"/><polygon points="30,34 44,42 44,58 30,66 16,58 16,42" opacity=".75"/><polygon points="90,34 104,42 104,58 90,66 76,58 76,42" opacity=".75"/></g><circle cx="60" cy="31" r="6" fill="#241505"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>2 &middot; BEEKEEPER</figcaption></figure><figure class="ls-thumb ls-current"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#141b3d"/><circle cx="60" cy="38" r="27" fill="#fff3c4" stroke="#e3a82b" stroke-width="5"/><path d="M60,38 L60,20 M60,38 L73,45" stroke="#33270f" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="38" r="4" fill="#c2482e"/></svg><span class="ls-badge ls-now">NEXT</span><figcaption>3 &middot; CLOCKMAKER</figcaption></figure></div>
         <button id="hex-continue" type="button">Enter Level 3 &rarr;</button>
         <p class="victory-sub">The Clockmaker&rsquo;s Midnight — three more locks.</p>
       </div>
@@ -933,6 +942,8 @@
       <h2>ESCAPED</h2>
       <p class="xmas-only merry-line">&#127876; Merry Midnight! &#127876;</p>
       <p id="escaped-line">The door swings into the cold, clean night.</p>
+      <p class="escaped-stats">3/3 LEVELS &middot; 9/9 LOCKS &middot; 36 HOTSPOTS</p>
+      <div class="level-strip" aria-label="Level progress"><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#2e3a75"/><circle cx="60" cy="34" r="24" fill="#ffe9a8" stroke="#e8ddc8" stroke-width="7"/><ellipse cx="60" cy="68" rx="46" ry="10" fill="#2e7fb8"/><circle cx="96" cy="14" r="7" fill="#fff3c4"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>1 &middot; MOON GATE</figcaption></figure><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#241505"/><g fill="#f4c430" stroke="#7a4e0a" stroke-width="2"><polygon points="60,10 78,20 78,42 60,52 42,42 42,20"/><polygon points="30,34 44,42 44,58 30,66 16,58 16,42" opacity=".75"/><polygon points="90,34 104,42 104,58 90,66 76,58 76,42" opacity=".75"/></g><circle cx="60" cy="31" r="6" fill="#241505"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>2 &middot; BEEKEEPER</figcaption></figure><figure class="ls-thumb ls-done"><svg viewBox="0 0 120 76"><rect width="120" height="76" fill="#141b3d"/><circle cx="60" cy="38" r="27" fill="#fff3c4" stroke="#e3a82b" stroke-width="5"/><path d="M60,38 L60,20 M60,38 L73,45" stroke="#33270f" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="38" r="4" fill="#c2482e"/></svg><span class="ls-badge ls-done">&#10003;</span><figcaption>3 &middot; CLOCKMAKER</figcaption></figure></div>
       <button id="again-btn" type="button">Play again</button>
     </div>
   </section>
@@ -974,8 +985,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 <div id="rotate-hint" aria-hidden="true">&#8635; Rotate for a bigger room / 横屏玩更大</div>
-<script src="game.js?v=13"></script>
-<script src="hex.js?v=13"></script>
-<script src="garden.js?v=13"></script>
+<script src="game.js?v=14"></script>
+<script src="hex.js?v=14"></script>
+<script src="garden.js?v=14"></script>
 </body>
 </html>

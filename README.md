@@ -26,7 +26,7 @@ Every clue is in plain sight on one stone tablet. No pixel-hunting:
 if you can read the garden, you can leave it.
 
 ![Level 1, Classic: LOW water, stepping stone II lit](screenshots/1-start.jpg)
-![Level 1, Christmas: pond code keypad close-up, 33 entered](screenshots/2-dial.jpg)
+![Level 2, Christmas: honeycomb code close-up, 236 entered](screenshots/2-dial.jpg)
 
 ## Highlights
 
@@ -100,8 +100,8 @@ level 3). Puzzle invariants are checked by
    heart of the door. Seat it, turn it until its marker tooth
    points to XII.
 
-![Level 1, Classic: two locks open, red koi called at MID water](screenshots/3-mid.jpg)
-![Level 1 victory, Christmas: LEVEL COMPLETE statistics card](screenshots/4-escaped.jpg)
+![Level 3, Classic: clockmaker workshop, two locks open](screenshots/3-mid.jpg)
+![Escaped, Christmas: 3/3 levels, 9/9 locks, level-progress strip all checked](screenshots/4-escaped.jpg)
 
 ## Build entry
 

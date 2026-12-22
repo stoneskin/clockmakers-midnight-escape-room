@@ -328,6 +328,9 @@ window.__level2Start = window.__level3Start;
   els.keyholePlate.click();
   $("door").click();          // escape
   if (pose === "escaped") {
+    state.startedAt = Date.now() - 401000; // honest mid-game clock for the still
+    state.finishedMs = 401000;
+    render();
     els.banner.hidden = false; // do not wait for the swing in a still
   }
 })();
