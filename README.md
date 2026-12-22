@@ -127,6 +127,35 @@ border; the honeycomb, jars and door locks don't move a pixel.*
 The four entry screenshots at the top of this README are split 2+2
 across the skins for the same reason: both looks are the game.
 
+## Gallery
+
+More rooms, more states — every shot is a real mid-game frame.
+
+![Level 1, Classic: MID water, red white and gold koi in the pond](screenshots/garden-koi.jpg)
+*Level 1 at MID water: drain the pond and the stepping stones
+appear; settle it at MID and the koi — red, white, gold — are the
+third lock.*
+
+![Level 1, Christmas: pond code keypad close-up](screenshots/garden-keypad.jpg)
+*Level 1 lock close-up (Christmas): the pond-code keypad, clue line
+from the tablet in plain sight.*
+
+![Level 2, Classic: color wheel and honey jars](screenshots/hex-wheel.jpg)
+*Level 2, lock 1: turn the color wheel until each jar matches its
+flower on the bee chart.*
+
+![Level 3, Christmas: clockmaker workshop, two locks open](screenshots/clockmaker.jpg)
+*Level 3 — The Clockmaker's Midnight (Christmas): dial solved,
+padlock open, the gear plate still sleeping behind the portrait.*
+
+![Level 1 victory card with level strip](screenshots/garden-victory.jpg)
+*Level 1 cleared: time, moves, hints, and the level strip —
+garden done, honey house next, workshop still locked.*
+
+![Level 2 victory card with level strip](screenshots/hex-victory.jpg)
+*Level 2 cleared: two strips checked, the clockmaker's door is
+next. Tap any unlocked thumbnail to replay that level.*
+
 ## Highlights
 
 - **Christmas / Classic switch** — see
