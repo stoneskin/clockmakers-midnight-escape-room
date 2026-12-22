@@ -117,11 +117,11 @@ bounding boxes match exactly). Only the dressing changes:
 Same room, same state, both skins — level 1 (LOW water, stone II
 stepped) and level 2 (two locks open, smoke order 1 of 3):
 
-![Level 1 Classic vs Christmas, same state](screenshots/compare-garden.jpg)
+![Level 1 Classic vs Christmas, same state](docs/gallery/compare-garden.jpg)
 *Level 1 — sakura/maple and indigo kimono vs holly, light strands,
 pine snow and crimson. Every hotspot sits in the same pixel.*
 
-![Level 2 Classic vs Christmas, same state](screenshots/compare-hex.jpg)
+![Level 2 Classic vs Christmas, same state](docs/gallery/compare-hex.jpg)
 *Level 2 — flower vines vs holly and light strands on the identical
 border; the honeycomb, jars and door locks don't move a pixel.*
 
@@ -132,32 +132,32 @@ across the skins for the same reason: both looks are the game.
 
 More rooms, more states — every shot is a real mid-game frame.
 
-![Level 1, Classic: MID water, red white and gold koi in the pond](screenshots/garden-koi.jpg)
+![Level 1, Classic: MID water, red white and gold koi in the pond](docs/gallery/garden-koi.jpg)
 *Level 1 at MID water: settle the pond here and the koi — red,
 white, gold — are the third lock.*
 
-![Level 1, Classic: LOW water, stepping stones exposed](screenshots/garden-stones.jpg)
+![Level 1, Classic: LOW water, stepping stones exposed](docs/gallery/garden-stones.jpg)
 *The same pond drained to LOW: the koi slip away and the stepping
 stones surface — step them in the tablet's order for lock 1. Drain
 to reveal the stones, refill to call the koi.*
 
-![Level 1, Christmas: pond code keypad close-up](screenshots/garden-keypad.jpg)
+![Level 1, Christmas: pond code keypad close-up](docs/gallery/garden-keypad.jpg)
 *Level 1 lock close-up (Christmas): the pond-code keypad, clue line
 from the tablet in plain sight.*
 
-![Level 2, Classic: color wheel and honey jars](screenshots/hex-wheel.jpg)
+![Level 2, Classic: color wheel and honey jars](docs/gallery/hex-wheel.jpg)
 *Level 2, lock 1: turn the color wheel until each jar matches its
 flower on the bee chart.*
 
-![Level 3, Christmas: clockmaker workshop, two locks open](screenshots/clockmaker.jpg)
+![Level 3, Christmas: clockmaker workshop, two locks open](docs/gallery/clockmaker.jpg)
 *Level 3 — The Clockmaker's Midnight (Christmas): dial solved,
 padlock open, the gear plate still sleeping behind the portrait.*
 
-![Level 1 victory card with level strip](screenshots/garden-victory.jpg)
+![Level 1 victory card with level strip](docs/gallery/garden-victory.jpg)
 *Level 1 cleared: time, moves, hints, and the level strip —
 garden done, honey house next, workshop still locked.*
 
-![Level 2 victory card with level strip](screenshots/hex-victory.jpg)
+![Level 2 victory card with level strip](docs/gallery/hex-victory.jpg)
 *Level 2 cleared: two strips checked, the clockmaker's door is
 next. Tap any unlocked thumbnail to replay that level.*
 
